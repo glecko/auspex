@@ -55,6 +55,9 @@ traitMaximumByGeneration: { "3": 10, "4": 9, "5": 8, "6": 7, "7": 6, "8": 5 }
 # Most blood a cainite can hold, as in V20 Dark Ages. Lower generations use the first entry, higher ones the last.
 bloodByGeneration: { "4": 50, "5": 40, "6": 30, "7": 20, "8": 15, "9": 14, "10": 13, "11": 12, "12": 11, "13": 10 }
 
+# Most blood a cainite can spend in one turn, on everything together: healing, attributes, Celeridad, forms and other powers.
+bloodPerTurnByGeneration: { "4": 10, "5": 8, "6": 6, "7": 4, "8": 3, "9": 2, "10": 1, "11": 1, "12": 1, "13": 1 }
+
 # Fuerza de Voluntad does not depend on the generation.
 willpowerMaximum: 10
 

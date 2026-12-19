@@ -3,6 +3,7 @@ id: zafira
 name: Zafira
 kind: cainita
 clan: Tzimisce
+generation: 9
 portrait: img-zafira
 blood: 14
 traits:

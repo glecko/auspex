@@ -155,7 +155,12 @@ function readSystem(r: Reader) {
   const fresh = r.inside('newCharacter')
   const clanAttributes = fresh.inside('clanAttributes')
   const maximum = r.inside('traitMaximumByGeneration')
-  const blood = r.inside('bloodByGeneration')
+  const byGeneration = (key: string) => {
+    const table = r.inside(key)
+    const generations = Object.keys(table.data)
+    if (generations.length === 0) throw new FieldError(key)
+    return Object.fromEntries(generations.map((generation) => [Number(generation), number(table, generation)]))
+  }
   const boosts = r.inside('boosts')
   const creation = r.inside('creation')
   const freebieCost = creation.inside('freebieCost')
@@ -180,7 +185,8 @@ function readSystem(r: Reader) {
       clanAttributes: Object.fromEntries(Object.keys(clanAttributes.data).map((clan) => [clan, clanAttributes.numbers(clan)])),
     },
     traitMaximumByGeneration: Object.fromEntries([3, 4, 5, 6, 7, 8].map((generation) => [generation, number(maximum, String(generation))])),
-    bloodByGeneration: Object.fromEntries(Object.keys(blood.data).map((generation) => [Number(generation), number(blood, generation)])),
+    bloodByGeneration: byGeneration('bloodByGeneration'),
+    bloodPerTurnByGeneration: byGeneration('bloodPerTurnByGeneration'),
     willpowerMaximum: number(r, 'willpowerMaximum'),
     boosts: Object.fromEntries(Object.keys(boosts.data).map((trait) => [trait, need(boosts.text(trait), `boosts.${trait}`)])),
     creation: {

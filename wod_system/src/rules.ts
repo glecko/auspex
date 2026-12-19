@@ -44,6 +44,8 @@ export interface Rules {
   }
   traitMaximumByGeneration: Record<number, number>
   bloodByGeneration: Record<number, number>
+  /** Most blood spent in one turn, on everything together. */
+  bloodPerTurnByGeneration: Record<number, number>
   willpowerMaximum: number
   /** Trait to the discipline that adds to every pool with it. */
   boosts: Record<string, string>

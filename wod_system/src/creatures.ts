@@ -10,18 +10,22 @@ export const trackOf = (stats: Stats): HealthLevel[] => stats.track ?? rules.tra
 
 export const startingResolucion = (stats: Stats): number => stats.resolucion ?? rules.resolucion.start
 
-/** The table of the rules, holding on to its first and last entries beyond them. */
-export function maxBlood(generation: number): number {
-  const table = rules.bloodByGeneration
+/** What a table of the rules gives a generation, holding on to its first and last entries beyond them. */
+function forGeneration(table: Record<number, number>, generation: number): number {
   const known = Object.keys(table).map(Number).sort((a, b) => a - b)
   const at = Math.min(known.at(-1)!, Math.max(known[0]!, Math.trunc(generation)))
   return table[at] ?? 0
 }
 
+export const maxBlood = (generation: number): number => forGeneration(rules.bloodByGeneration, generation)
+
+/** Most blood a cainite of this generation can spend in one turn, on everything together. */
+export const maxBloodPerTurn = (generation: number): number => forGeneration(rules.bloodPerTurnByGeneration, generation)
+
 export const generationOf = (generation?: number): number => generation ?? rules.newCharacter.generation
 
 export const cainitePlayerStats = (stats: Stats, generation?: number, resolucion = rules.resolucion.start): Stats => ({
-  ...stats, blood: maxBlood(generationOf(generation)), resolucion, cainite: true,
+  ...stats, blood: maxBlood(generationOf(generation)), bloodPerTurn: maxBloodPerTurn(generationOf(generation)), resolucion, cainite: true,
 })
 
 export function creatureStats(kind: CreatureKind, stats: Stats = NO_STATS, generation?: number, faith?: number): Stats {
@@ -29,6 +33,7 @@ export function creatureStats(kind: CreatureKind, stats: Stats = NO_STATS, gener
   return {
     ...stats, faith: faith || undefined, cainite: cainite || undefined, garou: kind === 'garou' || undefined,
     blood: stats.blood ?? (cainite ? maxBlood(generationOf(generation)) : undefined),
+    bloodPerTurn: cainite ? maxBloodPerTurn(generationOf(generation)) : undefined,
   }
 }
 

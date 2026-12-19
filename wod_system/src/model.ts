@@ -61,6 +61,8 @@ export interface Stats {
   /** Missing for the usual one. */
   track?: HealthLevel[]
   blood?: number
+  /** Cainites only: the most they can spend in one turn, which their generation gives. */
+  bloodPerTurn?: number
   resolucion?: number
   faith?: number
   initiativeBonus?: number
