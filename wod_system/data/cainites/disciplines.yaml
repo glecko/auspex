@@ -759,6 +759,8 @@ Celeridad:
 Creatio Ignis:
   - name: Lanzar llamas
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Con este Poder, el taumaturgo conjura una inquietante llama en su palma que arroja luz, pero no ofrece ningún calor y provoca el Frenesí en otros vampiros. Sin embargo, cuando la libera sobre un objetivo a su vista, quema como el fuego ordinario y está más allá de su control.
 
       **Sistema:** Un éxito es suficiente para conjurar una llama para que ilumine y para liberarla sobre cualquier objetivo en un radio de 10 metros (o yardas). Cada éxito adicional proporciona a la llama diez metros (o yardas) de alcance adicional, hasta el límite del campo visual del taumaturgo. Para arrojar fuego a un objetivo en un combate, tira Percepción + Alerta para golpear y aplicar el daño de acuerdo al nivel del Poder. Para las reglas completas sobre el fuego, ver pág. 358; para las reglas sobre el Rötschreck, ver pág. 357. El fuego taumatúrgico causa daño agravado.
@@ -782,6 +784,8 @@ Creatio Ignis:
 Iter Pernix:
   - name: Viaje raudo
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Este Poder fortalece sutilmente el vigor de mortales, vampiros o animales para que puedan cruzar grandes distancias más rápidamente de lo que podrían de forma normal. No acelera su movimiento de la misma manera que Celeridad. En su lugar, les infunde una determinación por seguir avanzando y un alivio de la fatiga de la marcha constante.
 
       **Sistema:** Elige la cantidad de objetivos y haz una tirada. Cada éxito permite que los objetivos avancen por carreteras a una velocidad de 45 kilómetros (30 millas) por hora durante una hora sin necesidad de descansar ni ningún efecto negativo posterior. No tiene efecto en la velocidad de los movimientos en combate, sólo en los viajes de larga distancia.
@@ -2618,6 +2622,8 @@ Ofuscación:
   - name: Silencio de la muerte
     action: additional
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Con esta rudimentaria comprensión de Ofuscación, el Cainita puede hacer que las cosas a su alrededor queden en silencio, aunque los sonidos fuera del entorno de la víctima pueden colarse y cualquier cosa en el área inmediata se desvanece en la nada. En la mayoría de casos, este halo se mueve con el Silencio de la Muerte.
 
       **Sistema:** No hay tirada. El Poder crea una zona de silencio absoluto alrededor del personaje, con un radio máximo de 7 metros. No se produce ningún sonido dentro de esta zona, aunque cualquiera dentro de ella puede oír los sonidos originados fuera del área de efecto. Además, si el jugador gasta dos puntos de Sangre y el personaje pasa cinco turnos concentrado en una habitación o recinto, el silencio permanece en ella después de que la haya abandonado y dura hasta que él desee. Un personaje no puede crear más de una zona de silencio, así que si desea usar Silencio de la Muerte sobre él mismo (o maldecir otra habitación), la zona de la primera habitación se desvanece automáticamente.
@@ -2626,6 +2632,8 @@ Ofuscación:
   - name: Presencia invisible
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       En este punto, el Cainita puede moverse como si fuera invisible. Las sombras se aferran a él, y ganado y Cainitas por igual miran hacia otro lado, sus mentes no les permiten ver al sombrío monstruo que acecha a su alrededor. Aunque la Disciplina protege de ser visto u oído si se actúa de forma casual, cualquier interacción directa con el mundo rompe la ilusión. El ganado se apartará, inconsciente, para dejar que el Cainita Ofuscado pase, pero si el Cainita pisotea un lecho de rosas, da una patada a un perro dormido o arranca un tapiz por pasar demasiado cerca de él, será descubierto.
 
       **Sistema:** No es necesaria ninguna tirada para conjurar Presencia Invisible. Si un Cainita atrae la atención por un ataque sorpresa, una metedura de pata o por hablar, la atención accidental provocará una tirada de Astucia + Sigilo con una dificultad entre 5 y 9 dependiendo de la cantidad de ruido o calamidades que haya causado. Los intentos voluntarios de violar el secretismo de Presencia Invisible mientras aún se mantiene pueden requerir una mayor dificultad y múltiples éxitos. Por ejemplo, susurrar a un enemigo sin desvelarle tu localización requerirá tres éxitos más o menos a dificultad 7.
@@ -2638,6 +2646,8 @@ Ofuscación:
   - name: Máscara de las mil caras
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       En este punto, el vampiro puede engañar la mente de sus víctimas para ocultar su rostro a plena vista. Es decir, puede estar cara a cara con su víctima y que su verdadera apariencia no se revele. Debido a la fuerza de la mente sobre el cuerpo, el vampiro fuerza a su víctima para que vea una cara que no es la suya.
 
       Ésta podría ser la de un personaje totalmente nuevo y completamente distinto al vampiro o con ligeros cambios de los rasgos del propio Cainita. Puede parecer más alto, de otra región o podría incluso parecer del sexo contrario. Esta habilidad no confiere al vampiro ningún talento especial para imitar o actuar como el rostro que crea; eso depende únicamente de su talento.
@@ -2662,6 +2672,8 @@ Ofuscación:
   - name: Desvanecerse del ojo de la mente
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Ahora el vampiro tiene tanto control sobre lo que sus víctimas pueden ver y lo que no que puede desvanecerse de su vista y de sus demás sentidos. Cuando se encuentra frente a sus víctimas, si lo desea, simplemente desaparece.
 
       Esto puede desencadenar serias reacciones en quienes presencian el evento. Los vampiros se sobresaltan cuando uno de los suyos simplemente se desvanece ante sus ojos. Los humanos, de hecho, olvidarán que el vampiro estaba ahí para empezar. Los humanos de voluntad particularmente débil sucumbirán al pánico y huirán de la zona, aunque pueden recordar o no la causa de su miedo (a discreción del Narrador).
@@ -2678,6 +2690,8 @@ Ofuscación:
   - name: Encubrimiento de la Concurrencia
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Ahora el vampiro extiende su mentira a sus compañeros y engaña a sus víctimas para que vean lo que quiere de un grupo en lugar de poder hacerlo sólo sobre sí mismo.
 
       Si un personaje así oculto hace algo que lo exponga, como en Presencia Invisible, ese individuo queda fuera del engaño. Si el vampiro que creó el engaño se expone a sí mismo, todos a los que ha encubierto quedan expuestos.
@@ -2688,6 +2702,8 @@ Ofuscación:
   - name: Enmascarar al Diablo
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Ahora, el vampiro puede no sólo esconder su presencia a los sentidos, sino ocultar su alma a la vista más allá de la vista. Su aura se vuelve tan plana y anodina que pasa desapercibida, tomando la apariencia genérica de las auras a su alrededor. Incluso su alma se mezcla con las de la multitud. Es más, este Poder disfraza por completo a la Bestia. Ésta simplemente no está ahí para nadie con la habilidad de detectarla. Para cualquier propósito, el vampiro es un humano común y corriente.
 
       **Sistema:** El vampiro desea convertirse en nada y su alma responde. Es más, dado que la Bestia parece estar ausente, todas y cada una de las habilidades, vampíricas o de otro tipo, que podrían tener por objetivo a la Bestia como el Poder de Animalismo Canción de Serenidad (ver pág. 192) fallan sin importar la tirada.
@@ -2696,6 +2712,8 @@ Ofuscación:
     effect: Oculta la señal sobrenatural de la Bestia
   - name: Fortaleza de Silencio
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Este sutil pero potente Poder aísla al vampiro de cualquier molestia indeseada, permitiéndole pensar con claridad y una elevada autoconsciencia. Los Antiguos lo emplean como una forma para aislarse, recuperar la fortaleza mental perdida y elaborar planes rápidamente. Fortaleza de Silencio también puede usarse en otros; cuando se usa de forma ofensiva, provoca un delirio y confusión crecientes, ya que encierra a una víctima en el ensordecedor y enloquecedor bombear de su propia sangre que fluye por cada una de sus venas y arterias, debilitando a los oponentes más duros hasta el borde de la locura.
 
       **Sistema:** Gasta un punto de Sangre. Al activarlo, este Poder invierte los efectos de Silencio de la Muerte, aislando a un personaje de las distracciones externas al tiempo que internamente acalla los ruidos y el parloteo de fondo del propio subconsciente. La dificultad de todas las tiradas basadas en Percepción para los personajes que meditan con Fortaleza de Silencio aumenta en 2. Sin embargo, este control focalizado sobre sus propios pensamientos les permite fortalecer su voluntad, recuperando un punto de Fuerza de Voluntad cada 15 minutos. Después de que un personaje termine de meditar y emerja de Fortaleza de Silencio, la dificultad de todas las tiradas que impliquen Atributos Mentales y Fuerza de Voluntad disminuye en 1 durante el resto de la noche.
@@ -2709,6 +2727,8 @@ Ofuscación:
   - name: Segador del Corazón
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Muchos maestros de Ofuscación tienen la reputación de ser omniscientes por los secretos que reúnen mediante usos creativos de este Poder. Segador del Corazón sondea el subconsciente del objetivo para dar al personaje el aspecto de un individuo por el que la víctima tenga un fuerte apego emocional. Este Poder alivia cualquier duda que el objetivo pudiera tener de la validez del disfraz al dar forma él mismo a los recuerdos más viscerales y puramente emocionales asociados con ese individuo.
 
       **Sistema:** Activa Máscara de las Mil Caras (dificultad igual a la Astucia + Consciencia del objetivo, máximo 9). Si se supera la tirada, el semblante del personaje se transforma en un ser querido muy cercano del objetivo, apropiado para la emoción y relevante para la situación que el vampiro está buscando manipular. El personaje no necesita estar familiarizado, conocer a ese ser querido en concreto o siquiera haber visto su cara. Durante el resto de la escena, cada éxito en la tirada añade dos dados a todas las tiradas Sociales aplicables contra el objetivo e incrementa en 2 la dificultad de todas las tiradas Sociales del objetivo que involucran al personaje. Este Poder no provee al personaje necesariamente con la apariencia de alguien aún vivo o no-vivo; los amigos o enemigos largo tiempo muertos son igual de probables y, en tales casos, el objetivo recuerda el encuentro como un sueño, una visión o una aparición fantasmal.
@@ -2719,6 +2739,8 @@ Ofuscación:
   - name: Ocultar la Creación de Dios
     action: main
     bookText: |-
+      **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
+
       Ocultar la Creación de Dios permite al vampiro eliminar todo recuerdo de su existencia de la realidad. Que algunos Matusalenes puedan ser capaces de lograr tal efecto es puramente teórico. Los eruditos Cainitas señalan (normalmente llenos de miedo) que, si este Poder existe, no hay en absoluto forma de verificarlo, dado que no hay registro alguno.
 
       **Sistema:** El personaje primero entra en un lugar totalmente aislado donde no puedan observarlo, como un ataúd. Tira Astucia + Subterfugio a dificultad 9 y gasta un punto permanente de Fuerza de Voluntad. Con un único éxito, los recuerdos de los personajes directamente asociados con el vampiro se eliminan y olvidan, dando como resultado recuerdos fragmentados y memorias en blanco que confunden a los personajes que tratan de recordar eventos relacionados con el vampiro.
@@ -2737,17 +2759,29 @@ Ogham:
   - name: Consagración de Esus
     action: ritual
     bookText: |-
-      Mediante el fragmento espiritual en su Sangre, un Lhiannan despierta la vida vegetal en su defensa; las raíces y la hierba se enredan en los pies, y los árboles crujen y se revuelven de forma antinatural para bloquear a sus enemigos.
+      **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
+      • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
+      • Si la víctima del sacrificio es de especial importancia (como un noble u otra persona de cierto renombre), el Lhiannan obtiene los Méritos Sintonía Celestial y Memoria Eidética (ver pág. 422) y también puede predecir el clima y los fenómenos celestes (como eclipses, cometas y meteoritos) con perfecta precisión durante el resto de la noche.
+      Ogham es más fuerte en plena naturaleza; la dificultad para lanzar cualquier Poder de Ogham se reduce en 2 si el Lhiannan está a 1,5 kilómetros (1 milla) de cualquier comunidad habitada o área cultivada (como una granja o una villa) y esa bonificación aumenta en 1 por cada kilómetro (media milla) adicional. A no ser que se especifique lo contrario, los Poderes de Ogham duran una escena.
+
+      **Consagración de Esus**: Mediante el fragmento espiritual en su Sangre, un Lhiannan despierta la vida vegetal en su defensa; las raíces y la hierba se enredan en los pies, y los árboles crujen y se revuelven de forma antinatural para bloquear a sus enemigos.
 
       **Sistema:** Lleva una escena preparar este Poder y requiere el sacrificio de un mortal y un árbol vivo con una rama capaz de sostener el peso de un humano adulto. El Lhiannan talla el símbolo de Esus (tres calaveras formando un triángulo rodeando la cabeza de un toro) en el tronco del árbol. Alimenta con un punto de su Sangre al mortal y cuelga a la víctima por el cuello o el tobillo con una cuerda suspendida de la rama del árbol, y entonces desolla a la víctima hasta la muerte. Según la víctima gira, su sangre pinta una espiral en el follaje inferior. Trazar el área lleva un turno y despierta toda la vida vegetal en un diámetro de 3 metros (o yardas), con la víctima como centro. Los Lhiannan suelen colgar múltiples víctimas a intervalos apropiados para extender el área de este Poder.
 
       Cuando se ha diseminado la Sangre de todos los sacrificios, el jugador hace la tirada de activación (Destreza). Si supera la tirada, las plantas permanecen durmientes de forma indefinida hasta que las activa un mortal o Cainita que entre en la zona afectada (los animales y los Lhiannan no despiertan a las plantas). Cuando se activan, quienes están en la zona, a excepción de cualquier Lhiannan, sufren una penalización de –2 a todas las reservas de dados por la distracción y la interferencia física, y reducen a la mitad su velocidad de movimiento. Además, las víctimas deben hacer una tirada de Destreza + Atletismo cada turno para evitar tres dados de daño contundente según las plantas cobran vida haciéndolos tropezar, agarrándolos y asaltándolos en su despertar.
     level: 1
+    traits: [Astucia, Ocultismo]
+    difficulty: 5
     effect: Consagra el territorio con un sacrificio y un árbol vivo
   - name: Glasto de Teutates
     action: ritual
     bookText: |-
-      Al dibujar con Vitae runas místicas en el cuerpo de su sacrificio, un Lhiannan puede invocar espíritus de guerra para que le fortalezcan, dirijan a su Bestia y le preparen para la batalla.
+      **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
+      • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
+      • Si la víctima del sacrificio es de especial importancia (como un noble u otra persona de cierto renombre), el Lhiannan obtiene los Méritos Sintonía Celestial y Memoria Eidética (ver pág. 422) y también puede predecir el clima y los fenómenos celestes (como eclipses, cometas y meteoritos) con perfecta precisión durante el resto de la noche.
+      Ogham es más fuerte en plena naturaleza; la dificultad para lanzar cualquier Poder de Ogham se reduce en 2 si el Lhiannan está a 1,5 kilómetros (1 milla) de cualquier comunidad habitada o área cultivada (como una granja o una villa) y esa bonificación aumenta en 1 por cada kilómetro (media milla) adicional. A no ser que se especifique lo contrario, los Poderes de Ogham duran una escena.
+
+      **Glasto de Teutates**: Al dibujar con Vitae runas místicas en el cuerpo de su sacrificio, un Lhiannan puede invocar espíritus de guerra para que le fortalezcan, dirijan a su Bestia y le preparen para la batalla.
 
       **Sistema:** Lleva una escena preparar este Poder y es necesario un guerrero mortal. El Lhiannan alimenta al guerrero con un puñado de soma (setas psicodélicas) y espera una hora a que éstas hagan efecto. Después traza el símbolo de Teutates (una serpiente anudada en forma de ochos que rodea una triple espiral) desde la cabeza a los pies del guerrero con glasto mezclado con sangre. El Lhiannan se corta la muñeca para ahogar al guerrero con un punto de su Sangre antes de decapitarlo y hace la tirada de activación (Resistencia). Si la supera, el glasto se congela como escarca y entonces comienza a titilar con un siniestro brillo azulado. El glasto permanece activo como máximo una escena; mientras el Lhiannan porte la cabeza, el vampiro disfruta de una serie de ventajas:
 
@@ -2760,7 +2794,12 @@ Ogham:
   - name: Mhallacht de la Cyoeraeth
     action: ritual
     bookText: |-
-      El Lhiannan inflige una mhallacht (maldición) sobre un enemigo grabando el nombre de su objetivo sobre el cuerpo de alguien querido para éste.
+      **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
+      • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
+      • Si la víctima del sacrificio es de especial importancia (como un noble u otra persona de cierto renombre), el Lhiannan obtiene los Méritos Sintonía Celestial y Memoria Eidética (ver pág. 422) y también puede predecir el clima y los fenómenos celestes (como eclipses, cometas y meteoritos) con perfecta precisión durante el resto de la noche.
+      Ogham es más fuerte en plena naturaleza; la dificultad para lanzar cualquier Poder de Ogham se reduce en 2 si el Lhiannan está a 1,5 kilómetros (1 milla) de cualquier comunidad habitada o área cultivada (como una granja o una villa) y esa bonificación aumenta en 1 por cada kilómetro (media milla) adicional. A no ser que se especifique lo contrario, los Poderes de Ogham duran una escena.
+
+      **Mhallacht de la Cyoeraeth**: El Lhiannan inflige una mhallacht (maldición) sobre un enemigo grabando el nombre de su objetivo sobre el cuerpo de alguien querido para éste.
 
       **Sistema:** Preparar este Poder lleva una escena y requiere un amigo mortal o familiar cercano del objetivo. El Lhiannan sujeta al compañero el objetivo en un dolmen que haya levantado (o encontrado), después se corta la muñeca y lo alimenta con un punto de Sangre y un puñado de bayas de muérdago. El Lhiannan usa entonces un instrumento afilado para grabar repetidamente el nombre de su objetivo en ogham por todo el cuerpo del compañero y le pone un torque de metal alrededor del cuello. Una vez la ceremonia está completa, hace una tirada de activación (Carisma). Si supera la tirada, la piel del compañero cambia de color a un verde enfermizo y una espesa niebla (de tres metros o yardas de alto y otros tres de ancho) se forma alrededor del compañero, siguiendo sus movimientos. Al penetrar en ella, la niebla entorpece toda la visión normal en dos metros (cinco pies). El Lhiannan libera al compañero, que corre aterrorizado hacia el lugar donde cree que está el objetivo mientras grita el nombre de éste de forma contínua en un tono estridente. Buscará día y noche hasta que encuentre al objetivo (o sea destruido en el intento) sin necesitar comida, agua o descanso.
 
@@ -2768,22 +2807,38 @@ Ogham:
 
       Además de los efectos estándar, si la mhallacht se lleva a cabo en las fechas correspondientes a Yule (20 a 23 de diciembre), Imbolc (2 de febrero), Ostara (19 a 22 de marzo), Beltaine (1 de mayo), Pleno Verano (19 a 23 de junio), Lughnasadh (1 de agosto), Mabon (21 a 24 de septiembre) o Samhain (1 de noviembre), el Lhiannan puede conmemorar a Cernunnos clavando y atando la cornamenta de un venado a la cabeza del compañero. Cuando el Poder surte efecto, el objetivo debe superar una tirada de Coraje a dificultad 8. Si es un mortal y falla la tirada, se ve sobrecogido por el miedo y huye en dirección opuesta al compañero hasta que se derrumba de cansancio. Si el objetivo es un Cainita y falla la tirada, la dificultad de todas las tiradas para evitar el Frenesí aumenta en 2.
     level: 3
+    traits: [Astucia, Ocultismo]
+    difficulty: 6
     effect: Maldice a un enemigo mediante un vínculo personal y un dolmen
   - name: Glasto de Taranis
     action: ritual
     bookText: |-
-      Quemando una efigie del dios del cielo y marcando su pecho con un sello ancestral, un Lhiannan está parcialmente protegido frente a la furiosa maldición de las llamas y el Sol.
+      **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
+      • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
+      • Si la víctima del sacrificio es de especial importancia (como un noble u otra persona de cierto renombre), el Lhiannan obtiene los Méritos Sintonía Celestial y Memoria Eidética (ver pág. 422) y también puede predecir el clima y los fenómenos celestes (como eclipses, cometas y meteoritos) con perfecta precisión durante el resto de la noche.
+      Ogham es más fuerte en plena naturaleza; la dificultad para lanzar cualquier Poder de Ogham se reduce en 2 si el Lhiannan está a 1,5 kilómetros (1 milla) de cualquier comunidad habitada o área cultivada (como una granja o una villa) y esa bonificación aumenta en 1 por cada kilómetro (media milla) adicional. A no ser que se especifique lo contrario, los Poderes de Ogham duran una escena.
+
+      **Glasto de Taranis**: Quemando una efigie del dios del cielo y marcando su pecho con un sello ancestral, un Lhiannan está parcialmente protegido frente a la furiosa maldición de las llamas y el Sol.
 
       **Sistema:** Lleva tres noches preparar este Poder y requiere una víctima mortal. Durante las tres noches de preparación, el Lhiannan debe construir un hombre de mimbre de 8 metros (25 pies) de alto. Una vez construido, el jugador gasta cinco puntos de Sangre a lo largo de cinco turnos mientras el Lhiannan corta su muñeca y salpica de Sangre la efigie. El Lhiannan encierra a su sacrificio mortal dentro de la efigie y entonces le prende fuego. El hombre de mimbre arde hasta convertirse en cenizas, lo que lleva unas tres horas. Si el Lhiannan tiene un recipiente de alguna clase, puede guardar las cenizas recogidas para usarlas más adelante. Después, mezcla algo de cenizas con glasto y gasta un turno pintando el símbolo de Taranis (una rueda de ocho radios) en su pecho desnudo. Una vez trazado el símbolo, el jugador hace la tirada de activación (Resistencia). Si la supera, el símbolo abrasa su piel con el ruido de un trueno, causándole un nivel no absorbible de daño agravado y dejándole una suave y carbonizada cicatriz grisácea. Mientras el Poder esté activo, el Lhiannan es inmune al Rötschreck y todo el daño debido al fuego y la luz solar se considera letal y puede absorberse de forma normal. Sólo puede invocarse Glasto de Taranis una vez a partir de las cenizas de un solo hombre de mimbre.
     level: 4
+    traits: [Astucia, Ocultismo]
+    difficulty: 7
     effect: Requiere tres noches y una efigie de mimbre
   - name: Sed de Donn
     action: ritual
     bookText: |-
-      Sed de Donn permite al Lhiannan drenar la misma sangre de la Tierra mediante su fragmento espiritual. Suelen usar este Poder para arruinar cosechas y extender la desolación en comunidades civilizadas.
+      **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
+      • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
+      • Si la víctima del sacrificio es de especial importancia (como un noble u otra persona de cierto renombre), el Lhiannan obtiene los Méritos Sintonía Celestial y Memoria Eidética (ver pág. 422) y también puede predecir el clima y los fenómenos celestes (como eclipses, cometas y meteoritos) con perfecta precisión durante el resto de la noche.
+      Ogham es más fuerte en plena naturaleza; la dificultad para lanzar cualquier Poder de Ogham se reduce en 2 si el Lhiannan está a 1,5 kilómetros (1 milla) de cualquier comunidad habitada o área cultivada (como una granja o una villa) y esa bonificación aumenta en 1 por cada kilómetro (media milla) adicional. A no ser que se especifique lo contrario, los Poderes de Ogham duran una escena.
+      
+      **Sed de Donn**: Sed de Donn permite al Lhiannan drenar la misma sangre de la Tierra mediante su fragmento espiritual. Suelen usar este Poder para arruinar cosechas y extender la desolación en comunidades civilizadas.
 
       **Sistema:** Lleva una escena preparar este Poder y requiere un mínimo de un sacrificio mortal. El Lhiannan sujeta al sacrificio en un dolmen que haya erigido (o encontrado), y corta su muñeca y da un punto de Sangre a la víctima (o víctimas) antes de hundir un instrumento afilado en su diafragma. El jugador hace entonces la tirada de activación (Fuerza), la dificultad disminuye en 1 por cada víctima sacrificada por encima de la primera (hasta un mínimo de 4). Si supera la tirada, el Lhiannan sufre del Defecto Toque de Escarcha (ver pág. 426), pero gana la habilidad de consumir la energía espiritual de la misma tierra durante el resto de la noche. Cada “trago” lleva un turno y le permite recuperar un punto temporal de Fuerza de Voluntad y un punto de Sangre al tiempo que agota las energías de la zona, convirtiendo una extensión de tierra de 3 metros (10 pies) de radio en un erial incapaz de sostener vida alguna durante todo un año. Si Sed de Donn se realiza en un área de especial poder y significado (como la Danza del Gigante [N.d.T.: Stonehenge]), el Lhiannan gana de forma permanente un Espíritu Mentor (ver pág. 426), si no lo tiene ya.
     level: 5
+    traits: [Astucia, Ocultismo]
+    difficulty: 8
     effect: Prepara un sacrificio en un dolmen para alimentar al oficiante
 
 Potencia:
@@ -3700,6 +3755,8 @@ Serpentis:
   - name: Mirada Encantadora
     action: main
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       Este Poder convierte al vampiro en la proverbial llama para una polilla. El Setita adquiere un rasgo atractivo y encantador, como los ojos dorados de una serpiente o un brillo perlado en la piel. Puede paralizar con una mirada y los mortales a su alrededor se ven atraídos por él. Estos rasgos son siempre sutilmente sobrenaturales; si alguien presta atención, traicionan la naturaleza inhumana del Setita, pero la observación casual no revela nada.
 
       **Sistema:** No es necesaria ninguna tirada. Mientras esté activo, el Setita disfruta de –1 de dificultad a todas las tiradas Sociales debido a su rasgo atractivo. Su mirada paralizante sólo puede afectar a un único personaje, que debe prestar atención al vampiro. La mirada afectará tanto a personajes sobrenaturales como mortales, pero los personajes sobrenaturales pueden gastar un punto temporal de Fuerza de Voluntad y tirar Fuerza de Voluntad (la dificultad es igual al Carisma + Subterfugio del vampiro) para romper la mirada. Un personaje afectado rompe la mirada si está claramente en peligro.
@@ -3707,6 +3764,8 @@ Serpentis:
     effect: Dificultad social −1. Paraliza a un mortal con contacto visual; un sobrenatural puede resistir
   - name: Fauces Tifónicas
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       La mandíbula del vampiro se convierte en una cosa feroz y maleable que puede controlar en una amplia variedad de formas. Su mandíbula se distiende hasta su pecho, sus colmillos crecen hasta tener el tamaño de dagas, su lengua se bifurca en la punta y puede golpear hasta a un metro de distancia, y su garganta se expande para consumir cualquier cosa que pueda rodear con su boca. Puede escoger adoptar algunas o todas estas adaptaciones cuando activa Fauces Tifónicas.
 
       **Sistema:** Gasta un punto de Sangre para activar de forma refleja Fauces Tifónicas. Los latigazos de la lengua causan daño agravado (dificultad 7 para atacar, Fuerza de daño) y puede usarse como un ataque adicional con el propósito de las acciones múltiples (ver pág. 322). Además, si hiere al enemigo, la probóscide de su lengua le permite alimentarse de su víctima como si lo hubiese mordido. Esto causa un Beso similar a un mordisco. Además, no sufre penalización por la oscuridad cuando su lengua esté extendida. Sus fauces le permiten hacer ataques de mordisco sin una presa. Los mordiscos con éxito causan un dado adicional de daño e inician una presa de forma automática. Cuando muerde a un oponente, su garganta alargada puede consumir cinco puntos de Sangre por turno en lugar de tres.
@@ -3718,6 +3777,8 @@ Serpentis:
     effect: Lengua como ataque adicional de Fuerza agravado; también permite beber Sangre
   - name: Carne de Serpiente
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       Con este Poder, la carne del Setita se vuelve correosa, escamosa, babosa o monstruosa de alguna otra forma. Su cuerpo se vuelve flexible y maleable y resulta más difícil herirlo.
 
       **Sistema:** Gasta un punto de Sangre para cambiar de forma refleja. Carne de Serpiente reduce la dificultad de las tiradas de absorción a 5. Puede usar su Resistencia para absorber cualquier daño agravado que no cause el fuego o la luz del Sol. Puede escurrirse por cualquier abertura lo bastante amplia para que entre su cabeza. Por último, puede escapar de forma refleja de cualquier presa.
@@ -3729,6 +3790,8 @@ Serpentis:
     effect: Absorbe a D5 y puede usar Resistencia contra agravado que no provenga de fuego o luz solar
   - name: Avatar Tifónico
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       Ahora el Setita puede convertirse en una bestia tifónica, una criatura de leyenda. Se presenta como un alto chacal con una cola dura bífida y con pinchos, orejas en pico y un largo hocico. Las bestias tifónicas son rojas, negras o una combinación de ambos colores. Alternativamente, puede tomar una forma híbrida de humano y serpiente con una larga cola prensil en lugar de piernas. Los Setitas también usan esta clase de “forma de guerra” con funciones religiosas.
 
       **Sistema:** Gasta un punto de Sangre. La transformación lleva tres turnos, pero puede reducirse un turno con puntos Serpentis adicionales de Sangre. Cuatro puntos de Sangre hacen que la transformación sea refleja.
@@ -3744,6 +3807,8 @@ Serpentis:
     effect: Toma forma de serpiente en tres turnos. Sangre adicional acelera el cambio; con cuatro es reflejo
   - name: Madre de Monstruos
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       Equidna era conocida como la Madre de Monstruos. Este Poder permite al Setita dar a luz pequeñas bestias tifónicas de su piel. Los monstruos crecen de su piel, empezando por abrir los ojos y las bocas desde su carne, después desgarran su cuerpo y toman parte de él con ellos. Estos monstruos tienen una inteligencia infantil y comprenden al vampiro cuando habla. Siguen sus órdenes sin excepción y no puede ordenárseles que abandonen su deber ni asustarlas para ello. Algunos Setitas pueden crear otros monstruos mitológicos. Persisten los rumores de que algunos Setitas pueden crear humanos rudimentarios a partir de su carne.
 
       **Sistema:** Gasta uno o más puntos de Sangre y marca un nivel de Salud de tu hoja de personaje. Ese nivel no puede recuperarse mientras la bestia permanezca fuera del vampiro. El primer punto de Sangre crea al monstruo, los puntos adicionales actúan como una reserva de Sangre que la bestia puede usar para sanar daño (de la misma forma que puede el vampiro) o para activar ella misma los Poderes de Serpentis de nivel 1 a 4 del vampiro.
@@ -3764,6 +3829,8 @@ Serpentis:
   - name: Veneno de Equidna
     action: main
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       A este nivel, el mordisco del vampiro se vuelve venenoso como el de la víbora de la muerte.
 
       **Sistema:** Gasta un punto de Sangre. Los colmillos del vampiro se vuelven huecos y generan veneno. Cualquier personaje al que el vampiro muerda sufre daño por el veneno. Las víctimas afectadas sufren tantos puntos de daño letal como el valor de Serpentis del Setita, además de cualquier daño que pueda haber causado el mordisco. Los humanos que sobreviven al daño quedan paralizados (–5 a todas las acciones) y deben superar una tirada de Resistencia cada 30 segundos durante cinco minutos o mueren.
@@ -3773,6 +3840,8 @@ Serpentis:
   - name: Forma de Tormenta
     action: main
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       Set era conocido como un dios de las tormentas. Con este Poder, el vampiro se convierte temporalmente en una tormenta, diseminando su cuerpo en una furiosa nube de viento, lluvia y rayos que azota sin descanso todo a su paso.
 
       **Sistema:** La transformación lleva un turno completo. Gasta 2 puntos de Sangre por turno mientras permanezcas en Forma de Tormenta. El vampiro se convierte en una tormenta. Esta impía tormenta ocupa hasta 3 metros por punto de Serpentis del vampiro y puede moverse a la mitad de su velocidad normal. En esta forma se vuelve inmune al daño físico. Aumenta todas las dificultades de Percepción en 3. Tira su Serpentis como daño contundente cada turno contra cada personaje dentro de la tormenta. Si gasta un punto de Sangre puede invocar un rayo para que golpee a un enemigo. El ataque requiere una tirada de Percepción + Ocultismo y causa un daño agravado igual a los puntos de Serpentis del vampiro. No puede bloquearse o pararse, sólo esquivarse o absorberse.
@@ -3784,6 +3853,8 @@ Serpentis:
   - name: Furia de Cerbero
     action: main
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       El hijo de Equidna y Tifón, Cerbero, guarda las puertas del inframundo con sus tres cabezas. Con este Poder, el Setita desarrolla dos cabeza adicionales que pueden usarse para atacar a sus víctimas.
 
       **Sistema:** Gasta dos puntos de Sangre. El Setita desarrolla dos cabezas adicionales en su pecho, hombros o espalda. Ambas reciben una acción completa por turno. Éstas se limitan a las acciones que pueda realizar una cabeza, como morder o usar un Poder de Dominación. Si activa Fauces Tifónicas, estas cabezas adicionales se benefician de dicho Poder.
@@ -3795,6 +3866,8 @@ Serpentis:
   - name: Cabeza de Dios
     action: main
     bookText: |-
+      **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
+
       Esta aterradora habilidad concede al Setita la apariencia de un dios. Aunque la mayoría de los Setitas usan este Poder adoptando la cabeza de una bestia de forma similar a los dioses egipcios, cada Setita manifiesta Cabeza de Dios de forma diferente. Algunos crecen un metro de altura. Otros adoptan una reluciente piel dorada. Se manifieste como se manifieste, siempre lo hace de forma obvia y sobrecogedora.
 
       **Sistema:** Gasta tres puntos de Sangre y un turno. Cuando adquieras Cabeza de Dios, determina sus efectos específicos. Puedes adquirir otras formas de Cabeza de Dios como Poderes de nueve puntos adicionales. Divide los puntos de Serpentis del personaje entre sus Atributos, con no más de la mitad de ellos yendo a un único Atributo. Esto puede elevar una puntuación por encima del límite de Generación del vampiro. Cabeza de Dios también permite un efecto de juego adicional, pero debe decidirse junto con el Narrador al adquirir el Poder. Por ejemplo, un Setita con piel de rubí podría no sufrir daño de los ataques físicos, o un vampiro que refulge como el Sol podría causar Rötschreck y tres niveles de daño agravado por turno a los vampiros junto a él.
