@@ -7,7 +7,6 @@ generation: 8
 portrait: img-toreador-hermanos-bercy
 blood: 15
 resolucion: 3
-initiativeBonus: 4
 traits:
   Fuerza: 4
   Destreza: 5

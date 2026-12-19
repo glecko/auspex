@@ -3,11 +3,11 @@ id: routier
 name: Routier
 kind: mortal
 resolucion: 1
-initiativeBonus: 1
 traits:
   Fuerza: 2
   Destreza: 2
   Resistencia: 2
+  Astucia: 1
   Armas C.C.: 2
   Fuerza de Voluntad: 2
 weapons:

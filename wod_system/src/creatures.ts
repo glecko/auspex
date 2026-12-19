@@ -354,7 +354,7 @@ export const absorption = ({ traits }: Stats) => ({
 })
 
 export const initiative = (stats: Stats, die: number): number =>
-  rules.initiative.reduce((sum, t) => sum + (stats.traits[t] ?? 0), stats.initiativeBonus ?? 0) + die
+  sumTraits(stats, rules.initiative) + (stats.initiativeBonus ?? 0) + die
 
 export const isInitiativeDie = (value: number): boolean => Number.isInteger(value) && value >= 1 && value <= 10
 

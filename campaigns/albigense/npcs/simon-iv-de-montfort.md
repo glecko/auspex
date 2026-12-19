@@ -6,11 +6,11 @@ kind: mortal
 faith: 3
 portrait: img-simon-de-montfort
 resolucion: 0
-initiativeBonus: 3
 traits:
   Fuerza: 2
   Destreza: 2
   Resistencia: 5
+  Astucia: 3
   Armas C.C.: 3
   Tiro con Arco: 3
   Fuerza de Voluntad: 5

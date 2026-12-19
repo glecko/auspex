@@ -5,11 +5,11 @@ kind: mortal
 faith: 2
 portrait: img-inquisitor
 resolucion: 1
-initiativeBonus: 2
 traits:
   Fuerza: 1
   Destreza: 2
   Resistencia: 2
+  Astucia: 2
   Armas C.C.: 2
   Fuerza de Voluntad: 4
 weapons:

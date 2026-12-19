@@ -3,11 +3,11 @@ id: peregrino-cruzado
 name: Peregrino cruzado
 kind: mortal
 resolucion: 0
-initiativeBonus: 2
 traits:
   Fuerza: 1
   Destreza: 1
   Resistencia: 1
+  Astucia: 2
   Armas C.C.: 1
   Fuerza de Voluntad: 1
 weapons:

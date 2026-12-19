@@ -8,7 +8,6 @@ generation: 8
 portrait: img-trio-assamita
 blood: 15
 resolucion: 3
-initiativeBonus: 3
 traits:
   Fuerza: 5
   Destreza: 4

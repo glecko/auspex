@@ -58,7 +58,7 @@ bloodByGeneration: { "4": 50, "5": 40, "6": 30, "7": 20, "8": 15, "9": 14, "10":
 # Fuerza de Voluntad does not depend on the generation.
 willpowerMaximum: 10
 
-# A discipline that adds its score to every pool with this trait, attack or damage, unless the pool already names it.
+# A discipline that adds its score to every pool with this trait, attack, damage or initiative, unless the pool already names it.
 boosts: { Destreza: Celeridad, Fuerza: Potencia }
 
 # The year changes on this day, not on 1 January. Dates before it belong to the year before.

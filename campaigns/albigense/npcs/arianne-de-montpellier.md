@@ -6,7 +6,6 @@ kind: cainita
 clan: Toreador
 generation: 7
 portrait: img-arianne-de-montpellier
-initiativeBonus: 6
 traits:
   Fuerza: 5
   Destreza: 6

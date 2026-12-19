@@ -3,7 +3,6 @@ id: sluagh
 name: Sluagh
 kind: otro
 portrait: img-sluagh
-initiativeBonus: 2
 traits:
   Fuerza: 3
   Destreza: 3
