@@ -1,0 +1,8 @@
+name: Guerra civil lituana
+players: [alejandro, roland, arnau, jordi, pakr]
+tv:
+  health: true
+  penalty: true
+  blood: true
+  resolucion: true
+  always: false

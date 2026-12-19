@@ -1,0 +1,34 @@
+{
+  "session": "praga-y-el-secuestro-de-bela",
+  "today": "1347-09-29",
+  "party": {
+    "alejandro": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    },
+    "roland": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    },
+    "arnau": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    },
+    "jordi": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    },
+    "pakr": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    }
+  },
+  "image": null,
+  "song": "song-kcd2-trotsky-theme",
+  "combat": null
+}

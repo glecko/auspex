@@ -1,0 +1,5 @@
+id: igor-en-pavilniai
+title: Igor en Pavilniai
+enemies:
+  - npc: igor
+    visibility: nameless

@@ -1,0 +1,15 @@
+id: boss-final-hanul
+title: Boss final Hanul
+enemies:
+  - npc: hanul-de-riga
+  - npc: kara-vlashi
+  - npc: skomantas-el-yotvingio
+  - npc: sergius-radvila
+    visibility: nameless
+    reinforcement: true
+  - npc: astikai
+    visibility: nameless
+    reinforcement: true
+  - npc: igor
+    visibility: nameless
+    reinforcement: true

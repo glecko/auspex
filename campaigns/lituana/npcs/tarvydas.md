@@ -1,0 +1,20 @@
+---
+id: tarvydas
+name: Tarvydas
+kind: cainita
+clan: Tremere
+generation: 7
+city: Platelai
+portrait: img-tr-tarvydas
+---
+
+- Principe de Platelai.
+- Especializado en Potestas Tempestatum y en Dominación.
+- Es el principal predicador de los telyavelicos, dedicándose a visitar pueblos paganos, haciendo sermones, hablando con sus habitantes y escuchando sus preocupaciones.
+  - Es altamente conocido y popular entre los humanos de Samogitia.
+- “Tarvydas” es un nombre adoptado para parecer más cercano a la población. Su nombre de nacimiento es Guillem y es originario de Urgell.
+  - Habla lituano con un sutil acento, a Arnau de Entença le puede recordar al suyo.
+- Fue reclutado por Mikova, cuando le habló de la posibilidad de recuperar su humanidad le resonó muchísimo, dejó su vida en el sur y se vino a Samogitia.
+- **Refugio:** Un templo sumergido bajo las aguas del lago Plateliai. El templo tiene una cámara no inundada (a la que solo se puede acceder buceando). Se ha dedicado a tapar las goteras y hacerlo un sitio adecuado para guardar libros y documentos.
+  - Como viaja mucho, apenas usa su Refugio y por tanto no le importa lo inconveniente que es acceder a él.
+  - Si los PJs visitan el refugio encontraran materiales y libros sobre rituales pero tambien literatura y poesia catalano-aragonesa. Hay un ejemplar del Cantar de la Croada, de Guilhem de Tudela.

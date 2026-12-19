@@ -1,0 +1,265 @@
+img-bestia-salvaje:
+  file: images/bestia-salvaje.png
+  title: Bestia Salvaje
+  tags: [retrato]
+img-astikai-crinos:
+  file: images/astikai-crinos.png
+  title: Astikai (Crinos)
+  tags: [retrato, Genuina Lituania]
+img-sergius-radvila-crinos:
+  file: images/sergius-radvila-crinos.png
+  title: Sergius Radvila (Crinos)
+  tags: [retrato, Genuina Lituania]
+img-igor-crinos:
+  file: images/igor-crinos.png
+  title: Igor (Crinos)
+  tags: [retrato, Genuina Lituania]
+img-aldona-gediminaite:
+  file: images/aldona-gediminaite.png
+  title: Aldona Gediminaitė
+  tags: [retrato, Trakai]
+img-allheyt-nosferatu:
+  file: images/allheyt-nosferatu.png
+  title: Allheyt iš šulinio
+  tags: [retrato, Vilnius]
+img-anna-vytautiene:
+  file: images/anna-vytautiene.png
+  title: Anna Vytautienė
+  tags: [retrato, Vilnius]
+img-bocek-de-kunstat:
+  file: images/bocek-de-kunstat.png
+  title: Boček de Kunštát
+  tags: [retrato, Trakai]
+img-bocek-zulo-form:
+  file: images/bocek-zulo-form.png
+  title: Boček de Kunštát (zulo)
+  tags: [retrato, Trakai]
+img-fra-gotthard:
+  file: images/fra-gotthard.png
+  title: Fra Gotthard
+  tags: [retrato, Vilnius]
+img-hanul-de-riga:
+  file: images/hanul-de-riga.png
+  title: Hanul de Riga
+  tags: [retrato, Vilnius]
+img-hanul-zulo-form:
+  file: images/hanul-zulo-form.png
+  title: Hanul de Riga (zulo)
+  tags: [retrato, Vilnius]
+img-jogaila:
+  file: images/jogaila.png
+  title: Jogaila
+  tags: [retrato, Vilnius]
+img-jutta-de-luxemburgo:
+  file: images/jutta-de-luxemburgo.png
+  title: Jutta de Luxemburgo
+  tags: [retrato, Praga]
+img-kara-vlashi:
+  file: images/kara-vlashi.png
+  title: Kara Vlashi
+  tags: [retrato, Vilnius]
+img-kestutis:
+  file: images/kestutis.png
+  title: Kęstutis
+  tags: [retrato, Trakai]
+img-lao-tse:
+  file: images/lao-tse.png
+  title: Lao-Tse
+  tags: [retrato, Kražiai]
+img-lhiannan:
+  file: images/lhiannan.png
+  title: Lhiannan
+  tags: [Arboleda Lhiannan]
+img-linaje-lobo-de-hierro:
+  file: images/linaje-lobo-de-hierro.png
+  title: Linaje del Lobo de Hierro
+  tags: [retrato, Genuina Lituania]
+img-rudolf-brandl:
+  file: images/rudolf-brandl.png
+  title: Rudolf Brandl
+  tags: [retrato, Praga]
+img-skomantas-el-yotvingio:
+  file: images/skomantas-el-yotvingio.png
+  title: Skomantas el Yotvingio
+  tags: [retrato, Genuina Lituania]
+img-skomantas-el-yotvingio-zulo:
+  file: images/skomantas-el-yotvingio-zulo.png
+  title: Skomantas el Yotvingio (zulo)
+  tags: [retrato, Genuina Lituania]
+img-tr-asleg:
+  file: images/tr-asleg.png
+  title: Asleg
+  tags: [retrato, Samogitia]
+img-tr-geoffroy-de-paris:
+  file: images/tr-geoffroy-de-paris.png
+  title: Geoffroy de Paris (Lingvenis)
+  tags: [retrato, Samogitia]
+img-tr-mikova:
+  file: images/tr-mikova.png
+  title: Mikova
+  tags: [retrato, Samogitia]
+img-tr-tarvydas:
+  file: images/tr-tarvydas.png
+  title: Tarvydas
+  tags: [retrato, Samogitia]
+img-uliana-de-tver:
+  file: images/uliana-de-tver.png
+  title: Uliana de Tver
+  tags: [retrato, Vilnius]
+img-ulrich-von-jungingen:
+  file: images/ulrich-von-jungingen.png
+  title: Ulrich von Jungingen
+  tags: [retrato, Marienburg]
+img-vytautas:
+  file: images/vytautas.png
+  title: Vytautas
+  tags: [retrato, Trakai]
+img-winrich-von-kniprode:
+  file: images/winrich-von-kniprode.png
+  title: Winrich von Kniprode
+  tags: [retrato, Wehlau]
+img-zev:
+  file: images/zev.png
+  title: Zev
+  tags: [retrato, Kražiai]
+img-estatuas-de-la-edad-del-bronce:
+  file: images/estatuas-de-la-edad-del-bronce.png
+  title: Estatuas de la Edad del Bronce
+  tags: [Catacumba de Kražiai]
+img-puerta-de-gemas:
+  file: images/puerta-de-gemas.png
+  title: Puerta de gemas
+  tags: [Catacumba de Kražiai]
+img-castillo-de-krivoklat-refugio-de-bela:
+  file: images/castillo-de-krivoklat-refugio-de-bela.png
+  title: Castillo de Křivoklát, refugio de Bela
+  tags: [sesión 1]
+img-arboleda-lhiannan:
+  file: images/arboleda-lhiannan.png
+  title: Arboleda Lhiannan
+  tags: [Arboleda Lhiannan]
+img-dibujos-rupestres:
+  file: images/dibujos-rupestres.png
+  title: Dibujos rupestres
+  tags: [Arboleda Lhiannan]
+img-praga-y-el-castillo-de-krivoklat:
+  file: images/praga-y-el-castillo-de-krivoklat.png
+  title: Praga y el castillo de Křivoklát
+  tags: [Praga]
+img-cuencos-con-numeros-romanos:
+  file: images/cuencos-con-numeros-romanos.png
+  title: Cuencos con números romanos
+  tags: [Catacumba de Trakai]
+img-santuario-pagano-de-trakai:
+  file: images/santuario-pagano-de-trakai.png
+  title: Santuario pagano de Trakai
+  tags: [Catacumba de Trakai]
+img-trakai-en-verano:
+  file: images/trakai-en-verano.png
+  title: Trakai en verano
+  tags: [Trakai]
+img-trakai-en-invierno:
+  file: images/trakai-en-invierno.png
+  title: Trakai en invierno
+  tags: [Trakai]
+img-castillo-de-vilnius-mazmorras:
+  file: images/castillo-de-vilnius-mazmorras.png
+  title: Castillo de Vilnius, mazmorras
+  tags: [Rescate de Vytautas]
+img-castillo-de-vilnius-mazmorras-plano:
+  file: images/castillo-de-vilnius-mazmorras-plano.png
+  title: Castillo de Vilnius, mazmorras (plano)
+  tags: [Rescate de Vytautas]
+img-castillo-de-vilnius-planta-0:
+  file: images/castillo-de-vilnius-planta-0.png
+  title: Castillo de Vilnius, planta 0
+  tags: [Rescate de Vytautas]
+img-castillo-de-vilnius-planta-0-plano:
+  file: images/castillo-de-vilnius-planta-0-plano.svg
+  title: Castillo de Vilnius, planta 0 (plano)
+  tags: [Rescate de Vytautas]
+img-castillo-de-vilnius-planta-1:
+  file: images/castillo-de-vilnius-planta-1.png
+  title: Castillo de Vilnius, planta 1
+  tags: [Rescate de Vytautas]
+img-castillo-de-vilnius-planta-1-plano:
+  file: images/castillo-de-vilnius-planta-1-plano.png
+  title: Castillo de Vilnius, planta 1 (plano)
+  tags: [Rescate de Vytautas]
+img-mapa-de-kaunas:
+  file: images/mapa-de-kaunas.png
+  title: Mapa de Kaunas
+  tags: [mapa, Kaunas]
+img-mapa-politico-de-europa:
+  file: images/mapa-politico-de-europa.png
+  title: Mapa político de Europa
+  tags: [mapa]
+img-ficha-de-personaje:
+  file: images/ficha-de-personaje.png
+  title: Ficha de personaje
+  tags: [imprimible, Ficha de personaje]
+img-la-rabia-de-arnau:
+  file: images/la-rabia-de-arnau.png
+  title: La rabia de Arnau
+  tags: [jugadores, "Correo a los jugadores: de camino a Lituania"]
+img-bela-premyslida:
+  file: images/bela-premyslida.jpeg
+  title: Bela Přemyslida
+  tags: [retrato]
+img-arnau:
+  file: images/arnau.png
+  title: Arnau
+  tags: [retrato, jugadores]
+img-pakr:
+  file: images/pakr.jpg
+  title: Pakr
+  tags: [retrato, jugadores]
+img-roland:
+  file: images/roland.png
+  title: Roland
+  tags: [retrato, jugadores]
+img-simbolo-del-sol-y-la-luna:
+  file: images/simbolo-del-sol-y-la-luna.png
+  title: Símbolo del sol y la luna
+  tags: [Catacumba de Trakai]
+img-costes-de-creacion-de-personaje:
+  file: images/costes-de-creacion-de-personaje.png
+  title: Costes de creación de personaje
+  tags: ["Correo a los jugadores: introducción"]
+img-batalla:
+  file: images/batalla.png
+  title: Batalla
+  tags: ["Correo a los jugadores: introducción"]
+img-costes-de-experiencia:
+  file: images/costes-de-experiencia.png
+  title: Costes de experiencia
+  tags: ["Correo a los jugadores: introducción"]
+img-reunion-de-encapuchados:
+  file: images/reunion-de-encapuchados.png
+  title: Reunión de encapuchados
+  tags: ["Correo a los jugadores: introducción"]
+img-grabado-de-la-peste:
+  file: images/grabado-de-la-peste.png
+  title: Grabado de la peste
+  tags: ["Correo a los jugadores: introducción"]
+img-pakr-y-la-pantera-espiritual:
+  file: images/pakr-y-la-pantera-espiritual.png
+  title: Pakr y la pantera espiritual
+  tags: ["Correo a los jugadores: introducción"]
+img-carta-de-jutta:
+  file: images/carta-de-jutta.png
+  title: Carta de Jutta
+  tags: ["Correo a los jugadores: introducción"]
+img-de-praga-a-vilna:
+  file: images/de-praga-a-vilna.png
+  title: De Praga a Vilna
+  tags: ["Correo a los jugadores: de camino a Lituania"]
+song-kcd2-trotsky-theme:
+  url: https://www.youtube.com/watch?v=qdjK7xdWDME
+  title: KCD2 Trotsky Theme
+  tags: [Praga, sesión 1]
+song-lamento-pagano:
+  url: https://www.youtube.com/watch?v=yy2o5tdrVVY
+  start: 8
+  title: Lamento pagano
+  tags: [Vilnius, Velatorio de Algirdas]

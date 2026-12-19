@@ -1,0 +1,11 @@
+id: murallas-de-trakai-tremere
+title: Murallas de Trakai (Tremere)
+enemies:
+  - npc: dannila
+    visibility: nameless
+  - npc: asleg
+    visibility: nameless
+  - npc: geoffroy-de-paris-lingvenis
+    visibility: nameless
+  - npc: elemental-de-tierra
+    reinforcement: true

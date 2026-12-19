@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Floor plan rescaled to fill an A4 sheet in landscape orientation (297 x 210 mm).
+     Adjustments in this revision:
+       * Re-added the door between the Library and the corridor to its south (east corridor).
+       * South-east corner corridor is L-shaped: its divider with the east corridor sits
+         about half a Chapel-height higher, leaving a vertical arm up the far-east edge.
+       * A short stub of the Lobby's south corridor is shown protruding below the building.
+       * Lobby and the SE corridor are shorter; the reclaimed height is given to the
+         Throne room, Laundry and Chapel. -->
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="297mm" height="210mm" viewBox="0 0 297 210"
+     font-family="Georgia, 'Times New Roman', serif">
+
+  <!-- Page background -->
+  <rect x="0" y="0" width="297" height="210" fill="#ffffff"/>
+
+  <!-- ==================== ROOMS / CORRIDORS / STAIRS (walls) ==================== -->
+  <g fill="#ffffff" stroke="#000000" stroke-width="1.6" stroke-linejoin="miter">
+    <!-- West column -->
+    <rect x="6"   y="6"   width="52"  height="34"/>   <!-- Stairs NW (room) -->
+    <rect x="6"   y="40"  width="52"  height="24"/>   <!-- Pantry -->
+    <rect x="6"   y="64"  width="52"  height="86"/>   <!-- Servant Bedroom -->
+    <rect x="6"   y="150" width="74"  height="46"/>   <!-- Kitchen -->
+
+    <!-- Top rooms -->
+    <rect x="58"  y="6"   width="76"  height="58"/>   <!-- Barracks -->
+    <rect x="134" y="6"   width="76"  height="58"/>   <!-- Armours and weapons storage -->
+    <rect x="210" y="6"   width="54"  height="76"/>   <!-- Library -->
+    <rect x="264" y="6"   width="27"  height="34"/>   <!-- Stairs NE (room) -->
+
+    <!-- Center-north corridor (under Armours, to Library, and down to the Kitchen) -->
+    <polygon points="58,64 210,64 210,82 80,82 80,150 58,150"/>
+
+    <!-- Throne room -->
+    <rect x="80"  y="82"  width="130" height="94"/>
+
+    <!-- East corridor (Throne <-> Library/Laundry gap, up to NE stairs, down far east) -->
+    <polygon points="264,40 291,40 291,157 264,157 264,100 210,100 210,82 264,82"/>
+
+    <!-- East rooms -->
+    <rect x="210" y="100" width="54"  height="38"/>   <!-- Laundry -->
+    <rect x="210" y="138" width="54"  height="38"/>   <!-- Chapel -->
+
+    <!-- Bottom-right corner corridor (L-shape hugging the SE corner) -->
+    <polygon points="264,157 291,157 291,196 210,196 210,176 264,176"/>
+
+    <!-- Lobby -->
+    <rect x="80"  y="176" width="130" height="20"/>
+  </g>
+
+  <!-- South corridor stub (preview of the Lobby's entrance hall, cut off) -->
+  <polygon points="135,196 155,196 155,208 135,208" fill="#ffffff" stroke="none"/>
+  <g stroke="#000000" stroke-width="1.6" fill="none">
+    <line x1="135" y1="196" x2="135" y2="208"/>
+    <line x1="155" y1="196" x2="155" y2="208"/>
+  </g>
+
+  <!-- Emphasised outer building wall -->
+  <rect x="6" y="6" width="285" height="190" fill="none" stroke="#000000" stroke-width="2.4"/>
+
+  <!-- ==================== DOOR OPENINGS (erase wall) ==================== -->
+  <g fill="#ffffff" stroke="none">
+    <!-- vertical-wall openings -->
+    <rect x="55.5"  y="17.5"  width="5" height="11"/> <!-- Stairs NW - Barracks -->
+    <rect x="55.5"  y="46.5"  width="5" height="11"/> <!-- Pantry - Barracks -->
+    <rect x="131.5" y="29.5"  width="5" height="11"/> <!-- Barracks - Armours -->
+    <rect x="207.5" y="67.5"  width="5" height="11"/> <!-- Corridor - Library (west) -->
+    <rect x="55.5"  y="110.5" width="5" height="11"/> <!-- Corridor - Servant -->
+    <rect x="207.5" y="85.5"  width="5" height="11"/> <!-- Throne - East corridor -->
+    <rect x="207.5" y="151.5" width="5" height="11"/> <!-- Throne - Chapel -->
+    <rect x="207.5" y="180.5" width="5" height="11"/> <!-- Lobby - BR corridor -->
+    <rect x="77.5"  y="180.5" width="5" height="11"/> <!-- Lobby - Kitchen -->
+
+    <!-- horizontal-wall openings -->
+    <rect x="26.5"  y="61.5"  width="11" height="5"/> <!-- Pantry - Servant -->
+    <rect x="166.5" y="61.5"  width="11" height="5"/> <!-- Armours - Corridor -->
+    <rect x="114.5" y="79.5"  width="11" height="5"/> <!-- Corridor - Throne -->
+    <rect x="63.5"  y="147.5" width="11" height="5"/> <!-- Corridor - Kitchen -->
+    <rect x="139.5" y="173.5" width="11" height="5"/> <!-- Throne - Lobby -->
+    <rect x="271.5" y="37.5"  width="11" height="5"/> <!-- Stairs NE - East corridor -->
+    <rect x="231.5" y="79.5"  width="11" height="5"/> <!-- Library - East corridor (south) -->
+    <rect x="231.5" y="97.5"  width="11" height="5"/> <!-- Laundry - East corridor -->
+    <rect x="231.5" y="135.5" width="11" height="5"/> <!-- Laundry - Chapel -->
+    <rect x="231.5" y="173.5" width="11" height="5"/> <!-- Chapel - BR corridor -->
+    <rect x="271.5" y="154.5" width="11" height="5"/> <!-- East corridor - BR corridor -->
+    <rect x="139.5" y="193.5" width="11" height="5"/> <!-- Lobby - south corridor -->
+  </g>
+
+  <!-- ==================== DOOR SYMBOLS ==================== -->
+  <g fill="#ffffff" stroke="#000000" stroke-width="0.7">
+    <!-- vertical-wall doors -->
+    <rect x="56"  y="18"  width="4" height="10"/>
+    <rect x="56"  y="47"  width="4" height="10"/>
+    <rect x="132" y="30"  width="4" height="10"/>
+    <rect x="208" y="68"  width="4" height="10"/>
+    <rect x="56"  y="111" width="4" height="10"/>
+    <rect x="208" y="86"  width="4" height="10"/>
+    <rect x="208" y="152" width="4" height="10"/>
+    <rect x="208" y="181" width="4" height="10"/>
+    <rect x="78"  y="181" width="4" height="10"/>
+
+    <!-- horizontal-wall doors -->
+    <rect x="27"  y="62"  width="10" height="4"/>
+    <rect x="167" y="62"  width="10" height="4"/>
+    <rect x="115" y="80"  width="10" height="4"/>
+    <rect x="64"  y="148" width="10" height="4"/>
+    <rect x="140" y="174" width="10" height="4"/>
+    <rect x="272" y="38"  width="10" height="4"/>
+    <rect x="232" y="80"  width="10" height="4"/>
+    <rect x="232" y="98"  width="10" height="4"/>
+    <rect x="232" y="136" width="10" height="4"/>
+    <rect x="232" y="174" width="10" height="4"/>
+    <rect x="272" y="155" width="10" height="4"/>
+    <rect x="140" y="194" width="10" height="4"/>
+  </g>
+
+  <!-- ==================== STAIRCASES (centred with padding) ==================== -->
+  <!-- NW staircase, inside room x6..58 / y6..40 -->
+  <g stroke="#000000" stroke-width="0.6" fill="none">
+    <rect x="16" y="15" width="32" height="16" fill="#ffffff"/>
+    <line x1="26" y1="15" x2="26" y2="31"/>
+    <line x1="30" y1="15" x2="30" y2="31"/>
+    <line x1="34" y1="15" x2="34" y2="31"/>
+    <line x1="38" y1="15" x2="38" y2="31"/>
+  </g>
+  <g fill="#000000" text-anchor="middle">
+    <text x="20" y="25.5" font-size="3.6">U</text>
+    <text x="44" y="25.5" font-size="3.6">D</text>
+  </g>
+
+  <!-- NE staircase, inside room x264..291 / y6..40 -->
+  <g stroke="#000000" stroke-width="0.6" fill="none">
+    <rect x="268" y="15" width="19" height="16" fill="#ffffff"/>
+    <line x1="275" y1="15" x2="275" y2="31"/>
+    <line x1="278" y1="15" x2="278" y2="31"/>
+    <line x1="281" y1="15" x2="281" y2="31"/>
+  </g>
+  <g fill="#000000" text-anchor="middle">
+    <text x="271" y="25.5" font-size="3.2">D</text>
+    <text x="284" y="25.5" font-size="3.2">U</text>
+  </g>
+
+  <!-- ==================== LABELS ==================== -->
+  <g fill="#000000" text-anchor="middle">
+    <text x="32"  y="54"  font-size="5">Pantry</text>
+
+    <text x="32"  y="104" font-size="5.2">Servant</text>
+    <text x="32"  y="111" font-size="5.2">Bedroom</text>
+
+    <text x="43"  y="175" font-size="6.5">Kitchen</text>
+
+    <text x="96"  y="37"  font-size="6">Barracks</text>
+
+    <text x="172" y="28"  font-size="4.5">Armours and</text>
+    <text x="172" y="34"  font-size="4.5">weapons</text>
+    <text x="172" y="40"  font-size="4.5">storage</text>
+
+    <text x="237" y="47"  font-size="6.5">Library</text>
+
+    <text x="145" y="133" font-size="12">Throne room</text>
+
+    <text x="237" y="121" font-size="5.5">Laundry</text>
+    <text x="237" y="159" font-size="5.5">Chapel</text>
+
+    <text x="145" y="188" font-size="6">Lobby</text>
+  </g>
+</svg>
