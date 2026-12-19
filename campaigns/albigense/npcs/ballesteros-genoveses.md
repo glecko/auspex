@@ -4,25 +4,26 @@ name: Ballesteros genoveses
 kind: mortal
 portrait: img-genoese-crossbowmen
 resolucion: 1
-initiativeBonus: 1
 traits:
   Fuerza: 2
   Destreza: 2
   Resistencia: 2
+  Astucia: 2
   Armas C.C.: 2
   Tiro con Arco: 3
   Fuerza de Voluntad: 3
+shield: 4
 weapons:
   - name: Espada (individual)
     kind: melee
 powers:
-  - name: Ballesta pesada (R = 1T)
+  - name: Ballesta pesada
     traits: [Destreza, Tiro con Arco]
     difficulty: 6
     damage:
       type: l
       bonus: 8
-    effect: Penetración 2
+    effect: Penetración 2. Requiere 1T de recarga, pero trabajando en equipo, les permite disparar cada turno.
   - name: Pavés (4 def) + Lanza
     dice: 8
     effect: Destreza + Armas C.C. + 4. Def. Total

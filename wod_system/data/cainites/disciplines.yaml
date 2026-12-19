@@ -98,7 +98,7 @@ Abombwe:
     effect: Canaliza la Bestia como un depredador de oscuridad
 
 Animalismo:
-  - name: Susurrar a lo salvaje
+  - name: Susurros a lo Salvaje
     action: additional
     bookText: |-
       Susurros a lo Salvaje establece una base sobre la que edificar los demás Poderes de Animalismo. La Bestia del vampiro se extiende y toca la mente de un animal, facilitando la comunicación entre el Cainita y la criatura inferior. El vampiro habla o imita los sonidos nativos del animal y éste lo entiende. El vampiro comprende las ideas que expresa el animal. Además, el animal puede seguir los deseos del vampiro, si éste le da una orden.
@@ -181,7 +181,7 @@ Animalismo:
       En cualquier momento, el vampiro puede regresar a su propio cuerpo desde cualquier distancia, poniendo fin al Poder, pues éste no termina por sí solo. Esto permite al vampiro una habilidad limitada para actuar durante el día. Sin embargo, el vampiro aún debe tirar para permanecer despierto (ver pág. 336). Si el vampiro cae dormido, el Poder termina. Si el animal muere antes de que el vampiro dé por finalizado el Poder, regresa a su cuerpo y entra en Letargo.
     level: 4
     effect: Percibe el mundo a través de los sentidos de un animal
-  - name: Desatar la Bestia
+  - name: Desatar a la Bestia
     action: main
     bookText: |-
       Con este dominio de Animalismo, la Bestia del vampiro sale hacia afuera, provocando un ataque violento en un mortal o Cainita. La Bestia del vampiro rabia dentro de la víctima empujándola a un potente Frenesí.
@@ -249,7 +249,7 @@ Animalismo:
       El vampiro puede infectar a un número total de personajes igual a sus puntos en el Trasfondo Generación. Si tiene tantas víctimas simultáneas, sufre los efectos de perder a su Bestia mencionados en Desatar a la Bestia. Para afectar a más personajes, debe primero coaccionar a una esquirla de su Bestia para que vuelva o matar a un huésped.
     level: 7
     chosen: true
-    effect: Extiende Desatar la Bestia a varios objetivos
+    effect: Extiende Desatar a la Bestia a varios objetivos
   - name: Garras del Diablo
     bookText: |-
       Con este nivel de dominio, el poder del vampiro sobre su Bestia se vuelve casi perfecto. Puede esgrimir el Frenesí como un arma de forma muy similar a como otros pueden desenfundar y envainar una daga.
@@ -773,11 +773,11 @@ Creatio Ignis:
       | •••• | Pira (dificultad 7 para absorber, dos niveles de Salud de daño agravado por turno). |
       | ••••• | Infierno (dificultad 9 para absorber, tres niveles de Salud de daño agravado por turno). |
     level: 1
-    traits: [Percepción, Alerta]
-    difficulty: 6
+    traits: [Fuerza de Voluntad]
+    difficulty: nivel de la senda + 3
     cost: { blood: 1 }
     action: main
-    effect: "10 m por éxito. {Creatio Ignis: 1, 1, 2, 2, 3} agravados por turno, que se absorben a D{Creatio Ignis: 3, 4, 5, 7, 9}"
+    effect: "10m de rango por éxito. {Creatio Ignis: 1, 1, 2, 2, 3} agravados por turno, que se absorben a D{Creatio Ignis: 3, 4, 5, 7, 9}"
 
 Iter Pernix:
   - name: Viaje raudo
@@ -802,7 +802,7 @@ Iter Pernix:
     action: ritual
     effect: 45 km/h por carretera durante 1 h por éxito; no acelera el combate. Los objetivos dependen del nivel
 
-Daemonium:
+Daimonion:
   - name: Sentir el pecado
     action: additional
     bookText: |-
@@ -1154,9 +1154,7 @@ Dementación:
 
       **Sistema:** Espada de Malkav requiere contacto visual y un punto temporal de Fuerza de Voluntad. El Malkavian debe pronunciar una verdad en la que sepa que cree la víctima. Entonces retuerce esa verdad y pronuncia un reemplazo. Tira Inteligencia + Intimidación a una dificultad igual a los puntos de Fuerza de Voluntad temporal actuales de la víctima.
 
-      Si tiene éxito, lo que cree, percibe y entiende la víctima cambia para favorecer la mentira. Cree la falsa verdad ante El Dionisíaco siguió muchos Caminos en su larga no-vida antes de descansar en el del Pecado. Desarrolló su Poder durante milenios para facilitar los cambios en sí mismo, pero los Antiguos Malkavian son muy capaces de replicar esta hazaña. Este Poder desgarra los aspectos profundamente asentados de la moralidad de un vampiro, alterando su personalidad a su nivel más profundo: los recuerdos de la víctima permanecen intactos, pero su actitud ante la vida cambia de forma fundamental en respuesta a una crisis de fe.
-
-      **Sistema:** El Malkavian debe fijar su mirada en el objetivo. El jugador tira Manipulación + Subterfugio a una dificultad igual a la Astucia + Subterfugio del objetivo. Si el vampiro puede lograr tantos o más éxitos que el Autocontrol o Instinto del objetivo, puede cambiar una de las Virtudes de éste, provocando posiblemente una incompatibilidad con el actual Camino de la víctima. Ésta no puede aumentar su puntuación de Camino y se enfrenta a una tirada de Degeneración cada noche; estas tiradas se detienen a una puntuación de Camino de 3, lo que permite que la víctima cambie de nuevo su Virtud al estudiar con un tutor y realizar una búsqueda para reafirmar su compromiso con su Camino. En este caso, restaura rápidamente su puntuación de Camino. De otra forma, este efecto es permanente y sólo puede revertirse con otro uso de Pavimentar el Camino, Don del Hermano o con el Poder de Valeren Sanador Aliviar el Alma Bestial. Un fracaso altera una de las Virtudes del vampiro, aunque puede usar este Poder sobre sí mismo de forma voluntaria.
+      Si tiene éxito, lo que cree, percibe y entiende la víctima cambia para favorecer la mentira.
     level: 7
     chosen: true
     cost: { resolucion: 1 }
@@ -1177,18 +1175,18 @@ Dementación:
     bookText: |-
       La demencia es la raíz de la inspiración. Algunos Trastornos atrapan a los afligidos en un mundo dentro de su propia mente. Aunque los Malkavian así trastornados rara vez duran mucho, los más poderosos comparten una profunda simpatía. El Antiguo puede crear un pequeño parche dentro del vínculo subconsciente del Clan y atrapar a la víctima ahí, creando un ambiente realista, pero delirante para la mente de la víctima.
 
-      **Sistema**: El Malkavian debe tocar al objetivo con un poco de su Vitae: alimentarse es lo mejor, pero un salpicón también funcionará (un ataque de Pelea). Entonces establece contacto visual y se concentra completamente en la víctima durante todo un turno. El jugador tira Carisma + Intimidación en una tirada resistida contra la Astucia + Coraje del objetivo a dificultad 8. Si tiene éxito, la víctima ya no siente el mundo real e interactúa con gente fantasma y eventos ilusorios dentro de su alma, atrapada en la telaraña compartida por la prole de Malkav. Tan pronto como la mente del objetivo queda atrapada en este celda, su cuerpo detiene todas sus funciones salvo más rudimentarias para mantenerse con vida (los Cainitas entran en Letargo).
+      **Sistema:** El Malkavian debe tocar al objetivo con un poco de su Vitae: alimentarse es lo mejor, pero un salpicón también funcionará (un ataque de Pelea). Entonces establece contacto visual y se concentra completamente en la víctima durante todo un turno. El jugador tira Carisma + Intimidación en una tirada resistida contra la Astucia + Coraje del objetivo a dificultad 8. Si tiene éxito, la víctima ya no siente el mundo real e interactúa con gente fantasma y eventos ilusorios dentro de su alma, atrapada en la telaraña compartida por la prole de Malkav. Tan pronto como la mente del objetivo queda atrapada en este celda, su cuerpo detiene todas sus funciones salvo más rudimentarias para mantenerse con vida (los Cainitas entran en Letargo).
 
       La cantidad de tiempo que se pasa en la prisión mental queda determinada por los éxitos obtenidos:
 
       | Éxitos | Duración |
       | --- | --- |
       | 1 éxito | 1 semana. |
-      | 2 éxitos | 1 mes. Los Cainitas con Dominación encarnan cada leyenda |
+      | 2 éxitos | 1 mes. |
       | 3 éxitos | 6 meses. |
-      | 4 éxitos | 1 año. Aunque Dominación está entre las armas más feroces |
-      | 5 éxitos | 1 década. del arsenal de un vampiro, posee tres debilidades inherentes. |
-      | +1 éxito | +1 década. Primero, no se puede Dominar a un vampiro de Sangre más |
+      | 4 éxitos | 1 año. |
+      | 5 éxitos | 1 década. |
+      | +1 éxito | +1 década. |
 
       Los vampiros con Ojos del Caos siempre pueden sentir a una víctima afligida por este Poder. Una Disciplina Combinada de Auspex 4 y Dementación 3 puede introducir a un vampiro en el mundo onírico de la víctima, permitiéndole interactuar con un semblante de normalidad (y encontrar una salida, a discreción del Narrador; aunque, en ese caso, el Antiguo que afligió a la víctima siente una llamada inmediata al lugar donde está el vampiro entrometido).
     level: 8
@@ -1350,14 +1348,14 @@ Dominación:
     effect: Extiende Dominación por el linaje. El coste es FDV permanente
 
 Extinción (Cruscitus):
-  - name: Silencio de la muerte
-    action: additional
+  - name: Esencia de Sangre
+    action: ritual
     bookText: |-
-      Con esta rudimentaria comprensión de Ofuscación, el Cainita puede hacer que las cosas a su alrededor queden en silencio, aunque los sonidos fuera del entorno de la víctima pueden colarse y cualquier cosa en el área inmediata se desvanece en la nada. En la mayoría de casos, este halo se mueve con el Silencio de la Muerte.
+      Este Poder proporciona pruebas definitivas de un enemigo derrotado. Aterrador de contemplar, Esencia de Sangre muestra uno de los más espeluznantes aspectos de este Disciplina: la habilidad de destilar la esencia de lo que los Cainitas denominan “sangre del corazón”, la sagrada o impía fuerza vital que contiene el alma de una criatura.
 
-      **Sistema:** No hay tirada. El Poder crea una zona de silencio absoluto alrededor del personaje, con un radio máximo de 7 metros. No se produce ningún sonido dentro de esta zona, aunque cualquiera dentro de ella puede oír los sonidos originados fuera del área de efecto. Además, si el jugador gasta dos puntos de Sangre y el personaje pasa cinco turnos concentrado en una habitación o recinto, el silencio permanece en ella después de que la haya abandonado y dura hasta que él desee. Un personaje no puede crear más de una zona de silencio, así que si desea usar Silencio de la Muerte sobre él mismo (o maldecir otra habitación), la zona de la primera habitación se desvanece automáticamente.
+      **Sistema:** Funciona incluso con mortales. El personaje debe desangrar a su víctima de todos sus puntos de Sangre salvo uno (o drenar todos su puntos de Sangre si la víctima es un Cainita). Entonces pincha su dedo y marca el pecho desnudo de su víctima, cerca del corazón, con una gota de su Vitae. El jugador gasta un punto de Sangre para incitar a la gota de Sangre a que se hunda en la piel de su objetivo. Después hace una tirada extendida de Fuerza de Voluntad a dificultad 9, lo que impone a la víctima un nivel de daño agravado no absorbible por éxito. Como en la Diablerie, si la víctima permanece alerta durante el proceso, puede combatirlo. Si el vampiro falla en la tirada, debe detenerse, pero puede continuar al siguiente turno. Con un fracaso, el esfuerzo falla (aunque el vampiro aún puede intentar la tradicional Diablerie si la víctima es un Cainita). Una vez que todos los niveles de Salud se han agotado, el vampiro abre el pecho de la víctima, atravesando su caja torácica para extraer el corazón. La propia Sangre del vampiro ha calcificado el corazón en un matraz semitransparente de un blanco grisáceo conocido como “Debitum”. El Debitum envuelve la esencia espiritual (la “sangre del corazón”) de la víctima, la cual, si se examina en detalle, puede verse encerrada en su interior, flotando con desesperación. La sangre del corazón preservada de esta forma dura de forma indefinida. Si unos colmillos vampíricos la atraviesan, el corazón se reanima, bombeando media pinta de acuosas y no ardientes llamas de color celedón que se parecen vagamente a la víctima en las fauces del vampiro. Si la víctima es un Cainita, al devorar la esencia, el vampiro obtiene todos los beneficios y potenciales inconvenientes de Diabolizar con éxito sin arriesgarse al Juramento de Sangre. Un Debitum se deshace en cenizas si se expone a las llamas o la luz solar, o cuando se vacía su contenido.
     level: 1
-    effect: Crea una zona de silencio, sin tirada
+    effect: Permite hacer Diablerie a traves de un ritual sin arriesgarse a un Juramento de Sangre.
   - name: Toque del Escorpión
     bookText: |-
       Una variación del Poder Hematus: Templar la Sangre, Toque del Escorpión deriva de aislar el mecanismo inherente de la Sangre vampírica de convertir sangre normal en sustento. En este caso, el Assamita transmuta las propiedades de su Vitae en un poderoso veneno que arrebata su Resistencia a una presa.
@@ -1429,11 +1427,7 @@ Extinción (Cruscitus):
     bookText: |-
       El vampiro es ahora capaz de absorber sangre por la piel siempre que esté en contacto con la propia sangre o con una parte descubierta del cuerpo de un recipiente.
 
-      **Sistema:** Una vez aprendido, este Poder siempre está activo. Con un toque, cualquier parte del cuerpo del vampiro puede absorber sangre mediante osmosis. A pesar de Alguien lo bastante estúpido para beber de un vampiro con Sangre de Destrucción probablemente perecerá y encontrará la Muerte Definitiva de una forma espeluznante incluso antes de que se dé cuenta de su error. Simplemente por atacar a un vampiro con este Poder se arriesga a sufrir daño él mismo o su arma.
-
-      **Sistema:** Este Poder puede usarse de forma refleja como una acción defensiva. Aparte de las siguientes excepciones, este Poder funciona por lo demás de acuerdo a las reglas de Sabor a Muerte, Caricia de Baal y Toque del Escorpión. El jugador tira Fuerza de Voluntad a dificultad 7 y gasta un punto de Sangre para convertir toda la Vitae en el sistema del personaje en todas las virulentas o ácidas toxinas creadas mediante Sabor a Muerte, Caricia de Baal o Toque del Escorpión. Usar Sangre de Destrucción reduce la reserva de Sangre a la mitad (redondeando hacia arriba). La Sangre comparte los tres efectos. Esto provoca la pérdida de Resistencia de Toque del Escorpión, el daño agravado de Caricia de Baal, destruye objetos como Sabor a Muerte y se pega a la víctima tras haberla tocado, provocando un nivel de daño menos cada turno hasta que se reduce a 0.
-
-      Cualquiera que ataque a un personaje bajo los efectos de Sangre de Destrucción con un arma cortante o perforante que atraviese su piel pierde el arma, ya que el veneno corroe casi cualquier compuesto. En caso de armas naturales, como las creadas con Protean o Serpentis, el atacante sufre automáticamente dos niveles de daño agravado. Cualquier atacante en combate cuerpo a cuerpo que causa daño letal o agravado al vampiro es salpicado por la Sangre venenosa. Sangre de Destrucción dura una escena.
+      **Sistema:** Una vez aprendido, este Poder siempre está activo. Con un toque, cualquier parte del cuerpo del vampiro puede absorber sangre mediante osmosis.
     level: 7
     chosen: true
     effect: Puede absorber sangre por contacto desde cualquier parte de su cuerpo
@@ -1521,11 +1515,9 @@ Extinción (Hematus):
 
       **Sistema:** El vampiro bebe un punto de Sangre de un objetivo y pasa un minuto concentrándose en la emoción de desee imprimir en su Sangre. El jugador gasta un punto de Sangre y tira Carisma + Empatía (dificultad 7 bajo circunstancias normales, 5 si el personaje está sintiendo ahora mismo la emoción a imprimir, 9 si actualmente está experimentando una emoción fuertemente opuesta). La Sangre de un objetivo sólo puede portar una emoción a la vez; los esfuerzos para superponer múltiples Ondas del Corazón en el mismo objetivo no tienen efecto. El vampiro y el objetivo son inmunes a los efectos emocionales que genera este Poder, pero no a los efectos de otros que lo usen. Un vampiro puede inducir este Poder en un ser vivo, otro Cainita (incurriendo en un Vínculo de Sangre de un punto al hacerlo) o sobre sí mismo como medida defensiva. La Sangre del objetivo porta la emoción impresa durante un número de días igual a los éxitos obtenidos.
 
-      Cualquiera que consuma la Vitae del objetivo hace una tirada de Autocontrol o Instinto por cada punto de Sangre ingerido (dificultad igual a Hematus del vampiro +3, máximo 9). La emoción sobrepasa al bebedor hasta un grado y un número de horas que dependen de cuántos puntos de Sangre haya ingerido: un punto de Sangre da como resultado un cambio de humor perceptible que dura Si una víctima alberga una pizca de remordimiento u orgullo por las acciones que ha realizado, un maestro de Sudor de Sangre puede inducir un flujo torrencial de Vitae cuando una súbita transpiración sangrienta empapa las ropas de la víctima y chorrea hasta sus pies.
+      Cualquiera que consuma la Vitae del objetivo hace una tirada de Autocontrol o Instinto por cada punto de Sangre ingerido (dificultad igual a Hematus del vampiro +3, máximo 9). La emoción sobrepasa al bebedor hasta un grado y un número de horas que dependen de cuántos puntos de Sangre haya ingerido: un punto de Sangre da como resultado un cambio de humor perceptible que dura una hora. Ingerir tres o más afecta al bebedor la mayor parte de la noche, superando todos sus demás pensamientos y sensaciones. Los efectos de cinco o más puntos de Sangre pueden ser espectaculares y catastróficos.
 
-      **Sistema:** El Cainita debe estar en contacto con al menos una gota de Vitae fresca del objetivo. El personaje gasta tres turnos concentrándose en la víctima, que debe está en su campo de visión. Gasta un punto de Fuerza de Voluntad y tira Manipulación + Intimidación (dificultad igual a los puntos actuales de Fuerza de Voluntad temporal del objetivo). La víctima pierde un punto de Sangre por éxito, la cual transpira. La sangre perdida de esta forma se considera muerta e inerte y no proporciona ningún sustento a un vampiro. Podría, no obstante, inspirar el Frenesí en Cainitas hambrientos.
-
-      Además, el objetivo se ve comprometido emocionalmente por sentimientos de culpa y remordimiento por pasadas transgresiones (Conciencia) o por una maliciosa compulsión por jactarse (Convicción). Los Narradores deberían adecuar el efecto al Camino y las Virtudes de la víctima. El número de éxitos obtenidos denota la gravedad de este impulso: con un éxito, el objetivo recibe una ligera punzada con conciencia, mientras que cinco o más éxitos darán como resultado una excitada exultación por sus crímenes.
+      Un trago de miedo paraliza al bebedor, haciendo que entre en pánico y huya gritando de terror si le sobresalta cualquier sonido o movimiento súbitos. Uno sobrepasado por el odio podría destrozar un objeto lo bastante desafortunado para capturar la atención de su ira, mientras que un vampiro apasionado románticamente podría, muy posiblemente, enamorarse de su cena (u otro desventurado espectador). Ondas del Corazón puede alentar a los aliados antes de la batalla, fortalecerlos con valentía o tranquilizarlos al calmar su inquieta ansiedad con determinación y coraje. Las aplicaciones estratégicas incluyen proteger al rebaño o hacer uso ofensivo de ganado y animales “corruptos” en el territorio enemigo para debilitar las defensas de un adversario.
     level: 4
     traits: [Carisma, Empatía]
     difficulty: 5 a 9
@@ -1738,7 +1730,7 @@ Mythercería:
     effect: Sustrae conocimiento del objetivo
 
 Necromancia (Osario):
-  - name: Despertar sirviente homuncular
+  - name: Despertar al Sirviente Homuncular
     bookText: |-
       Con este Poder, un necromante puede tomar un pequeño trozo de un cadáver y transformarlo en un grotesco familiar. El sirviente homuncular suele ser una mano humana cercenada, aunque algunos necromantes prefieren usar globos oculares o cabezas cortadas saltarinas. Sea cual sea la forma que tome, el sirviente homuncular es preternaturalmente rápido y posee una astucia animal y cierta inteligencia. Puede ocultarse con facilidad y sabe cómo evitar ser detectado.
 
@@ -1754,7 +1746,7 @@ Necromancia (Osario):
     difficulty: 7
     cost: { blood: 1 }
     action: main
-    effect: Anima a un pequeño sirviente de huesos
+    effect: Anima a un pequeño grotesco sirviente de un pedazo de cadaver
   - name: Sello de Abamixtra
     bookText: |-
       Invocando el Sello de Abamixtra, un necromante puede alzar a un cadáver o grupo de cadáveres para que cumpla una tarea sencilla. El cadáver seguirá animado hasta que complete su tarea o sea destruido. Si se les ataca, los cadáveres no se defenderán de ninguna forma y continuarán trabajando en la tarea que les han encomendado. Los cadáveres animados con el Sello se descomponen gradualmente, aunque a un ritmo más lento que el de un cadáver normal. Si la tarea tiene una duración indefinida, continuarán trabajando en ella hasta que se pudran y no sean más que un montón de huesos.
@@ -1976,13 +1968,9 @@ Necromancia (Cenotafio):
   - name: Toque de Difuntos
     action: additional
     bookText: |-
-      El necromante siente instintivamente el leve tirón del Inframundo cuando un individuo recién muerto se aleja de él y pasa a una existencia fantasmal. El necromante puede usar Al infundir un objeto, persona o lugar con su propia energía cenicienta, el necromante puede crear un Grillete artificial en lugar de tener que confiar en encontrar uno por casualidad.
+      El necromante siente instintivamente el leve tirón del Inframundo cuando un individuo recién muerto se aleja de él y pasa a una existencia fantasmal. El necromante puede usar las emociones de obsesión y desesperación que lo acompañan para encontrar el lugar del nuevo fantasma, aunque tal vez necesite Poderes adicionales para poder ver al wraith.
 
-      **Sistema:** El necromante cubre un objeto con su Vitae; si se trata de una persona, entonces ésta debe ingerir su Vitae. El jugador gasta ese punto de Sangre y uno de Fuerza de Voluntad temporal y hace una tirada de Manipulación + Ocultismo a dificultad 8. Si la supera, el objeto se convierte temporalmente en un Grillete de un wraith. Si el Cainita ya conoce el nombre de dicho wraith o tiene una impresión psíquica profunda de él, el objeto puede funcionar como Grillete a cualquier distancia, incluso para un fantasma que normalmente no se acercaría al mundo de los vivos. Si no es así, el necromante ha de ser capaz de ver o sentir al fantasma.
-
-      Un Grillete creado de esta forma funciona, a todos los efectos necromáticos y fantasmales, como un Grillete normal: puede detectarse con Poderes de Necromancia, el necromante gana una bonificación de –2 a la dificultad de Necromancia contra el wraith afín a él y, de igual forma, el fantasma descubre que ejercer sus Poderes sobre el objeto le resulta mucho más fácil (así el vampiro podría convertir a un Ghoul en un huésped para un wraith familiar mediante la posesión). El fantasma puede hundirse en el Grillete para sanarse, pero si el Grillete es destruido, el wraith es desterrado a alguna región inaccesible del Inframundo. Atadura Efímera dura una noche por éxito obtenido. El gasto de un punto adicional de Fuerza de Voluntad temporal incrementa esta duración a una semana por éxito, mientras que gastar un punto de Fuerza de Voluntad permanente extiende la duración a un año y un día. Un fracaso provoca que el Poder falle y hace que el fantasma sea consciente de forma inmediata de lo que el necromante está tratando de hacer.
-
-      Senda del Embrujo La Senda del Embrujo, principalmente usada por los Impundulu y los Giovani (quienes, según dicen los rumores, podrían haberla adquirido por medio de relaciones con una tutora Bomkazi), se preocupa por el poder que la muerte tiene sobre los vivos, en lugar de los propios muertos.
+      **Sistema**: Cada vez que alguien muere y se convierte en fantasma en un radio de un kilómetro (o media milla) del necromante, éste siente automáticamente la defunción (aunque puede decidir ignorar este Poder “siempre activo”). Esto no señala de forma automática el lugar o identidad del nuevo fantasma, pero el jugador puede gastar un punto temporal de Fuerza de Voluntad y tirar Percepción + Ocultismo a dificultad 7 para que el necromante obtenga una vaga sensación de en qué dirección se encuentra el nuevo espíritu y a qué distancia. Con un éxito, el Vástago puede sentir un tirón vago en una dirección genérica; con tres éxitos, el necromante puede percibir la dirección y estimar la distancia con un error de hasta medio kilómetro o un cuarto de milla. Con cinco éxitos, el necromante siente inmediatamente dónde está localizado el nuevo fantasma con un error máximo de 30 cm o un pie. Un fallo no produce ninguna penalización, pero un fracaso lo conduce en la dirección equivocada. Para evitar sobrecargar la crónica con constantes cacerías de fantasmas, el Narrador puede establecer que ciertas perturbaciones del Inframundo, interferencias mágicas u otros fenómenos similares nublan esta sensación.
     level: 4
     cost: { blood: 1 }
     effect: Percibe la creación de un fantasma a menos de 1 km
@@ -2011,9 +1999,9 @@ Necromancia (Embrujo):
     effect: Afecta al oyente con una canción sobrenatural
   - name: Invocar Fuego Fatuo
     bookText: |-
-      El vampiro infunde gotitas de su Sangre con la energía efímera del Inframundo, invocando una esfera de luz parpa- Angustiar extiende el terror infligido por Canción de los Muertos al embrujar durante el sueño, convirtiendo los sueños en visiones de pesadilla de la propia muerte.
+      El vampiro infunde gotitas de su Sangre con la energía efímera del Inframundo, invocando una esfera de luz parpadeante. El fuego fatuo baila y se mueve a sus órdenes, y su cualidad hipnótica puede atraer mortales confiados a una trampa o proporcionar una distracción inteligente.
 
-      **Sistema:** El vampiro establece contacto visual con la víctima, mientras que su jugador gasta un punto de Sangre y tira Manipulación + Ocultismo (dificultad igual a la Fuerza de Voluntad permanente del objetivo). Si tiene éxito, la víctima siente una ligera sensación de incomodidad. La siguiente vez que duerme, sufre terribles pesadillas sobre su propia defunción. Aunque no puede recordar completamente el contenido de sus visiones una vez despierta, el trauma emocional le impide recuperar Fuerza de Voluntad. Además, su retorcido *déjà vu* y una paranoia antinatural le proporcionan el Defecto Pesadillas (ver pág. 422), y se comporta como si siempre estuviera cerca de alguien con Presencia Inquietante (ver pág. 427) durante el día. Un fracaso al lanzar este Poder inflige los mismos terribles sueños sobre el vampiro cuando éste dormita.
+      **Sistema**: El jugador gasta un punto de Sangre y tira Carisma + Ocultismo a dificultad 5 para conjurar un orbe de luz pálida que dura una escena. El fuego fatuo puede adoptar cualquier color que el vampiro desee y no tiene sustancia o peso. Puede volar tan rápido como pueda correr el vampiro y arroja una luz fría tan brillante como una vela. Los mortales que lo contemplan deben tirar Fuerza de Voluntad a dificultad 4 y lograr más éxitos que el conjurador o caen en un suave trance, el cual incrementa la dificultad de todas las acciones en 1 debido a la distracción. Si los éxitos del vampiro doblan los suyos, siguen la luz sin preocuparse por nada salvo los obstáculos más obvios. Rodearán los árboles y las rocas, pero caerán presa de las arenas movedizas o desde un alto parapeto. Cualquier ruido fuerte u otra distracción rompe inmediatamente su ensimismamiento. Si el jugador del vampiro fracasa en la tirada de conjuración, el fuego fatuo aparece y actúa siguiendo sus malévolos planes. Tal criatura es sólo una molestia, pero puede demostrar una astucia destacable a la hora de atraer enemigos al refugio del vampiro o de traicionar su posición.
     level: 2
     traits: [Carisma, Ocultismo]
     difficulty: 5
@@ -2085,7 +2073,7 @@ Necromancia (Jardín Crepuscular):
 
       **Sanguíneo:** Cuando se le expone a humores sanguíneos, el objetivo se vuelve proclive a sangrar de forma excesiva. Cualquier herida letal o agravada provocará un nivel de daño ritual en el que bebe al menos cinco puntos de Sangre de un cadáver frío, obtiene parte de las duramente ganadas fuerza y sabiduría de la sufrida Lilith.
 
-      **Sistema:** El vampiro bebe al menos cinco puntos de Sangre de un cadáver frío. Entonces se transforma a un nivel espiritual y fisiológico; sus ojos se vuelven completamente negros, sus modales distantes y fríos. Obtiene dos dados de absorción adicionales e inmunidad a todas las penalizaciones por heridas durante el resto de la escena. Si supera una tirada de Percepción + Ocultismo a dificultad 7 puede ver en las Tierras de las Sombras y hablar con cualquier fantasma en ellas. Por último, puede averiguar la Salud relativa de cualquier ser al que vea, ya que las lesiones y enfermedades se manifiestan vívidamente en el aura de la criatura.
+      **Bilioso:** Los humores biliosos envenenan al objetivo, infligiendo un número de niveles de daño letal igual a la Resistencia del necromante.
     level: 3
     cost: { blood: 2 }
     action: main
@@ -2194,16 +2182,6 @@ Necromancia (Cenizas):
   - name: Lengua de los Reinos Oscuros
     bookText: |-
       Cuando pronuncia la Lengua de los Reinos Oscuros, un necromante puede conversar con los fantasmas del Inframundo. Un necromante puede usar este Poder junto con Visión del Manto, pero puede hablar con los fantasmas por las cosas que infligirían daño agravado a un fantasma, como las crueles armas forjadas con almas esgrimidas por guerreros fantasmales, por ejemplo, o ciertas magias fantasmales.
-
-      Si muere en el Inframundo, el alma de un vampiro es devorada por el Vacío. Ninguna magia fantasmal o necromancia puede alcanzarle; se ha marchado para siempre.
-
-      **Sistema:** Para entrar en el Inframundo, el vampiro debe dibujar una puerta con tiza o sangre sobre cualquier superficie. Entonces gasta dos puntos temporales de Fuerza de Voluntad antes de hacer una tirada de Resistencia + Ocultismo a dificultad 8. Si la supera, la puerta se abre y puede (sólo él) entrar en el Inframundo.
-
-      Un vampiro presente físicamente en el Inframundo puede atravesar objetos físicos en el mundo de los vivos a un coste de un nivel de Salud letal. Puede permanecer incorpóreo durante tantos turnos como su Resistencia.
-
-      Si un vampiro desea volver al mundo de los vivos, puede hacerlo gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Resistencia + Ocultismo. Pero incluso si supera esa tirada, hay algunas partes del Inframundo que están demasiado alejadas de las tierras de los vivos para permitir un retorno fácil. Si deambula demasiado lejos del reflejo oscuro del mundo vivo y se interna en los oscuros reinos oníricos de los muertos, puede verse atrapado.
-
-      Los vampiros en el Inframundo deben llevar sustento con ellos; no pueden alimentarse de fantasmas sin algún otro Poder (como Festín de Pischacha, ver pág. 291). a ciegas si lo desea. ••••• Dominio del Manto
 
       **Sistema:** Para invocar Lengua de los Reinos Oscuros, el jugador tira Percepción + Ocultismo y gasta un punto temporal de Fuerza de Voluntad. Si supera la tirada, puede hablar libremente con cualquier fantasma en la zona durante una escena.
     level: 2
@@ -2457,11 +2435,7 @@ Ofuscación:
     bookText: |-
       Con esta rudimentaria comprensión de Ofuscación, el Cainita puede hacer que las cosas a su alrededor queden en silencio, aunque los sonidos fuera del entorno de la víctima pueden colarse y cualquier cosa en el área inmediata se desvanece en la nada. En la mayoría de casos, este halo se mueve con el Silencio de la Muerte.
 
-      **Sistema:** No hay tirada. El Poder crea una zona de silencio absoluto alrededor del personaje, con un radio máximo de 7 metros. No se produce ningún sonido dentro de esta zona, aunque cualquiera dentro de ella puede oír los sonidos originados fuera del área de efecto. Además, si el jugador gasta dos puntos de Sangre y el personaje pasa cinco En este punto, el Cainita puede moverse como si fuera invisible. Las sombras se aferran a él, y ganado y Cainitas por igual miran hacia otro lado, sus mentes no les permiten ver al sombrío monstruo que acecha a su alrededor. Aunque la Disciplina protege de ser visto u oído si se actúa de forma casual, cualquier interacción directa con el mundo rompe la ilusión. El ganado se apartará, inconsciente, para dejar que el Cainita Ofuscado pase, pero si el Cainita pisotea un lecho de rosas, da una patada a un perro dormido o arranca un tapiz por pasar demasiado cerca de él, será descubierto.
-
-      **Sistema**: No es necesaria ninguna tirada para conjurar Presencia Invisible. Si un Cainita atrae la atención por un ataque sorpresa, una metedura de pata o por hablar, la atención accidental provocará una tirada de Astucia + Sigilo con una dificultad entre 5 y 9 dependiendo de la cantidad de ruido o calamidades que haya causado. Los intentos voluntarios de violar el secretismo de Presencia Invisible mientras aún se mantiene pueden requerir una mayor dificultad y múltiples éxitos. Por ejemplo, susurrar a un enemigo sin desvelarle tu localización requerirá tres éxitos más o menos a dificultad 7.
-
-      Ya sea visible o invisible, un uso secundario de este Poder permite que un Cainita oculte objetos pequeños que ya están en una persona o superando una tirada de Manipulación + Subterfugio con dificultad entre 5 y 9 en función de la cantidad de atención que pueda atraer y lo fácilmente que pueda ocultarse un objeto transportable.
+      **Sistema:** No hay tirada. El Poder crea una zona de silencio absoluto alrededor del personaje, con un radio máximo de 7 metros. No se produce ningún sonido dentro de esta zona, aunque cualquiera dentro de ella puede oír los sonidos originados fuera del área de efecto. Además, si el jugador gasta dos puntos de Sangre y el personaje pasa cinco turnos concentrado en una habitación o recinto, el silencio permanece en ella después de que la haya abandonado y dura hasta que él desee. Un personaje no puede crear más de una zona de silencio, así que si desea usar Silencio de la Muerte sobre él mismo (o maldecir otra habitación), la zona de la primera habitación se desvanece automáticamente.
     level: 1
     effect: Crea una zona de silencio, sin tirada
   - name: Presencia invisible
@@ -2469,7 +2443,7 @@ Ofuscación:
     bookText: |-
       En este punto, el Cainita puede moverse como si fuera invisible. Las sombras se aferran a él, y ganado y Cainitas por igual miran hacia otro lado, sus mentes no les permiten ver al sombrío monstruo que acecha a su alrededor. Aunque la Disciplina protege de ser visto u oído si se actúa de forma casual, cualquier interacción directa con el mundo rompe la ilusión. El ganado se apartará, inconsciente, para dejar que el Cainita Ofuscado pase, pero si el Cainita pisotea un lecho de rosas, da una patada a un perro dormido o arranca un tapiz por pasar demasiado cerca de él, será descubierto.
 
-      **Sistema**: No es necesaria ninguna tirada para conjurar Presencia Invisible. Si un Cainita atrae la atención por un ataque sorpresa, una metedura de pata o por hablar, la atención accidental provocará una tirada de Astucia + Sigilo con una dificultad entre 5 y 9 dependiendo de la cantidad de ruido o calamidades que haya causado. Los intentos voluntarios de violar el secretismo de Presencia Invisible mientras aún se mantiene pueden requerir una mayor dificultad y múltiples éxitos. Por ejemplo, susurrar a un enemigo sin desvelarle tu localización requerirá tres éxitos más o menos a dificultad 7.
+      **Sistema:** No es necesaria ninguna tirada para conjurar Presencia Invisible. Si un Cainita atrae la atención por un ataque sorpresa, una metedura de pata o por hablar, la atención accidental provocará una tirada de Astucia + Sigilo con una dificultad entre 5 y 9 dependiendo de la cantidad de ruido o calamidades que haya causado. Los intentos voluntarios de violar el secretismo de Presencia Invisible mientras aún se mantiene pueden requerir una mayor dificultad y múltiples éxitos. Por ejemplo, susurrar a un enemigo sin desvelarle tu localización requerirá tres éxitos más o menos a dificultad 7.
 
       Ya sea visible o invisible, un uso secundario de este Poder permite que un Cainita oculte objetos pequeños que ya están en una persona o superando una tirada de Manipulación + Subterfugio con dificultad entre 5 y 9 en función de la cantidad de atención que pueda atraer y lo fácilmente que pueda ocultarse un objeto transportable.
     level: 2
@@ -2483,7 +2457,7 @@ Ofuscación:
 
       Ésta podría ser la de un personaje totalmente nuevo y completamente distinto al vampiro o con ligeros cambios de los rasgos del propio Cainita. Puede parecer más alto, de otra región o podría incluso parecer del sexo contrario. Esta habilidad no confiere al vampiro ningún talento especial para imitar o actuar como el rostro que crea; eso depende únicamente de su talento.
 
-      **Sistema**: Para crear este disfraz, el jugador tira Manipulación + Interpretación a dificultad 7. Para imitar el rostro de otra persona, el vampiro debe haberla visto bien. El Narrador podría aumentar la dificultad de la tirada si el vampiro sólo ha visto brevemente a quien desea imitar. Cuán exitoso es este disfraz depende de la tabla adjunta.
+      **Sistema:** Para crear este disfraz, el jugador tira Manipulación + Interpretación a dificultad 7. Para imitar el rostro de otra persona, el vampiro debe haberla visto bien. El Narrador podría aumentar la dificultad de la tirada si el vampiro sólo ha visto brevemente a quien desea imitar. Cuán exitoso es este disfraz depende de la tabla adjunta.
 
       | Éxitos | Resultados |
       | --- | --- |
@@ -2531,7 +2505,7 @@ Ofuscación:
     bookText: |-
       Ahora, el vampiro puede no sólo esconder su presencia a los sentidos, sino ocultar su alma a la vista más allá de la vista. Su aura se vuelve tan plana y anodina que pasa desapercibida, tomando la apariencia genérica de las auras a su alrededor. Incluso su alma se mezcla con las de la multitud. Es más, este Poder disfraza por completo a la Bestia. Ésta simplemente no está ahí para nadie con la habilidad de detectarla. Para cualquier propósito, el vampiro es un humano común y corriente.
 
-      **Sistema**: El vampiro desea convertirse en nada y su alma responde. Es más, dado que la Bestia parece estar ausente, todas y cada una de las habilidades, vampíricas o de otro tipo, que podrían tener por objetivo a la Bestia como el Poder de Animalismo Canción de Serenidad (ver pág. 192) fallan sin importar la tirada.
+      **Sistema:** El vampiro desea convertirse en nada y su alma responde. Es más, dado que la Bestia parece estar ausente, todas y cada una de las habilidades, vampíricas o de otro tipo, que podrían tener por objetivo a la Bestia como el Poder de Animalismo Canción de Serenidad (ver pág. 192) fallan sin importar la tirada.
     level: 6
     chosen: true
     effect: Oculta la señal sobrenatural de la Bestia
@@ -2635,7 +2609,7 @@ Potencia:
       **Sistema:** Por cada punto de Potencia que posea el vampiro, añade un dado a todas las reservas de dados basadas en Fuerza. Gasta un punto de Sangre de forma refleja para convertir esos dados en éxitos automáticos durante ese turno. En combate cuerpo a cuerpo, esto significa éxitos en la tirada de daño.
     level: 1
     cost: { blood: 1 }
-    action: main
+    action: reflex
     effect: Durante el turno, los {Potencia} dados de Potencia de cada tirada de Fuerza son éxitos seguros
   - name: Aplastar
     bookText: |-
@@ -2683,9 +2657,7 @@ Potestas Elementorum:
     bookText: |-
       Coaccionando a un espíritu elemental menor de un objeto inanimado para que se despierte, el taumaturgo puede conversar brevemente con él para descubrir qué ha experimentado de su entorno.
 
-      **Sistema:** El número de éxitos determina la extensión y relevancia de la información que obtiene el taumaturgo. Un El taumaturgo aprende a despertar aún más a los espíritus elementales, imbuyéndoles con poderes de movimiento limitados. Los objetos animados de esta forma no pueden doblarse o retorcerse de formas radicales, pero pueden cambiar y girar para moverse. Una puerta podría abrirse o cerrarse, una silla podría arrastrarse por el suelo, una estatua podría andar lentamente o una espada podría temblar para hacer que la soltaran.
-
-      **Sistema:** El taumaturgo debe gastar un punto de Fuerza de Voluntad adicional para usar esta habilidad además del punto de Sangre estándar y la tirada de Fuerza de Voluntad. Superar ésta le permite animar un objeto hasta una hora siempre que se mantenga en su campo visual. Múltiples usos del Poder permiten animar más de un objeto, pero un taumaturgo no puede controlar más objetos a la vez que puntos posea en Inteligencia.
+      **Sistema:** El número de éxitos determina la extensión y relevancia de la información que obtiene el taumaturgo. Un éxito es suficiente para saber de algunos eventos principales cercanos, tres pueden centrar la atención del espíritu en la presencia o ausencia de criaturas durante esos eventos, y cinco éxitos son suficientes para describir criaturas en términos comprensibles.
     level: 2
     traits: [Fuerza de Voluntad]
     difficulty: 5
@@ -2840,7 +2812,7 @@ Potestas Motus:
     action: main
     effect: Mueve 0,5 / 10 / 100 / 250 / 500 kg según el nivel. A partir del 3 puede levitar o hacer levitar
 
-Potestas Tempestatum:
+Potestas Tempestarum:
   - name: Alterar el clima
     bookText: |-
       El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
@@ -3368,7 +3340,7 @@ Quimerismo:
     cost: { blood: 1 }
     action: main
     effect: Anima una ilusión que ya existe
-  - name: Fantasmagoría y Permanencia
+  - name: Permanencia
     bookText: |-
       Como Fantasmagoría, este Poder también se usa en conjunción con Ignis Fatuus o Chimaera. Extiende la duración de la ilusión de forma indefinida, incluso cuando el vampiro no está cerca para mantenerla. De esta forma, el Ravnos podría crear elaboradas ilusiones de majestuosos eventos con invitados y bailes en un pequeño y ruinoso edificio sin siquiera tener que estar ahí para ser testigo de las impresiones de su víctima.
 
@@ -3853,9 +3825,9 @@ Valeren (Sanador):
   - name: Don del Sueño
     action: main
     bookText: |-
-      El Unicornio puede aliviar el dolor de un objetivo o inducirle un profundo y reconfortante sueño. Los Sanadores tienen firmes preocupaciones éticas respecto a dejar inconscientes de forma forzosa a quienes no están dispuestos, pero son preocupaciones, no límites. El Poder insignia de los Sanadores es resultado de la habilidad de aplicar el proceso regenerativo de los vampiros a otros. El tercer ojo se abre por completo, produciendo una débil luz del color de la sangre. El objetivo se siente mejor según la energía fortalecedora entra en sus heridas.
+      El Unicornio puede aliviar el dolor de un objetivo o inducirle un profundo y reconfortante sueño. Los Sanadores tienen firmes preocupaciones éticas respecto a dejar inconscientes de forma forzosa a quienes no están dispuestos, pero son preocupaciones, no límites.
 
-      **Sistema:** Este Poder funciona en cualquier criatura viva o no-muerta, pero el personaje debe ser capaz de tocar al objetivo, incluso aunque sea simplemente “posarle las manos”. Las heridas del objetivo pueden sanarse con el gasto de puntos de Sangre como si el vampiro se estuviera sanando a sí mismo. Las heridas agravadas también pueden curarse de esta forma y requieren tres puntos de Sangre por cada nivel de Salud. Toque del Sanador puede usarse también para cualquier enfermedad infecciosa de transmisión sanguínea, lo que requerirá dos puntos de Sangre por infección; primero deben identificarse y este Poder no puede prevenir que reaparezcan, pero aliviará hasta la peor enfermedad.
+      **Sistema**: Si se usa sobre alguien voluntario, el Poder requiere un toque y una tirada de Fuerza de Voluntad a dificultad 6 para bloquear el dolor del objetivo. Esto permite que éste ignore todas las penalizaciones por heridas un turno por éxito; el Salubri puede usar este Poder sobre sí mismo. Para poner a dormir a un ser (dispuesto o reticente) el vampiro debe hacer una tirada enfrentada de Fuerza de Voluntad contra el objetivo a dificultad 8. Este objetivo duerme ocho horas (o lo que sea normal para el individuo) y recupera un punto temporal de Fuerza de Voluntad al despertar. Ser inducido al sueño en medio de un combate es totalmente posible; aunque caer al suelo no despierte al sujeto, ser golpeado con un arma despertará a la víctima de nuevo. Los vampiros y otras criaturas no-muertas, o quienes no pueden dormir por alguna razón, no se ven afectados por este Poder.
     level: 2
     traits: [Fuerza de Voluntad]
     difficulty: 6
@@ -4255,7 +4227,7 @@ Vuelo:
     bookText: |-
       La Gárgola no puede volar, pero sí planear. Puede descender suavemente desde cualquier altura, y los vientos fuertes la alzan lo bastante para llevarla a grandes distancias. Sin embargo, portar más de 1 kilo (2 libras) hará que la gárgola se desplome como una roca.
     level: 1
-    effect: Puede volar
+    effect: Puede planear
   - name: Maniobras en vuelo
     action: main
     bookText: |-
@@ -4263,7 +4235,7 @@ Vuelo:
     level: 2
     traits: [Destreza, Atletismo]
     difficulty: según la maniobra
-    effect: Hasta 45 km/h con 10 kg; −2D a esquivar en vuelo. Tira para maniobrar
+    effect: Puede volar, hasta 45 km/h con 10 kg; −2D a esquivar en vuelo. Tira para maniobrar
   - name: Vuelo ágil
     action: main
     bookText: |-

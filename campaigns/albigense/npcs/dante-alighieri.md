@@ -23,19 +23,17 @@ traits:
   Armas C.C.: 4
   Expresión: 3
   Sigilo: 5
+  Tiro con Arco: 4
   Auspex: 2
   Dementación: 4
   Ofuscación: 3
   Fuerza de Voluntad: 7
 weapons:
-  - name: Amelia - Daga curva
-    kind: melee
-    bonus: 1
-    penetration: 1
-  - name: Dante - Ballesta ligera (R = 1T)
-    kind: melee
+  - name: Ballesta ligera
+    kind: distance
     penetration: 2
-  - name: Dante - Hacha barbada
+    effect: Requiere 1T de recarga
+  - name: Hacha barbada
     kind: melee
 powers:
   - name: Vigilia del Guardián

@@ -1,6 +1,6 @@
 ---
-id: baali-de-daemonium
-name: Baali de Daemonium
+id: baali-de-daimonion
+name: Baali de Daimonion
 kind: cainita
 clan: Baali
 generation: 8
@@ -18,12 +18,9 @@ traits:
   Pelea: 2
   Sigilo: 3
   Ocultismo: 5
-  Daemonium: 5
+  Daimonion: 5
   Presencia: 0
   Ofuscación: 2
   Fuerza de Voluntad: 5
-powers:
-  - name: Baja resistencia
-    effect: "Baja resistencia: Target arqueros. Baja FDV: Encantamiento / Condena. Bajo Coraje: Target Miedo/Mirada. Daemon. / No Fortaleza: Target Esencia"
+hiddenCombatPowers: [Silencio de la muerte]
 ---
-

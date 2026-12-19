@@ -19,7 +19,7 @@ Este eclipse no se repetirá hasta dentro de 70 años, es la única oportunidad 
 
 ## Incendio forestal
 
-Los Tremere combinan Creatio Ignis (Mikova) y Potestas Tempestatum (Tarvydas) para atacar a los PJs con un incendio.
+Los Tremere combinan Creatio Ignis (Mikova) y Potestas Tempestarum (Tarvydas) para atacar a los PJs con un incendio.
 
 Conforme los PJs se acercan a la colina, sienten un fuerte viento que sopla en contra de su avance. Un poco más tarde, ven un inmenso incendio forestal que avanza rápidamente hacia ellos, impulsado por el viento.
 

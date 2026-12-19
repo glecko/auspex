@@ -9,7 +9,7 @@ portrait: img-tr-tarvydas
 ---
 
 - Principe de Platelai.
-- Especializado en Potestas Tempestatum y en Dominación.
+- Especializado en Potestas Tempestarum y en Dominación.
 - Es el principal predicador de los telyavelicos, dedicándose a visitar pueblos paganos, haciendo sermones, hablando con sus habitantes y escuchando sus preocupaciones.
   - Es altamente conocido y popular entre los humanos de Samogitia.
 - “Tarvydas” es un nombre adoptado para parecer más cercano a la población. Su nombre de nacimiento es Guillem y es originario de Urgell.

@@ -46,7 +46,7 @@ hiddenCombatPowers:
   - Llamar a lo salvaje
   - Semblante Maleable
   - Sentidos Agudizados
-  - Susurrar a lo salvaje
+  - Susurros a lo Salvaje
   - Toque del Espíritu
   - Transformar la Arcilla Mortal
   - Vuelo del alma

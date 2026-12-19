@@ -111,6 +111,6 @@ Media fortaleza asumida: 6/5 = 1.2 (F)
   - Arqueros: (10 (impactar) \* 0.4 + 11 (dmg + P)) \* 0.4 - 1.5 (R) = 4.5 / 2 (turnos) \* 3 (enemigos) = 6.75 dmg / turno
   - Presencia: (7 (impactar) \* 0.3 + 5 (dmg + S) + 6 (impactar cel.) \* 0.3 + 5 (dmg + S cel.)) \* 0.3 = 3.87 \* (1 - 0.54 (P(autoc. 3 D8))) = 1.78
     - Damage de Arnau, best target
-  - Daemonium: (9 (impactar) \* 0.3 + 3 (S)) \* 0.3 = 1.71
+  - Daimonion: (9 (impactar) \* 0.3 + 3 (S)) \* 0.3 = 1.71
     - Asumimos que solo lo tirara contra PJs sin Fortaleza.
   - Total: 10.24 dmg / turno

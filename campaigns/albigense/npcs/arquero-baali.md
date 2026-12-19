@@ -10,27 +10,25 @@ traits:
   Fuerza: 4
   Destreza: 4
   Resistencia: 1
+  Percepción: 3
   Inteligencia: 3
   Astucia: 4
+  Empatía: 3
   Intimidación: 2
   Armas C.C.: 1
   Sigilo: 4
   Tiro con Arco: 5
-  Daemonium: 2
+  Daimonion: 2
   Presencia: 0
   Ofuscación: 4
   Fuerza de Voluntad: 3
 weapons:
   - name: Sable
     kind: melee
-powers:
-  - name: Arco largo (1T apuntar)
-    dice: 10
-    difficulty: 6
-    damage:
-      type: l
-      traits: [Fuerza]
-      bonus: 4
-    effect: Destreza + Tiro con Arco + 1. Penetración 3
+  - name: Arco largo
+    kind: distance
+    bonus: 4
+    penetration: 3
+    effect: Require 1T de apuntar
+hiddenCombatPowers: [Miedo al vacío, Máscara de las mil caras, Sentir el pecado, Silencio de la muerte]
 ---
-

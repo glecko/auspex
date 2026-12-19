@@ -17,17 +17,14 @@ traits:
   Empatía: 4
   Intimidación: 5
   Pelea: 3
-  Daemonium: 1
+  Daimonion: 1
   Presencia: 5
   Ofuscación: 1
   Fuerza de Voluntad: 5
-powers:
+weapons:
   - name: Guantes de hierro
-    dice: 5
-    difficulty: 6
-    damage:
-      type: c
-      traits: [Astucia]
-      bonus: 2
+    kind: brawl
+    bonus: 2
+    penetration: 1
+hiddenCombatPowers: [Fascinación, Invocación, Silencio de la muerte]
 ---
-

@@ -20,7 +20,7 @@ number: 11
   - Juramento de Roland i Brenna: “Jurem acceptar el principat de Muret i repartirho a parts iguals i no atacarnos dintre dels murs de Muret a menys que siguin atacs inofensius.”
   - Juramento de sangre Pakr Roland y Brenna: “Jurem que en cas que trobem un lupino sol 1) defensar a tots els 5 membres del grup (noms especifics) 2) no anar en contra dels interesos del Pakr amb el lupino a no ser que no ferho sigui la unica manera de preservar la nostre vida i sempre que els 5 membres del grup participin a la batalla.”
 - De camino a los Baali, Anfos les ha ofrecido ir a por el “tesoro cátaro”. No han querido. Le han ayudado con el puzzle de descubrir la ubicación de los restos de Lazaro, pero le han mentido (le han dicho que es la montaña de al lado). También han mandado a la gárgola a la catedral para avisar a los cátaros que viene Anfos a robar el tesoro.
-- Han luchado contra los Baali y los han matado a todos. Bela ha hecho un “esto es Esparta” épico al ultimo Baali (focus Daemonium) tirandolo a una grieta.
+- Han luchado contra los Baali y los han matado a todos. Bela ha hecho un “esto es Esparta” épico al ultimo Baali (focus Daimonion) tirandolo a una grieta.
   - Han rescatado a Bertheu Bruel pero sudando de acompañarle a Muret ni enterándose de su importancia.
 - En Tolosa, Caterina ha hecho otro Concilio para tratar del tema del ejército de Pere II. Han acordado buscar una batalla campal con Montfort, esperando que el no sepa de los refuerzos aragoneses. Para ello, han movilizado los ejércitos de Tolosa/Foix como si fueran a asediar Carcassonne.
   - Los PJs han ofrecido los 2 slots que les sobraban del corazón del demonio a Helene y Aelis Verges. Caterina y Pelegrina venían con el poder de Benedicto Vitae enseñado por Anfos.

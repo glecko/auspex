@@ -76,7 +76,7 @@ Arnau
 
 Hay un gran agujero en el portcullis. De él emana un fuerte olor a moho.
 
-Percepción + Investigación D8: La madera del portcullis está podrida (se mojo mucho), y los bordes del agujero están calcinados. Parece como si un rayo de tormenta hubiera caído contra el portón y lo hubiera destruido. Inteligencia + Ocultismo D8 para ligarlo con el poder Potestas Tempestatum de Taumaturgia.
+Percepción + Investigación D8: La madera del portcullis está podrida (se mojo mucho), y los bordes del agujero están calcinados. Parece como si un rayo de tormenta hubiera caído contra el portón y lo hubiera destruido. Inteligencia + Ocultismo D8 para ligarlo con el poder Potestas Tempestarum de Taumaturgia.
 
 ### Patio de armas
 
@@ -107,7 +107,7 @@ Inteligencia + Marcial D7: Bela se estaba retirando a atrincherarse en su dormit
 
 Hay señales de una pelea y 4 cadáveres de ghoul. Huele fuertemente a podredumbre.
 
-Percepción + Investigación D8: Una parte de la cama está quemada, y hay manchas ennegrecidas en las paredes, como si se hubieran lanzado proyectiles de fuego. Inteligencia + Ocultismo D8 para saber que las disciplinas que usan el fuego son Taumaturgia (Creatio Ignis & Potestas Elementorum, elementales de fuego) y Daemonium (a niveles extremadamente altos).
+Percepción + Investigación D8: Una parte de la cama está quemada, y hay manchas ennegrecidas en las paredes, como si se hubieran lanzado proyectiles de fuego. Inteligencia + Ocultismo D8 para saber que las disciplinas que usan el fuego son Taumaturgia (Creatio Ignis & Potestas Elementorum, elementales de fuego) y Daimonion (a niveles extremadamente altos).
 
 Inteligencia + Medicina D7: Los 4 ghouls parecen haber muerto por heridas de lanza. Uno de ellos está ensartado con la propia lanza de Bela. Inteligencia + Ocultismo D8 para llegar a la conclusión de que Dominación es el único poder capaz de volver a un ghoul contra su maestro.
 

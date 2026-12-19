@@ -35,7 +35,7 @@ traits:
 hiddenCombatPowers:
   - Semblante Maleable
   - Sentidos Agudizados
-  - Susurrar a lo salvaje
+  - Susurros a lo Salvaje
   - Transformar la Arcilla Mortal
 forms:
   - name: Zulo
