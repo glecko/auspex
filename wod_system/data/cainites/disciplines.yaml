@@ -2829,6 +2829,8 @@ Potencia:
 Potestas Elementorum:
   - name: Fuerza de la Tierra
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Recurriendo al poder de la tierra bajo sus pies, el taumaturgo puede incrementar temporalmente su poderío físico con sólo una fracción del coste de Sangre que otros necesitarían.
 
       **Sistema:** Reparte tres puntos temporales entre Fuerza y Resistencia durante tantos turnos como éxitos obtenidos. La duración puede extenderse al coste de un punto de Fuerza de Voluntad por turno, pero el Poder no puede “acumularse” usándolo de nuevo mientras una activación aún está activa. Termina de forma instantánea si se separa por completo al taumaturgo del suelo.
@@ -2840,6 +2842,8 @@ Potestas Elementorum:
     effect: Reparte +3 entre Fuerza y Resistencia; un turno por éxito. Puede prolongarse con Resolución
   - name: Lenguas de Madera
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Coaccionando a un espíritu elemental menor de un objeto inanimado para que se despierte, el taumaturgo puede conversar brevemente con él para descubrir qué ha experimentado de su entorno.
 
       **Sistema:** El número de éxitos determina la extensión y relevancia de la información que obtiene el taumaturgo. Un éxito es suficiente para saber de algunos eventos principales cercanos, tres pueden centrar la atención del espíritu en la presencia o ausencia de criaturas durante esos eventos, y cinco éxitos son suficientes para describir criaturas en términos comprensibles.
@@ -2851,6 +2855,8 @@ Potestas Elementorum:
     effect: Habla con el espíritu de un objeto inanimado acerca de lo que ha presenciado
   - name: Animar lo Inmóvil
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       El taumaturgo aprende a despertar aún más a los espíritus elementales, imbuyéndoles con poderes de movimiento limitados. Los objetos animados de esta forma no pueden doblarse o retorcerse de formas radicales, pero pueden cambiar y girar para moverse. Una puerta podría abrirse o cerrarse, una silla podría arrastrarse por el suelo, una estatua podría andar lentamente o una espada podría temblar para hacer que la soltaran.
 
       **Sistema:** El taumaturgo debe gastar un punto de Fuerza de Voluntad adicional para usar esta habilidad además del punto de Sangre estándar y la tirada de Fuerza de Voluntad. Superar ésta le permite animar un objeto hasta una hora siempre que se mantenga en su campo visual. Múltiples usos del Poder permiten animar más de un objeto, pero un taumaturgo no puede controlar más objetos a la vez que puntos posea en Inteligencia.
@@ -2862,6 +2868,8 @@ Potestas Elementorum:
     effect: Anima un objeto dentro de los límites de su forma
   - name: Forma Elemental
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       El taumaturgo puede transformarse en un cuerpo inanimado de tierra (metal, polvo o piedra), aire o agua (líquida, hielo o niebla) aproximadamente de su mismo tamaño. No puede tomar la forma de ningún objeto artificial.
 
       **Sistema:** Un éxito convierte al taumaturgo en la sustancia apropiada, pero mantiene su forma igual si es una forma sólida. Dos éxitos le permiten imitar cualquier formación natural del elemento, como una pequeña roca, un estanque o trozo de hierro sin trabajar. Tres o más éxitos le permiten usar sus Disciplinas mientras está transformado, siempre que no requieran contacto visual o moverse. El Poder dura hasta el amanecer, pero el taumaturgo puede ponerle fin en cualquier momento.
@@ -2875,6 +2883,8 @@ Potestas Elementorum:
     effect: Adopta forma natural de tierra o aire o agua. Con tres éxitos puede usar ciertas disciplinas
   - name: Invocar Elemental
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Un maestro de Potestas Elementorum puede invocar uno de los cuatro elementales clásicos: una sílfide (aire), un gnomo (tierra), una salamandra (fuego) o una ondina (agua). Aunque potencialmente sean aliados poderosos, los elementales son notoriamente difíciles de controlar. Los Tremere que enseñan este arte cuentan relatos de elementales invocados que se vuelven contra sus invocadores.
 
       **Sistema:** Para manifestar un elemental, el taumaturgo debe estar cerca de alguna clase de fuente del elemento del que se invoca a la entidad. El proceso de llamar al elemental está separado del de vincularlo a su servicio, haciendo de ello una empresa arriesgada a menos que el conjurador confíe en sus conocimientos de las artes arcanas.
@@ -2902,6 +2912,8 @@ Potestas Elementorum:
 Potestas Exsecrabilis:
   - name: Estigma
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       En un tiempo en el que los Tremere luchan por estatus político, el Poder de debilitar la habilidad de sus oponentes para influir las situaciones sociales puede ser tan importante como cualquier muestra de fuerza bruta. Esta maldición conjura un aura de que algo está mal en la víctima, provocando que quienes están a su alrededor la rehúyan de forma instintiva, la miren con sospecha o sencillamente encuentren su presencia intolerable.
 
       **Sistema:** El taumaturgo gasta un punto de Sangre y tira Fuerza de Voluntad de forma normal. Si tiene éxito, el objetivo sufre una penalización de +2 a todas las acciones Sociales (tiradas que usan Carisma, Manipulación o Apariencia) hasta una dificultad máxima de 9. El efecto dura hasta el siguiente atardecer o hasta que el conjurador decida levantar la maldición.
@@ -2913,6 +2925,8 @@ Potestas Exsecrabilis:
     effect: La víctima sufre +2 dificultad en acciones sociales
   - name: Padecimiento
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Aunque los Cainitas no se ven afectados por la mayoría de las enfermedades que impregnan la Oscura Edad Media, esta maldición permite al conjurador simular sus efectos. El resultado puede ser tanto físicamente incapacitante como psicológicamente dañino, ya que a la víctima vampírica se le recuerda de forma repentina y poderosa la mortalidad que dejó atrás.
 
       **Sistema:** Por cada éxito que obtenga el taumaturgo, las reservas de Fuerza, Destreza y Resistencia del objetivo se reducen en 1 (hasta un máximo de una penalización de tres dados con tres éxitos) durante tantas noches como la Fuerza de Voluntad del conjurador. Cada noche, la víctima puede hacer una tirada de Fuerza de Voluntad a dificultad 7 para deshacerse de los efectos; cada éxito reduce la penalización a los Atributos Físicos en un dado hasta la noche siguiente.
@@ -2926,6 +2940,8 @@ Potestas Exsecrabilis:
     effect: Reduce en 1D por éxito las reservas físicas de la víctima. Máximo −3D
   - name: Chivo Expiatorio
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Chivo Expiatorio, un refinamiento de Estigma, provoca que quienes ven o interactúan de alguna otra forma con el objetivo lo perciban como un encarnizado rival o un odiado enemigo. Las percepciones de cada persona se ven afectadas de forma distintas; la víctima se convierte en quienquiera que esa persona más desprecie. A diferencia de Máscara de las Mil Caras, la ilusión conjurada por la maldición no puede atravesarse con Auspex; este método es demasiado nuevo e inusual para que resulte discernible por medios comunes.
 
       **Sistema:** Por cada éxito que obtenga el taumaturgo, la maldición dura una noche. Durante ese tiempo, a todo el mundo con el que se encuentre la víctima ésta le parece alguna clase de enemigo. Aunque esto no resulta en violencia inmediata, tiende a evitar que el objetivo interactúe de forma normal con quienes están a su alrededor.
@@ -2937,6 +2953,8 @@ Potestas Exsecrabilis:
     effect: Los demás ven al objetivo como alguien a quien odian. Una noche por éxito
   - name: Cuerpo Corrupto
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Con una maldición contra algún rasgo del objetivo, el taumaturgo invoca el poder para causar una dolorosa y específicamente dirigida transformación. Puede hacer que los músculos se atrofien, los miembros tiemblen, los rostros se deformen o que todo el organismo se vuelva frágil y demacrado. Lo que lo hace más terrible a ojos de otros Cainitas que han sido testigos de sus efectos es que puede durar mucho más que otras maldiciones Tremere. Unas pocas noches de sufrimiento bajo Padecimiento no son nada comparadas a las semanas o meses de dolor que puede causar Cuerpo Corrupto.
 
       **Sistema:** Una vez que el taumaturgo conjura la maldición y hace la tirada, el objetivo puede tratar de resistir tirando Fuerza de Voluntad a dificultad 7; con cada éxito reduce la fuerza efectiva de la maldición en 1. Sin embargo, tras eso no hay ninguna oportunidad de deshacerla a menos que el conjurador la levante de forma voluntaria o termine su duración.
@@ -2958,6 +2976,8 @@ Potestas Exsecrabilis:
     effect: Deforma un rasgo de la víctima. La FDV D7 de la víctima reduce la maldición
   - name: Hastío
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Esta poderosa maldición no sólo conjura un manto de desgracia sobre la víctima, sino que también infunde una fuerte sensación de autodesprecio y derrota que puede hacer que se retire por completo del mundo hasta que sus efectos hayan pasado. Cada pensamiento y cada acción se convierten en una prueba, cargadas con la duda y la absoluta desolación de que fracasará.
 
       **Sistema:** Para resistir los efectos de esta maldición se requiere una tirada de Fuerza de Voluntad a dificultad 8. Si el objetivo fracasa en la tirada y el conjurador obtuvo al menos tres éxitos en la suya, la maldición es permanente. Si no, la duración es la misma que la de Cuerpo Corrupto.
@@ -2973,6 +2993,8 @@ Potestas Exsecrabilis:
 Potestas Motus:
   - name: Movimiento telequinético
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Con concentración y simples gestos, el Taumaturgo que estudia esta Senda puede levantar y manipular objetos a distancia durante un breve tiempo. La cantidad de control es la misma que si se sostuvieran, y los objetos adecuados para usarse como armas pueden emplearse como tales siempre que permanezcan a la vista del vampiro. Los maestros de esta Senda pueden usarla para alzarse a sí mismos o a otros por el aire, o incluso para arrojar objetos de forma más violenta de lo que podrían si usaran sólo su fuerza física.
 
       **Sistema:** Cada éxito permite al personaje manipular el objeto durante un turno; al final de ese tiempo puede hacer otra tirada de Fuerza de Voluntad con la misma dificultad para extender la duración sin gastar más puntos de Sangre. Sin embargo, si la tirada inicial logró cinco éxitos, el Poder puede mantenerse durante toda la escena sin realizar más tiradas.
@@ -3000,6 +3022,8 @@ Potestas Motus:
 Potestas Tempestarum:
   - name: Alterar el clima
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
 
       **Sistema:** El número de éxitos determina cuán rápido puede conjurarse el fenómeno deseado a partir de condiciones neutrales: con un éxito sería un cambio gradual a lo largo del día siguiente y cinco un cambio instantáneo. Los cambios menores o que podrían desarrollarse a partir de las condiciones existentes (como dirigir rayos en una tormenta eléctrica en curso) permiten reducir la dificultad de la tirada en 1 o 2 a discreción del Narrador, mientras que las tiradas para provocar cambios completamente antinaturales (un chaparrón en un desierto reseco) deberían incrementar su dificultad en 1 o 2.
@@ -3027,6 +3051,8 @@ Potestas Tempestarum:
 Potestas Vitae:
   - name: Sabor de la sangre
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Probando una sola gota de sangre, el taumaturgo puede adivinar su origen. Si es Vitae vampírica, el taumaturgo puede discernir el poder relativo (Generación) de su fuente, su frescura (cuánto hace que se alimentó el vampiro) y concentración (cuánta Sangre tiene el vampiro). Si la sangre es mortal, puede identificar si está mezclada con Vitae vampírica o no, reconociendo así a Ghouls, así como cualquier enfermedad basada en la sangre o los humores que afecte a la fuente mortal.
 
       **Sistema:** El taumaturgo consume una única gota de sangre, gasta un punto de Sangre y hace la tirada habitual. Sin embargo, debido al grado de concentración que requiere el Poder, incluso esa gota es suficiente para acercarlo a Vincularse con su fuente, así que los Tremere son reacios a usarlo salvo con mortales o cuando es absolutamente necesario. Un único éxito puede determinar si la Vitae proviene de un vampiro de mucha mayor o menor Generación que el taumaturgo o no y más éxitos proporcionarán información más precisa. Son necesarios tres éxitos para estimar la concentración de la Sangre (es decir el tamaño de la reserva de Sangre de la fuente), y cinco éxitos dan información detallada de todos los aspectos de la Vitae. Cuando se usa con sangre mortal, un éxito es suficiente para reconocer fuentes extremadamente enfermas o la mezcla de Vitae Cainita. En este último caso, más éxitos permiten que el taumaturgo sepa si esa Vitae procede de una fuente que haya probado antes.
@@ -3038,6 +3064,8 @@ Potestas Vitae:
     effect: Sabe el origen de una gota de sangre
   - name: Despertar de la sangre
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Aunque ideado por los Tremere como una forma de ayudar a su hermanos incapacitados a sanar sus propias heridas o invocar la fuerza de su Sangre, este Poder tiene un efecto secundario: estimular el Ansia de la Bestia del receptor, lo que ha llevado a que algunos lo apoden “Furia de Sangre”. Al tocar al objetivo, el taumaturgo puede controlar su habilidad de usar Vitae para sanar o aumentar Atributos Físicos, aunque no puede activar Disciplinas que requieran el gasto de puntos de Sangre. El control dura mientras mantenga contacto físico con el objetivo.
 
       **Sistema:** El taumaturgo gasta un punto de Sangre y realiza la tirada de forma normal tras tocar al objetivo. Cada éxito fuerza al objetivo a gastar un punto de Sangre, ya sea para sanar heridas no agravadas o para aumentar Atributos Físicos de la forma que elija el taumaturgo. Mientras esté bajo los efectos de Despertar de la Sangre, la dificultad para que el objetivo resista el Frenesí también aumenta según el número de éxitos, posiblemente desencadenando éste en situaciones que de otra forma no lo harían.
@@ -3049,6 +3077,8 @@ Potestas Vitae:
     effect: 1 éxito = obliga a gastar 1 sangre (heridas, atributos), y +1D a su frenesí
   - name: Recipiente interior
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Mediante una forma de alquimia interna, un taumaturgo puede usar este Poder para concentrar temporalmente su Vitae y que actúe como la de un vampiro de menor Generación. Aunque no es una transformación total de la Sangre, permite al usuario canalizar algunos de sus dones de forma más efectiva.
 
       **Sistema:** Tras gastar un punto de Sangre y realizar la tirada, el vampiro puede dividir los éxitos entre descender su Generación de forma efectiva en uno por éxito o dar al efecto una duración de una hora por éxito. Si no se asigna ningún éxito a la duración, el efecto dura sólo un turno. La alteración temporal afecta a la habilidad del vampiro para usar Dominación, al número de puntos de Sangre que puede gastar por turno, al máximo de sus Rasgos y al número de puntos de Sangre que puede contener su cuerpo. No afecta ni a la Generación de ningún Chiquillo creado mientras se está bajo sus efectos ni al resultado de ninguna Diablerie realizada en ese tiempo; ambos actos tienen lugar de forma normal.
@@ -3060,6 +3090,8 @@ Potestas Vitae:
     effect: −1 generación durante 1 hora. 1 éxito = 1 generación menos o 1 hora más
   - name: Robo de Vitae
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Este Poder permite al taumaturgo extraer por la fuerza la sangre de un objetivo hasta a 15 metros (50 pies) y atraerla hacia sí mismo como si la hubiera consumido de forma directa. La sangre surge de la boca y los poros del objetivo, salta a lo largo del espacio entre ambos y es inmediatamente absorbida por el conjurador. Los mortales pueden resultar severamente heridos por el robo; los vampiros pueden quedar privados de su Vitae.
 
       **Sistema:** Tras gastar un punto de Sangre y tirar de forma habitual, el taumaturgo drena un punto de Sangre del objetivo por cada éxito y lo añade a su propia reserva de Sangre. Los puntos de Sangre que excedan lo que el conjurador normalmente podría almacenar se pierden en un salpicón de sangre a sus pies. Los mortales que sean objetivo de este Poder sufren un nivel de daño letal por éxito. Los Cainitas no sufren daño, pero aún pierden la cantidad apropiada de puntos de Sangre. Consumir la Sangre robada provoca que el taumaturgo se acerque a un Vínculo de Sangre con el objetivo, igual que si la bebiese directamente de la fuente.
@@ -3073,6 +3105,8 @@ Potestas Vitae:
       El taumaturgo puede elegir entre si absorberá la sangre (rellenando su Vitae, pero creando vínculos de sangre con el objetivo) o dejarla caer alrededor del objetivo. Debe elegir antes de tirar los dados.
   - name: Caldero de Sangre
     bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
       Aunque carece de la sutileza del poder de los Assamitas para envenenar sangre, Caldero de Sangre no es menos efectivo en sus resultados. Con un toque el taumaturgo provoca que la sangre de un objetivo, ya sea sangre mortal o Vitae vampírica, arda desde dentro, causando tremendas lesiones.
 
       **Sistema:** El taumaturgo debe tocar al objetivo, además de los demás requisitos usuales del Poder. En combate, o con un objetivo reacio, esto podría requerir una tirada de Destreza + Pelea. Un único éxito es suficiente para matar a un mortal. Contra un vampiro, cada éxito causa un nivel de daño agravado y destruye un punto de Sangre.

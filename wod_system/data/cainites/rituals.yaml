@@ -308,6 +308,8 @@ Necromancia:
 Taumaturgia:
   - name: Cifrar / Descifrar Misiva
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual debe realizarse de forma separada por cada página, lámina o superficie que el conjurador desee o bien descifrar o bien cifrar.
 
       Para cifrar un documento, el conjurador lo redacta con su Sangre y menciona el nombre de la persona que desee que lo lea. Sólo el autor y la persona a la que está dirigida pueden comprender el texto. La escritura parece un simple galimatías para cualquier otro que observe la carta.
@@ -316,66 +318,96 @@ Taumaturgia:
     level: 1
   - name: Contrato de Sangre
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual crea un acuerdo irrompible entre dos o más partes que lo firmen. El contrato debe estar escrito con la sangre de quienquiera que ponga su nombre al documento. Quienes lo firman pierden permanentemente un cantidad de puntos de su reserva máxima de Sangre, que vuelven a cada individuo al completar los términos específicos que se les aplican en el contrato. Si el documento es destruido antes de completar los términos, los firmantes nunca pueden recuperar los puntos de Sangre invertidos de su reserva máxima.
     level: 1
   - name: Defensa del Refugio Sagrado
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual filtra cualquier luz solar que entre en un recinto convirtiéndola en inofensiva luz de Luna, volviendo a los Cainitas en su interior inmunes a cualquier daño o al Rötschreck que normalmente provocaría la luz del Sol. Este ritual debe conjurarse dentro de un espacio cerrado, como una única habitación o cueva. Se necesita una hora para realizarlo y dura mientras el conjurador permanezca dentro de los confines de ese espacio.
 
       Éste es un ritual de refugio, ver Dedicar el Refugio, pág. 309.
     level: 1
   - name: Despertar con la Frescura de la Tarde
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Si ocurre cualquier circunstancia potencialmente dañina, el conjurador se despierta de inmediato, durante cualquier momento del día, dispuesto a encarar el problema. Este ritual requiere una hora de preparación durante la cual el conjurador esparce las cenizas de un gallo quemado sobre la zona donde pretende descansar inmediatamente antes de dormir durante el día. Cualquier interrupción en la ceremonia vuelve inefectivo el ritual. Si se despierta durante el día, el conjurador puede ignorar la regla que limita sus reservas de dados a su puntuación de Camino durante el resto de la escena.
     level: 1
   - name: Desviación de la Muerte de Madera
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Se requiere una hora y colocar una astilla de madera bajo la lengua del conjurador para realizar este ritual. Ya esté activo o descansando el conjurador, la primera estaca que atravesaría su corazón se desintegra en la mano del atacante, junto con la astilla. Una estaca que alguien simplemente sostenga cerca del conjurador, o que tenga guardada, no se ve afectada; la estaca debe usarse de forma activa para empalar al conjurador. Si se retira la astilla, el ritual se anula. El conjurador no puede crear múltiples astillas por adelantado.
     level: 1
   - name: Dominó de la Vida
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Durante toda una noche, el conjurador puede mostrar todos los rasgos asociados con ser un humano vivo, incluyendo comer, respirar, temperatura corporal y tono de piel. Al realizar este ritual puede incluso eludir una Debilidad de Clan o restricción de Camino que normalmente le impediría lograr estas características. Este ritual no restaura la vida de vuelta al conjurador; sólo le permite parecer vivo. Se requieren 15 minutos para conjurar Dominó de la Vida. Durante el resto de la noche, el vampiro debe portar con él un vial de sangre humana fresca para mantener el engaño.
     level: 1
   - name: Égida de Ambrus Kelemen
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual fue una Fuente de protección principal contra los Tzimisce durante la ascensión del naciente Clan. El lanzador crea una baratija, una pieza de joyería, y la lleva hasta que se gasta. La baratija contiene tantas cargas como la puntuación de Taumaturgia del vampiro. Las cargas pueden gastarse para añadir dados adicionales a cualquier tirada para detectar sorpresa o a cualquier reserva de dados de absorción contra daño contundente o letal. Un personaje sólo puede tener una Égida encantada a la vez, pero puede dársela a otro personaje.
     level: 1
   - name: Iluminar el Rastro de la Presa
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual causa que el camino que sigue el objetivo se ilumine con un resplandor sólo visible para el conjurador. Para que este ritual tenga efecto, el conjurador debe quemar un objeto pequeño, como un trozo de tela o una carta, que haya estado en posesión del objetivo durante un mínimo de 24 horas. El conjurador debe tener una imagen mental o saber el nombre de su presa. A partir de ese momento, la estela del individuo brilla con una claridad que depende del tiempo que haga que pasase por ese camino: los rastros viejos brillan vagamente, mientras que los frescos resplandecen de forma brillante. Este ritual sólo funciona si el objetivo viaja por tierra (a pie, a caballo, en carruaje, etc.). El rastro termina si el objetivo vadea un río, se sumerge en agua o si ha alcanzado el destino de su viaje.
     level: 1
   - name: Pureza de la Carne
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual purga lentamente al conjurador de todas las impurezas físicas que le sean ajenas. Suciedad, alcohol, drogas, venenos y enfermedades, las armas que empalen al vampiro, los *piercings* alojados en su carne y los tatuajes también se ven afectados. Los objetos eliminados de esta forma caen al suelo o son exudados por su piel. Pureza de la Carne no elimina encantamientos o compulsiones místicas. Se requiere una hora de tranquila meditación para activar este ritual.
     level: 1
   - name: Arma Ardiente
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual afecta sólo a armas utilizables por humanos; no afecta a peñascos o armamento de sitio. El conjurador debe cortarse la palma de la mano usando el arma (o un objeto afilado si el arma no tiene filo) infligiéndose un nivel de daño letal no absorbible; el jugador gasta tres puntos de Sangre. Si el ritual tiene éxito, el arma queda cubierta de una llama verde y fría que no provoca Rötschreck. La llama puede ocultarse cubriéndola y no prenderá otros objetos. El arma inflige daño agravado durante un número de golpes igual a los éxitos obtenidos. Quien la esgrima puede escoger que un golpe inflija daño normal o agravado, aunque el arma debe golpear a un objeto para gastar una de sus cargas. Si un arma de cuerpo a cuerpo hecha de madera e imbuida estaca a un vampiro, éste sufre un nivel de daño agravado por cada éxito que aún quede en el arma, agotando así todas sus cargas. Los misiles encantados retienen su magia un único ataque; cada éxito obtenido en la tirada de activación añade un dado adicional al daño del arma. Sólo puede activarse un Arma Ardiente por arma a la vez; deben gastarse las cargas del arma antes de que pueda realizarse el ritual de nuevo sobre ella.
     level: 2
   - name: Camino de la Sangre
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       El conjurador puede rastrear el linaje del Cainita objetivo y sus Juramentos de Sangre actuales. Para realizar este ritual se requiere un punto de Sangre del objetivo y tres horas; cada éxito reduce el tiempo de realización en 15 minutos. El conjurador aprende la Generación y Clan o Línea de Sangre del objetivo, y cada éxito permite al conjurador “ver una Generación atrás”, proporcionándole una imagen mental del rostro de los ancestros del objetivo. Con tres éxitos, el conjurador descubre todas las partes con las que el objetivo mantiene un Vínculo de Sangre, ya sea como reinante o como esclavo.
     level: 2
   - name: Conversar con Cainita
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Activando este ritual, un conjurador puede unir su mente con la de otro Cainita y hablar telepáticamente con él sin importar la distancia. El conjurador debe meditar durante diez minutos frente a un objeto físico poseído alguna vez por el otro Cainita para crear la conexión. La comunicación puede mantenerse durante una escena o hasta que cualquiera de las partes la dé por finalizada.
     level: 2
   - name: Extinguir
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite que el conjurador apague llamas de hasta el tamaño de una pira. Para activar este ritual, el conjurador apaga con los dedos una vela (lo que provoca una tirada de Rötschreck) mientras escupe al suelo. Durante el resto de la noche, el conjurador puede pronunciar una sílaba mágica para extinguir tantos fuegos como éxitos obtuviera en la tirada de activación.
     level: 2
   - name: Invocar Espíritu Guardián
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       El conjurador invoca a un espíritu con el expreso propósito de que lo proteja. El espíritu sirve al conjurador durante 24 horas y le ayuda únicamente alertándole del peligro. Aunque el espíritu no puede hablar, el conjurador suele ser sacudido (y despertado, si está durmiendo) por una sensación súbita e intuitiva cuando algo está mal. El espíritu es sólo visible para el conjurador o para aquéllos capaces de verlo mediante percepción sobrenatural, como Auspex. El espíritu sólo aparece durante momentos de peligro y mira al conjurador mientras apunta en la dirección de la amenaza.
     level: 2
   - name: Ponerse la Máscara de Sombras
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual vuelve la forma del objetivo translúcida y nebulosa al tiempo que amortigua el sonido de sus pasos. El conjurador puede incluir en el ritual a un número de objetivos igual a su puntuación de Astucia. Ponerse la Máscara de Sombras requiere cinco minutos por cada individuo que se beneficie de sus efectos. Para detectar a un sujeto bajo los efectos de este ritual, el observador debe superar una tirada de Percepción + Alerta a dificultad 5 + el Sigilo del conjurador, hasta una dificultad máxima de 9. La detección es automática si un observador tiene activado un Poder (como Auspex) suficiente para atravesar el Poder de Ofuscación Máscara de las Mil Caras. Ponerse la Máscara de Sombras dura tantas horas como los éxitos obtenidos en la tirada de activación o hasta que el conjurador lo termine de forma voluntaria.
 
       Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág 309.
     level: 2
   - name: Protección
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Al invocar este ritual, el conjurador crea una protección que impide que intrusos indeseados entren en un lugar o toquen un objeto. Las protecciones pueden lanzarse sobre objetos o espacios cerrados, como un corredor o el rastrillo de un castillo, pero sólo puede conjurarse una protección en un objeto o espacio concretos a la vez. El ritualista pasa una hora preparando ceremonialmente la zona u objeto a proteger y después se arranca un pelo de la cabeza y lo parte por la mitad. Si supera la tirada de activación, ningún sujeto que no cumpla los requisitos mínimos especificados por el conjurador puede mover o colarse en el objeto o espacio protegidos ni siquiera levemente. Todas las protecciones están vinculadas a un único Atributo que el conjurador elige al activar el ritual. Para poder tomar un objeto protegido o entrar en una habitación protegida, un sujeto debe poseer tantos puntos o más en ese Atributo como el nivel de la Protección. Los niveles de Rasgo para las Protecciones empiezan a 2, como un ritual de nivel dos. Conjurar una Protección a mayor nivel incrementa la puntuación de Rasgo de forma proporcional al ritual conjurado. Por ejemplo, una Protección de nivel tres tiene una puntuación de Rasgo mínima de 3 vinculada a un Atributo concreto escogido por el conjurador al activarla. Nadie con una puntuación inferior a 3 en el Atributo vinculado a la Protección puede entrar en el lugar o recoger el objeto sobre los que se haya conjurado la protección. Si lo desea, el conjurador puede designar una contraseña que, cuando se pronuncia mentalmente al tocar la Protección, permite a otros sortear el requisito de un mínimo en un Atributo. La Protección dura tantas semanas como éxitos obtenidos en la tirada de activación.
 
       A un coste de un punto temporal de Fuerza de Voluntad por intento, un sujeto al que se le haya impedido interactuar con un objeto o espacio protegidos puede tirar Fuerza de Voluntad como una acción extendida a dificultad 4 + el nivel de la Protección. Son necesarios tantos éxitos como la puntuación de Taumaturgia del conjurador para romper una Protección individual. Romper una Protección está acompañado por el sonido de un cristal al romperse, algo que el conjurador puede oír esté donde esté. Tras eso, la Protección queda anulada por completo y cualquiera puede interactuar libremente con el objeto o dentro de ese lugar.
@@ -384,36 +416,50 @@ Taumaturgia:
     level: 2
   - name: Remedio de la Patria
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       El conjurador puede crear una pasta curativa mezclando un puñado de tierra de la ciudad o villa donde fue Abrazado con dos puntos de su Sangre inmortal. Puede usarse un puñado por noche para sanar una herida agravada.
     level: 2
   - name: Testigo de Susurros
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual crea un artefacto adivinatorio que puede usarse para observar enemigos y eventos desde una posición de relativa seguridad o para oír a través de grandes distancias. Este ritual requiere un alfiler de 8 centímetros (3 pulgadas), un trozo de hilo, la garra de un cuervo, tres puntos de Sangre del conjurador, un recipiente y un ojo u oreja humanos sanos (uno o el otro, pero no ambos). El conjurador cose el ojo o la oreja a la garra y después une artefacto a un recipiente que contenga su Vitae. Tras una semana, el artefacto se anima y puede situarse en cualquier lugar que el conjurador desee sondear desde lejos. La garra permite al Testigo de Susurros una movilidad limitada y la habilidad de agarrarse a cualquier superficie. Para ver u oír mediante el artefacto, el usuario se concentra durante cinco minutos y gasta un punto de Sangre. Una vez que se establece la conexión, el conjurador puede mover mentalmente y a voluntad el artefacto 30 centímetros (un pie) por turno. Durante todo el tiempo que desee el conjurador, el aparato reemplaza sus percepciones visuales o auditivas (dependiendo de si usó un ojo o una oreja al crear el artefacto): en lugar de lo que está ante él, ve u oye lo que el aparato ve u oye, pero usa su propia Percepción. Un Testigo de Susurros tiene un nivel de Salud y un punto en cada Atributo Físico. El conjurador puede desactivarlo a voluntad y puede reactivarlo en cualquier momento siguiendo los mismos pasos descritos con anterioridad. Sigue funcionando hasta que se le destruye.
     level: 2
   - name: Asistentes Animados
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite al intrépido conjurador animar sirvientes temporales. El ritualista se hace un corte en el brazo y derrama un punto de Sangre mientras recita ensalmos durante cinco minutos por cada 3 metros (10 pies) de espacio. Este ritual dura una noche por cada éxito obtenido y animará cualquier objeto que haya por las inmediaciones, como rocas, matraces de cristal, herramientas de disección, plumas o libros. Todos los objetos están vinculados de forma intuitiva al subconsciente del conjurador. Cualquier herramienta que éste necesite se pone a su alcance ella sola o realiza tareas menores por él, como tomar notas, limpiar, coser, triturar ingredientes en un mortero, etc. Sin embargo, estos objetos no pueden atacar físicamente o defender al conjurador.
 
       Éste es un ritual de refugio, ver Dedicar el Refugio, pág. 309.
     level: 3
   - name: Astil de Sosiego Retardado
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       La estaca para este ritual debe estar tallada en madera de serbal, cubrirse con tres puntos de Sangre del conjurador y ennegrecerse sobre un fuego de madera de roble. El ritual puede realizarse sobre otras armas empaladoras de madera, como lanzas, flechas y espadas de prácticas, siempre que estén hechas de madera de serbal. Se tardan cinco horas en activar el ritual, menos 30 minutos por cada éxito en la tirada de ritual. Los ataques con un Astil de Sosiego Retardado se ejecutan con las reglas de estacamiento normales, pero el atacante sólo necesita obtener suficientes éxitos para hacer al menos un nivel de Salud de daño, ya que el ataque no necesita tener por objetivo el corazón. Si se inflige al menos un nivel de Salud de daño tras la tirada de absorción del objetivo, la punta del astil se rompe y comienza a abrirse el camino a través de la carne de su víctima hacia su corazón. El Narrador hace una tirada extendida una vez por turno, usando la puntuación de Taumaturgia del conjurador a dificultad 9. Los éxitos representan el progreso de la punta hacia el corazón de la víctima y se añaden a los éxitos obtenidos en el ataque inicial. Cuando el astil acumula un total de 15 éxitos, la punta alcanza el corazón de la víctima, paralizando a los Cainitas y matando de forma instantánea a mortales y Ghouls. Puede hacerse un intento para eliminar quirúrgicamente la punta del astil por turno con una tirada extendida de Destreza + Medicina a dificultad 7. El cirujano debe acumular tantos éxitos como los actualmente acumulados por el astil para poder extraer la punta. Cada tirada individual de cirugía que obtenga menos de tres éxitos inflige al paciente un nivel de Salud letal no absorbible.
 
       El astil tiene efecto tantas noches como éxitos obtenidos en la tirada de activación inicial.
     level: 3
   - name: Espejo de la Segunda Visión
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       El conjurador baña un espejo ordinario (no menor de 6 centímetros o 4 pulgadas de ancho y no más de 50 centímetros o 18 pulgadas) en una pequeña cantidad de su Sangre mientras recita un conjuro ritual que tarda una hora en completarse. Después, el espejo refleja imágenes de las verdaderas formas de otras criaturas sobrenaturales: los hombres lobo aparecen en sus formas híbridas, los magos brillan con un chispeante halo, los wraiths se vuelven visibles, puede verse a los sujetos bajo el disfraz de Ofuscación, las ilusiones no arrojan ningún reflejo y a quienes poseen Fe Verdadera los envuelven nubes de luz dorada. El espejo retiene sus poderes durante tantas noches como los éxitos obtenidos en la tirada de activación inicial.
 
       Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
     level: 3
   - name: Paso Incorpóreo
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual vuelve al conjurador totalmente inmaterial, haciéndole invulnerable a los ataques físicos y capaz de caminar a través de muros, traspasar puertas cerradas y escapar de ataduras físicas como cuerdas o esposas. Este ritual requiere seis horas de preparación y un espejo de cuerpo entero capaz de reflejar al conjurador de pies a cabeza. Al completar el ritual, el conjurador atraviesa el espejo volviéndose insustancial hasta que vuelve a atravesarlo por segunda vez o hasta el amanecer. Si se rompe el espejo mientras el conjurador aún es incorpóreo, éste se quiebra en trozos idénticos a los del espejo, destruyéndolo al instante. Mientras sea incorpóreo, el conjurador puede volar o planear a su velocidad de movimiento normal, pero no puede interactuar con el mundo físico de ninguna forma. Además, obtiene el Defecto Sin Reflejo (ver pág. 426) mientras dure el ritual. Una vez termina el ritual, el conjurador se rematerializa en cualquier lugar en el que pueda estar en ese momento, y una vez más vuelve a estar sujeto a las leyes de la naturaleza física. Hay relatos que advierten de temerarios taumaturgos que quedaron atrapados en muros o en cámaras selladas cuando el ritual terminó y no estaban prestando la debida atención al tiempo.
     level: 3
   - name: Vincular al Familiar
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Dado que el Juramento de Sangre es mucho más sencillo que la vinculación ritual (al permitir a los Cainitas transformar a mortales y bestias en Ghoul con un solo trago de Sangre), algunos taumaturgos ansían compañía más elevada. Comenzando al anochecer, el conjurador pinta un círculo de sellos con sangre humana fresca, terminando el último símbolo al dar la medianoche. El conjurador drena toda la sangre de la bestia que pretenda que hospede a su espíritu familiar y después la alimenta con su Vitae en una parodia del Abrazo mientras recita ensalmos. Si el ritual tiene éxito, un espíritu familiar es atraído por el animal y capturado dentro del círculo protector; al final termina por sucumbir a su nuevo cuerpo cuando el ritual lo funde con la bestia para restaurar toda la salud del animal. El espíritu familiar puede estar resentido por el confinamiento en un primer momento, pero puede aplacársele tratándolo bien. Un familiar es idéntico a su contrapartida animal en todos los aspectos (usa las estadísticas para el tipo de animal elegido, ver pág. 396), pero tiene las siguientes características adicionales:
 
       - Es inmune al Juramento de Sangre, la compulsión mental o social de naturaleza sobrenatural (como Animalismo) y no puede convertírsele en Ghoul.
@@ -425,12 +471,16 @@ Taumaturgia:
     level: 3
   - name: Vislumbrar el Corazón de Piedra
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Con este ritual, el conjurador o un objetivo sobre el que lo lance queda vinculado a un refugio de hasta el tamaño de un castillo. El objetivo puede detectar intrusos de todo tipo, incluso si están fuera de su vista o bajo el velo de Ofuscación o Poderes similares. Lleva toda una noche completar este ritual e implica ensalmos continuos junto con marcas en los límites cardinales del refugio con la Vitae del objetivo, seguido del gasto de un punto temporal de Fuerza de Voluntad por parte del conjurador para activar los efectos. Cuando se completa, el objetivo gana un sentido innato de todas las criaturas vivas o no-muertas dentro de la estructura. Para determinar la localización de un individuo, el jugador tira Percepción + Consciencia a dificultad 6; si el objetivo está tratando de esconderse, se enfrenta con una tirada de Astucia + Sigilo a dificultad 6 y quienquiera que tenga más éxitos gana. Sin importar los éxitos o el fallo del objetivo, sabe que hay alguien, incluso si no puede ver al individuo en cuestión. Para detectar intrusos que empleen habilidades de ocultación mágicas o sobrenaturales, como Ofuscación, el sujeto debe poseer alguna percepción sobrenatural (como Auspex) y tenerla activa en ese momento (ver el recuadro “Ver lo invisible”, pág. 195). Vislumbrar el Corazón de Piedra dura tantas semanas como éxitos obtenidos en la tirada de activación y sólo está vinculado con el lugar asociado con esa activación.
 
       Éste es tanto un ritual de las Gárgolas como un ritual de refugio (ver Encantar Talismán, pág. 309, y Dedicar el Refugio, pág. 309).
     level: 3
   - name: Arma Animada
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite al conjurador animar un arma para futuros usos. El ritualista recoge la piel de un animal carroñero que se alimente de los muertos. El conjurador ata entonces esa piel en torno al arma con un cordel de belladona sellado con cera. Se requieren 12 horas para activar el ritual, menos 1 hora por cada éxito. Cuando el nudo se rompe, el arma salta viva, moviéndose por sí misma y atacando a quienquiera que su portador le ordene verbalmente durante ese mismo turno. Una Arma Animada tiene las siguientes cualidades:
 
       - El arma tiene una vida efectiva de cinco turnos de combate por éxito obtenido en su creación.
@@ -440,12 +490,16 @@ Taumaturgia:
     level: 4
   - name: Caminante sobre Fuego
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual imbuye al conjurador o a un objetivo de su elección con una resistencia antinatural frente al tabú de todos los vampiros, el fuego. Para activar este ritual, el conjurador debe amputar la punta de uno de sus dedos o de los dedos del objetivo y quemarla en un círculo taumatúrgico que se tarda 10 minutos en consagrar. Para permitir la amputación, el objetivo debe hacer una tirada de Fuerza de Voluntad a dificultad 6 y ésta no causa ningún daño. El ritual dura una noche y garantiza al conjurador o al objetivo inmunidad ante el Rötschreck provocado por fuego; además, da cinco dados de absorción adicionales frente al fuego (aparte de cualquier Fortaleza que posea el objetivo).
 
       Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
     level: 4
   - name: Corazón de Piedra
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       El corazón del conjurador o del objetivo bajo los efectos de este ritual se transmuta en roca sólida, convirtiéndose, virtualmente, en imposible de estacar. Sin embargo, mientras este ritual esté activo, la capacidad emocional del conjurador o del objetivo y su habilidad para relacionarse con otros se vuelve casi inexistente. Mientras el ritual esté activo, se dan las siguientes condiciones:
 
       - Las puntuaciones de Consciencia y Empatía caen a 0.
@@ -459,10 +513,14 @@ Taumaturgia:
     level: 4
   - name: Invisibles Cadenas de Vinculación
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite al conjurador crear una fuerza sobrenatural que mantiene inmóvil a un objetivo con cadenas invisibles e intangibles. El ritualista debe hacer evidentes gestos con las manos, pero no se requiere ningún componente material y el conjurador puede realizar el ritual de forma inmediata. El objetivo puede tratar de moverse, pero para romper las cadenas necesita obtener dos éxitos en una tirada de Fuerza (más Potencia, si tiene) a dificultad 8 en un único turno. Mediante el ritual se puede encadenar a tantos objetivos como la puntuación de Ocultismo del conjurador.
     level: 4
   - name: Predecir
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual provoca que un cuerpo de agua manchada con tinta negra, un espejo teñido de negro o una piedra oscura, redonda y muy pulida se convierta en un artilugio de adivinación, capaz de centrarse en un objeto que albergue su impresión psíquica o en una persona o lugar. El objeto usado para la adivinación no puede ser menor de 30 centímetros (un pie) de diámetro o mayor que un pozo. El conjurador es capaz de ver y oír como si estuviera personalmente allí, de forma similar al Poder de Auspex Sentido Lejano (ver pág. 198) con las siguientes excepciones:
 
       - El conjurador no puede usar Poderes adicionales de Auspex mediante el ritual.
@@ -472,18 +530,26 @@ Taumaturgia:
     level: 4
   - name: Vela de Embrujo
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       En la noche de un viernes, el conjurador crea una vela negra que contenga el cerebro y los huesos de un hombre muerto junto con nueve pellizcos de tierra de cementerio. Al quemar la vela durante 20 minutos cada noche mientras aferra y se concentra en un objeto que antes perteneciese al objetivo, el conjurador acosa a la víctima con actividad similar a poltergeist como objetos que salen disparados o muebles que se mueven para hacerle tropezar. La vela es lo bastante grande para arder tantos períodos de 20 minutos como éxitos obtenidos en la tirada de activación. Cada incremento de 20 minutos cuesta al ritualista otro punto de Sangre. Un único éxito azuzará al *poltergeist* contra la víctima durante 24 horas. El *poltergeist* tiene una puntuación de Intimidación y de Asustar 4 (cada punto de Asustar añade un dado a los intentos de asustar), Fuerza 2 y una reserva de 4 dados para sus bromas y ataques. Para asustar al objetivo, el *poltergeist* debe hacer una tirada enfrentada usando su puntuación de Asustar + Intimidación contra el Autocontrol o Instinto + Coraje de la víctima. Con cinco o más éxitos, el pelo de la víctima se vuelve blanco y, si es mortal, bien puede sufrir un ataque al corazón. El *poltergeist* trata de causar daño serio al menos una vez por cada noche que atormenta al objetivo, usando cualquier herramienta que tenga a mano. Si la fuerza fantasmal empuja al objetivo mientras desciende por un empinado tramo de escaleras o le arroja algo mientras monta a caballo o conduce un carruaje, es probable que el objetivo termine seriamente herido.
     level: 4
   - name: Abandonar los Grilletes
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual elimina completamente el Juramento de Sangre de un objetivo. El conjurador debe tener acceso sin restricciones al objetivo, así como una muestra de Sangre del reinante (si el conjurador resulta ser el objetivo o el reinante, no se necesita ninguna Sangre adicional). El ritual requiere toda una noche, y durante el curso del ritual, la Sangre del reinante dentro del objetivo se evapora con siseo que lo escalda infligiéndole 5 niveles de Salud de daño agravado no absorbibles. Si el ritual tiene éxito, el objetivo pierde un punto permanente de Fuerza de Voluntad, pero el Juramento de Sangre se atrofia de inmediato. Sin embargo, esto no ofrece protección contra la formación de un nuevo Juramento de Sangre.
     level: 5
   - name: Dedicar el Refugio
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Los refugios de los taumaturgos suelen albergar documentos arcanos, recursos especiales y otros activos importantes. Para defenderlos, los taumaturgos a menudo conjuran Protecciones sobre un sitio. Dedicar el Refugio cimenta este proceso. El ritualista debe emplear no menos de una hora para andar en un círculo en el sentido contrario a las agujas del reloj en torno a todo el terreno de su refugio mientras porta un incensario humeante que contiene una mezcla en llamas de su Sangre, incienso y salvia. Una vez completo, el taumaturgo debe volver al centro aproximado de su refugio y embadurnarse con el resto de su Sangre. Una dedicación abarca un solo edificio, y un complejo de casas o una hacienda pueden requerir varios rituales para asegurar una protección adecuada. Una vez dedicado, un refugio está abierto a más defensas; cualquier ritual de refugio (especificado como tal en la descripción individual de cada ritual) conjurado sobre él se vuelve permanente y la dificultad para realizarlo disminuye en 3.
     level: 5
   - name: Encantar Talismán
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite al conjurador encantar un objeto mágico personal para que actúe como amplificador de su voluntad y su poder taumatúrgico. La apariencia física de un talismán varía, pero debe ser un objeto rígido. Un ritualista sólo puede tener un talismán a la vez y no puede transferir su propiedad sobre un talismán a ninguna otra persona. Para activar este ritual se requieren seis horas por noche durante todo un ciclo lunar, empezando y terminando en Luna nueva. El jugador gasta un punto de Sangre por noche y una vez a la semana hace una tirada extendida de Inteligencia + Ocultismo a dificultad 8, gastando un punto de Fuerza de Voluntad por tirada para obtener un éxito automático; si no se realiza el ritual una noche o si las cuatro tiradas extendidas no acumulan al menos 20 éxitos netos, el talismán falla. Una vez completado, un talismán proporciona al conjurador diversas ventajas:
 
       - Cuando el personaje porta su talismán, la dificultad de todos los efectos mágicos que le tengan por objetivo aumenta en 1. Esto no afecta a los efectos beneficiosos o los rituales que el conjurador use sobre sí mismo.
@@ -501,10 +567,14 @@ Taumaturgia:
     level: 5
   - name: Escapar hacia un Verdadero Refugio
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite al conjurador teletransportarse de forma segura a un refugio personal a cualquier distancia. El ritual requiere la construcción de un círculo permanente de un metro (o yarda) de diámetro carbonizado en el suelo desnudo del refugio escogido, lo cual tarda en hacerse seis horas por noche durante seis noches, menos una noche por cada dos éxitos en la tirada de ritual. Cada noche requiere el sacrificio de tres puntos de la Sangre del conjurador, los cuales se usan para volver a dibujar el círculo. Las noches no necesitan ser consecutivas, pero la magia requiere tiempo para asentarse y no puede acelerarse gastando doce horas en una noche. Una vez que el círculo está completo, el conjurador puede intentar transportarse en cualquier momento y el círculo puede reutilizarse de forma indefinida, siempre que siga intacto. Para teletransportarse, el ritualista gasta un punto de Fuerza de Voluntad y pronuncia la orden para transportarse instantáneamente de su localización actual de vuelta al círculo. Si así lo quiere, el conjurador puede llevar una “carga” máxima hasta lo que permite su puntuación de Fuerza y un número de objetivos igual a su puntuación de Ocultismo. Para poder hacer el viaje, cualquier objetivo adicional que teletransporte con él debe tocarle.
     level: 5
   - name: Sueño de Piedra
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual protege al conjurador al convertirlo en piedra sólida. El ritualista debe comenzar este ritual exactamente una hora antes del amanecer y tragar 0,5 litros (una pinta) de rocas pequeñas mientras permanece totalmente quieto en un área abierta encarado al Este. Cuando los primeros rayos del Sol naciente le toquen, el cuerpo del conjurador se convierte en una piedra mágica irrompible. Si tiene éxito, el conjurador está completamente protegido de todo el daño físico, incluyendo el fuego y el calor. Mientras esté en esta forma, la mente del conjurador está adormecida; es completamente ajeno a su entorno y no puede despertarse. La Telepatía y otras Disciplinas mentales son completamente inútiles. El ritual dura hasta 10 minutos después del siguiente atardecer y despertarse la siguiente noche cuesta un punto de Sangre adicional.
 
       Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
@@ -512,19 +582,27 @@ Taumaturgia:
 Taumaturgia (Assamitas):
   - name: Retorno del Corazón
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Los Cainitas que son objetivo de este ritual recuperan la parte de su alma que había estado muriendo lentamente. Invocar este Poder requiere cinco minutos y cierta cantidad de Sangre del objetivo. Si se tiene éxito, el objetivo pasa temporalmente a estar gobernado por la Jerarquía de Pecados del Camino de la Humanidad como si tuviera una puntuación 9, forzando al Cainita a realizar tiradas de Degeneración y verse sobrepasado por la culpa por los actos más nimios. Esto no impone realmente una puntuación 9 en el Camino de la Humanidad sobre el objetivo; éste aún tiene la puntuación de Camino que tuviese de forma normal, pero ya no está acostumbrado a las crueldades del mundo. Este Poder dura una hora por éxito en la tirada de activación.
     level: 4
   - name: Rito de Marduk Muerto y Resucitado
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       El Hechicero contacta con un Visir, que nombra a una víctima a la que un Guerrero pretenda Diabolizar. El Hechicero toma parte entonces en una ceremonia de una hora con otros tres participantes que conozcan el ritual. Todos visten túnicas y máscaras que recrean de forma ritual el mito de Marduk y toman los roles de Marduk, Ea, Sarpanitu y el dragón del caos, Tiamat. Si tienen éxito y el beneficiario Diaboliza al objetivo especificado antes del próximo amanecer, el Sire de la víctima, todos los Chiquillos de la víctima y de su Sire y cualquier vampiro que mantenga un Juramento de Sangre con la víctima, comparten sus últimas sensaciones según perece. Cada sujeto afectado pierde un punto de Sangre y tres puntos temporales de Fuerza de Voluntad, los cuales van al Diabolista (éste no puede exceder su máximo en dichos Rasgos). Si las reservas de Sangre y de Fuerza de Voluntad del Diabolista están llenas, el resto va al Visir y, después de eso, al Hechicero. Es más, todos estos objetivos colaterales pierden un punto temporal de Fuerza de Voluntad por cada diez minutos que pasen en presencia del Diabolista, el Visir o el Hechicero debido a que sufren *flashbacks* de la defunción de la víctima original. Este efecto dura 13 noches.
     level: 5
 Taumaturgia (Seguidores de Set):
   - name: Desplazamiento del Pneuma
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Realizar este ritual requiere 20 minutos y una víctima mortal sujeta de pie a una superficie plana, así como un animal (como una cabra o cerdo) atado cerca. La Bruja se corta la muñeca y “mata” ritualmente al prisionero al pasar una hoja roma por su garganta (sin hacerle ningún daño), mientras permite que la Sangre que mana de su muñeca descienda por el pecho de su víctima. El ritual sólo funciona si la víctima no es consciente del truco y momentáneamente cree que se le ha cortado la garganta. En ese momento la Bruja grita una palabra de poder tan fuerte como pueda en el oído de la víctima. Si tiene éxito, conmociona al alma de la víctima, la saca de su cuerpo y entra en el del animal. La víctima vive el resto de su vida atrapada en ese cuerpo; carente de los instintos de ese animal, está mal preparada para sobrevivir. Una apariencia del intelecto de la víctima, un resto de sus recuerdos, deseos y Fuerza de Voluntad permanecen en el cuerpo humano. La criatura sin alma es muy sugestionable y sigue las instrucciones de la Bruja siempre que no requieran ninguna interpretación. Sin voluntad, el esclavo no busca su propia supervivencia y perecerá de sed si no se le ordena beber.
     level: 3
   - name: Trucar la Balanza de Hades
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Este ritual permite a una Bruja extraer por completo el corazón (así como otros órganos vitales) de su cuerpo y envolver su carne en un capullo protector. Se tardan tres horas en completar este ritual y sólo puede realizarse sobre uno mismo en la oscuridad de la noche, cuando la Luna ya se ha puesto, antes de que salga o durante la Luna nueva. El jugador hace una tirada extendida de Destreza + Medicina a dificultad 7. Cada tirada representa una hora de actividad y el ritual termina en un fallo si la Luna o el Sol salen antes de que el jugador logre los éxitos necesarios (cinco para extraer el corazón, doce para lograr la forma momificada). Cualquier vampiro que presencie el proceso es objetivo del Rötschreck (dificultad 6). Una vez que la Bruja ha extraído su corazón, hígado y cerebro, cae en Letargo. Su Vitae y su carne no-muerta se combinan en una seca y escamosa mortaja que deja una estrecha abertura en torno a su boca, pero por lo demás es impenetrable. Una Bruja preservada de esta forma puede permanecer indefinidamente en estasis, y el vampiro amortajado es virtualmente inmune al daño como si estuviera bajo los efectos de Sueño de Piedra (ver pág. 310). Sin embargo, los órganos extraídos son extremadamente vulnerables, especialmente el corazón. Destruir un órgano provoca un nivel de daño agravado al vampiro, mientras que exponer el corazón a la luz del Sol o quemarlo mata instantáneamente al Cainita, inmolándolo de forma terrible. Sólo alimentar a la Bruja con los órganos que se ha extraído puede despertarla. Tras ingerir sus órganos, el capullo que la rodea tarda un minuto en deshacerse en polvo y el vampiro tarda una hora en despertar.
 
       Es posible realizar este ritual sólo parcialmente, parando al extraer el corazón. De hecho, es posible realizar la primera parte del ritual sobre otros Cainitas. Un vampiro es perfectamente capaz de moverse sin corazón y, como beneficio añadido, se vuelve inmune al estacamiento o la Diablerie estándar. Dado que su corazón es el centro de sus emociones, la dificultad de todas las tiradas para resistir el Frenesí disminuye en 2. Sin embargo, si un enemigo se hace con la posesión de su corazón (o si su corazón es extraído por la Bruja) el vampiro está en graves apuros. No sólo proporciona una poderosa conexión ritual con el vampiro, sino que una simple llama o un destello de luz solar sobre su corazón destruye al Cainita por completo. Además, clavar una estaca en el corazón le empuja al Letargo y un Cainita que beba más de dos puntos de Sangre de él pasa directamente a la Sangre del corazón, reduciendo la dificultad para la Diablerie a 7.
@@ -532,10 +610,14 @@ Taumaturgia (Seguidores de Set):
 Taumaturgia (Tremere):
   - name: Rito de Introducción
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Los Tremere usan este ritual como el método formal de presentación para quienes llegan a una nueva ciudad, aunque también es posible usar este ritual para pedir ayuda. El ritualista hierve un puñado de raíz de tamarisco y una gota de aceite de jengibre azul en un cazo de agua de lluvia y entonces recita un corto ensalmo en los vapores que se forman sobre el plato. Después, pronuncia un breve mensaje de unos treinta segundos, el cual se comunica telepáticamente primero al Regente y después al resto de miembros del Clan en la ciudad, de acuerdo a su lugar en la jerarquía. Este ritual permite al Regente responder telepáticamente y mantener una conversación de cinco minutos con el conjurador, si así lo desea.
     level: 1
   - name: Alma del Homúnculo
     bookText: |-
+      **Sistema rituales Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumat?rgicas siguen el mismo sistema. Para realizar rituales, tira Inteligencia + Ocultismo contra una dificultad igual al nivel de ritual +3.
+
       Un homúnculo es una pequeña criatura creada a partir de la Sangre y el tejido del conjurador que actúa como una extensión de su voluntad. Crear un homúnculo requiere cinco horas de trabajo ininterrumpido y que el Tremere se autoinflija dos niveles de daño agravado no absorbibles y supere una tirada de Fuerza de Voluntad a dificultad 6 para suavizar el daño. La desagradable entidad toma forma dentro de un caldero de burbujeante cieno que contiene una mezcla de aceite, sangre, huesos desnudos y trozos del cuerpo del conjurador. Si el ritual tiene éxito, el homúnculo se arrastra fuera de su grasienta placenta dentro del caldero. Los homúnculos tienen las siguientes cualidades:
 
       - Un homúnculo tiene dos niveles de Salud y dos puntos en cada Atributo Físico. La luz del Sol y el fuego le dañan de la misma forma que a un Cainita y hay que alimentarlo con un punto de Sangre cada semana o se marchita y muere.
