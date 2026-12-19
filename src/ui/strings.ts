@@ -314,9 +314,9 @@ export const es = {
     label: 'Acción',
     names: { main: 'Principal', additional: 'Adicional', passive: 'Pasiva', reflex: 'Refleja', ritual: 'Ritual' } satisfies Record<PowerAction, string>,
     hints: {
-      main: 'Acción principal', additional: 'Acción adicional', passive: 'Pasiva: no hace falta activarla',
+      main: 'Consume una acción principal', additional: 'Consume una acción adicional', passive: 'Pasiva: siempre activa',
       reflex: 'Refleja: se activa sin gastar ninguna acción, incluso fuera de su turno',
-      ritual: 'Ritual: lleva varios turnos, y casi nunca sirve en combate',
+      ritual: 'Ritual: requiere varios turnos',
     } satisfies Record<PowerAction, string>,
   },
 
