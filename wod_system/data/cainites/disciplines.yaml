@@ -3117,7 +3117,7 @@ Presencia:
 
 Protean:
   - name: Ojos de la Bestia
-    action: main
+    action: additional
     bookText: |-
       Los ojos del Condenado brillan y puede ver hasta en la más absoluta negrura.
 
@@ -3125,6 +3125,8 @@ Protean:
     level: 1
     effect: Ve en la oscuridad. +1 a Intimidación
   - name: Armas salvajes
+    customRules: |-
+      Sacar las garras cuesta una acción adicional.
     bookText: |-
       Los Condenados son criaturas creadas para destruir todo a su alrededor y Armas Salvajes puede ser el ejemplo más claro de su innata tendencia a la destrucción. Con esfuerzo, el vampiro fuerza garras de hueso o cartílago que se extienden desde la punta de sus dedos, sus uñas o incluso la yema de sus dedos en algunos casos. Estas garras difieren en apariencia de un vampiro a otro, pero nunca en su violento potencial. Son especialmente buenas en cortar carne tierna y piel sobrenatural. De igual forma, desgarran metal y parten piedra con considerable facilidad.
 
@@ -3133,7 +3135,7 @@ Protean:
       Las garras causan Fuerza +1 de daño agravado. La reserva de dados para las tiradas de escalada aumenta en 2 cuando se usan Armas Salvajes en manos y pies.
     level: 2
     cost: { blood: 1 }
-    action: main
+    action: additional
     effect: Saca las garras
   - name: Garras
     action: main
