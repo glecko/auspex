@@ -32,9 +32,10 @@ weapons:
     kind: melee
     bonus: 1
     penetration: 1
-  - name: Ballesta ligera (R = 1T)
+  - name: Ballesta ligera
     kind: distance
     penetration: 2
+    reload: 1
 ---
 
 [Wikipedia](https://en.wikipedia.org/wiki/Ulrich_von_Jungingen)

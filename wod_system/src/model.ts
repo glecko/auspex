@@ -20,6 +20,8 @@ export interface Power {
   cost?: PowerCost
   /** Missing for the main one. */
   action?: PowerAction
+  /** Of a weapon: the turns that go by, reloading or taking aim, between one attack and the next. */
+  reload?: number
   effect: string
 }
 
@@ -42,6 +44,8 @@ export interface Weapon {
   type?: Wound
   difficulty?: number
   penetration?: number
+  /** Turns that go by, reloading or taking aim, between one attack and the next. */
+  reload?: number
   effect?: string
 }
 

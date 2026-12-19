@@ -1,5 +1,6 @@
 # How each kind of weapon attacks. Celeridad and Potencia are added by the boosts of system.yaml.
 # A weapon only says its kind, and whatever it has that is not that of its kind.
+# Its `reload` is how many turns go by, reloading or taking aim, between one attack and the next.
 kinds:
   brawl: { pool: [Destreza, Pelea], damage: [Fuerza], bonus: 0, type: c, rules: Combate cuerpo a cuerpo }
   melee: { pool: [Destreza, Armas C.C.], damage: [Fuerza], bonus: 2, type: l, rules: Combate cuerpo a cuerpo }

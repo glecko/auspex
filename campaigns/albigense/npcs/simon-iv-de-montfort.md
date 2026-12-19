@@ -24,9 +24,10 @@ weapons:
     kind: melee
     bonus: 1
     penetration: 1
-  - name: Ballesta ligera (R = 1T)
+  - name: Ballesta ligera
     kind: distance
     penetration: 2
+    reload: 1
 ---
 
 [Wikipedia](https://es.wikipedia.org/wiki/Sim%C3%B3n_IV_de_Montfort)

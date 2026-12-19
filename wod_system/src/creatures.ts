@@ -38,7 +38,7 @@ export function weaponPower(weapon: Weapon): Power {
   return {
     name: weapon.name, traits: kind.pool, difficulty: weapon.difficulty ?? rules.weapons.difficulty,
     damage: { type: weapon.type ?? kind.type, traits: kind.damage, bonus: weapon.bonus ?? kind.bonus, penetration: weapon.penetration },
-    effect: weapon.effect ?? '', reference: weaponRulesKey(weapon.kind),
+    reload: weapon.reload, effect: weapon.effect ?? '', reference: weaponRulesKey(weapon.kind),
   }
 }
 

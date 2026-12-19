@@ -18,7 +18,7 @@ export interface SideEstimate {
 
 const difficultyOf = ({ difficulty }: Power): number => (typeof difficulty === 'number' ? difficulty : DEFAULT_DIFFICULTY)
 
-/** Wounds one attack is expected to leave on one victim. */
+/** Wounds one attack is expected to leave on one victim each turn, counting those spent reloading. */
 function woundsOf(power: Power, attacker: Fighter, victim: Fighter): number {
   const { stats, form } = attacker
   const damage = powerDamage(power, { stats, form })
@@ -30,7 +30,7 @@ function woundsOf(power: Power, attacker: Fighter, victim: Fighter): number {
   if (dice !== undefined && landed <= 0) return 0
   const { stamina, fortitude } = absorption(victim.stats)
   const absorbed = Math.max(0, stamina - (power.damage?.penetration ?? 0)) + fortitude
-  return Math.max(0, (damage.dice + landed - absorbed) * averagePerDie(DEFAULT_DIFFICULTY))
+  return Math.max(0, (damage.dice + landed - absorbed) * averagePerDie(DEFAULT_DIFFICULTY)) / (1 + (power.reload ?? 0))
 }
 
 function woundsPerTurn(attackers: readonly Fighter[], victims: readonly Fighter[]): number {

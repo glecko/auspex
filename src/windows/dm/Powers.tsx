@@ -40,7 +40,7 @@ function PowerText({ power: written, actor }: { power: Power; actor: Bearer }) {
         )}
       </span>
       <span className="power-effect">
-        {damage && <><span title={hurt && es.npc.addends(hurt)}>{es.npc.damage(damage.dice, es.vitals.wound[damage.type])}</span>{power.damage?.penetration ? ` · ${es.npc.penetration(power.damage.penetration)}` : ''}{effect && ' · '}</>}
+        {damage && <><span title={hurt && es.npc.addends(hurt)}>{es.npc.damage(damage.dice, es.vitals.wound[damage.type])}</span>{power.damage?.penetration ? ` · ${es.npc.penetration(power.damage.penetration)}` : ''}{power.reload ? ` · ${es.npc.reload(power.reload)}` : ''}{effect && ' · '}</>}
         {effect}
       </span>
     </>
@@ -239,6 +239,9 @@ function WeaponForm({ weapon, onChange, onRemove }: { weapon: Weapon; onChange: 
       </Field>
       <Field label={es.weapon.penetration}>
         <Stepper label={es.weapon.penetration} value={weapon.penetration} usual={0} max={10} onChange={(penetration) => change({ penetration: penetration || undefined })} />
+      </Field>
+      <Field label={es.weapon.reload}>
+        <Stepper label={es.weapon.reload} value={weapon.reload} usual={0} max={10} onChange={(reload) => change({ reload: reload || undefined })} />
       </Field>
       <TextField label={es.plan.powerEffect} value={weapon.effect ?? ''} lines wide onChange={(effect) => change({ effect: effect || undefined }, true)} />
       <button type="button" className="quiet remove" data-mark onClick={onRemove}>

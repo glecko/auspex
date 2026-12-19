@@ -16,14 +16,12 @@ shield: 4
 weapons:
   - name: Espada (individual)
     kind: melee
-powers:
   - name: Ballesta pesada
-    traits: [Destreza, Tiro con Arco]
-    difficulty: 6
-    damage:
-      type: l
-      bonus: 8
-    effect: Penetración 2. Requiere 1T de recarga, pero trabajando en equipo, les permite disparar cada turno.
+    kind: distance
+    bonus: 6
+    penetration: 2
+    effect: Requiere 1T de recarga, pero trabajando en equipo, les permite disparar cada turno.
+powers:
   - name: Pavés (4 def) + Lanza
     dice: 8
     effect: Destreza + Armas C.C. + 4. Def. Total

@@ -86,7 +86,7 @@ export const readWeapon = (r: Reader): Weapon => {
   if (!name?.trim() || !kind) throw new FieldError(name ? `${name}.kind` : 'weapon.name')
   return compact({
     name, kind, bonus: r.number('bonus'), type: r.oneOf('type', ['c', 'l', 'a'] as const), difficulty: r.number('difficulty'),
-    penetration: r.number('penetration'), effect: r.text('effect') || undefined,
+    penetration: r.number('penetration'), reload: r.number('reload'), effect: r.text('effect') || undefined,
   })
 }
 

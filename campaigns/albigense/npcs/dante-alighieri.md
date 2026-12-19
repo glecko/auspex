@@ -32,7 +32,7 @@ weapons:
   - name: Ballesta ligera
     kind: distance
     penetration: 2
-    effect: Requiere 1T de recarga
+    reload: 1
   - name: Hacha barbada
     kind: melee
 powers:

@@ -20,9 +20,10 @@ traits:
   Necromancia (Osario): 2
   Fuerza de Voluntad: 4
 weapons:
-  - name: Ballesta ligera (R = 1T)
+  - name: Ballesta ligera
     kind: distance
     penetration: 2
+    reload: 1
   - name: Hacha corta
     kind: melee
     bonus: 1

@@ -27,11 +27,12 @@ traits:
   Presencia: 3
   Fuerza de Voluntad: 6
 weapons:
-  - name: Ballesta pesada (R = 1T)
+  - name: Ballesta pesada
     kind: distance
     bonus: 8
     difficulty: 7
     penetration: 2
+    reload: 1
 hiddenCombatPowers: [Fascinación, Leer el alma, Sentidos Agudizados, Toque del Espíritu]
 ---
 

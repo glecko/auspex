@@ -29,6 +29,6 @@ weapons:
     kind: distance
     bonus: 4
     penetration: 3
-    effect: Require 1T de apuntar
+    reload: 1
 hiddenCombatPowers: [Miedo al vacío, Máscara de las mil caras, Sentir el pecado, Silencio de la muerte]
 ---

@@ -118,8 +118,8 @@ function readDate(value: Value | undefined, field: string): number | undefined {
 const writePower = ({ name, traits, dice, difficulty, damage, cost, action, effect }: Power): Fields =>
   compact({ name, traits, dice, difficulty, damage, cost: cost && compact(cost), action, effect: effect || undefined }) as Fields
 
-const writeWeapon = ({ name, kind, bonus, type, difficulty, penetration, effect }: Weapon) =>
-  compact({ name, kind, bonus, type, difficulty, penetration, effect })
+const writeWeapon = ({ name, kind, bonus, type, difficulty, penetration, reload, effect }: Weapon) =>
+  compact({ name, kind, bonus, type, difficulty, penetration, reload, effect })
 
 const writeTrack = (track: HealthLevel[] | undefined): Value | undefined =>
   track?.map(({ name, penalty }) => ({ [name]: penalty }))
@@ -162,7 +162,6 @@ function readNpc(id: Id, name: string, kind: FileKind, { data, body }: Doc): Npc
     faith: r.number('faith'), breed: r.text('breed'), tribe: r.text('tribe'), auspice: r.text('auspice'), rank: r.text('rank'), portrait: r.text('portrait'), notes: body ?? '',
     hiddenCombatPowers: 'hiddenCombatPowers' in data ? r.texts('hiddenCombatPowers') : undefined,
     companions: 'companions' in data ? r.texts('companions') : undefined,
-    members: Array.isArray(data['members']) ? r.texts('members') : r.number('members'),
     stats: 'traits' in data ? readStats(r, { ...olderPools(r), ...r.numbers('traits') }) : undefined,
     forms: readForms(r),
   })
@@ -185,14 +184,14 @@ const writeForms = (forms?: CampaignForm[]) =>
   forms?.map((f) => compact({ name: f.name, portrait: f.portrait, faith: f.faith, bonus: Object.keys(f.bonus).length ? f.bonus : undefined, powers: f.powers?.map(writePower) }))
 
 const writeNpc = (npc: Npc): Doc => {
-  const { id, name, aliases, kind, stats, forms, notes, portrait, hiddenCombatPowers, companions, members } = npc
+  const { id, name, aliases, kind, stats, forms, notes, portrait, hiddenCombatPowers, companions } = npc
   const { clan, generation, sire, city, faith, breed, tribe, auspice, rank } = npc
   const data = {
     id, name, aliases: aliases.length > 0 ? aliases : undefined, kind, clan, generation: kind === 'cainita' ? generation : undefined,
     sire, city, faith, breed, tribe, auspice, rank, portrait,
     ...(stats && writeStats(stats, Object.fromEntries(inOrder(stats.traits).map((t) => [t, stats.traits[t]!])))),
     hiddenCombatPowers: hiddenCombatPowers?.length ? hiddenCombatPowers : undefined,
-    companions: companions?.length ? companions : undefined, members,
+    companions: companions?.length ? companions : undefined,
     forms: writeForms(forms),
   }
   return { data: compact(data) as unknown as Fields, body: notes }
