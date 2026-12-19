@@ -17,6 +17,7 @@ traits:
   Astucia: 4
   Armas C.C.: 5
   Medicina: 5
+  Pelea: 5
   Fortaleza: 3
   Auspex: 1
   Necromancia (Osario): 3

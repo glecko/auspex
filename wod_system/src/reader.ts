@@ -1,5 +1,7 @@
 import type { HealthLevel } from './health'
-import { POWER_ACTIONS, WEAPON_KINDS, type Power, type Weapon } from './model'
+import {
+  CREATURE_KINDS, POWER_ACTIONS, RESIST_ROLLS, WEAPON_KINDS, type Power, type PowerCombat, type PowerResist, type PowerToll, type Weapon,
+} from './model'
 
 export type Value = string | number | boolean | null | Value[] | { [key: string]: Value }
 export type Fields = { [key: string]: Value }
@@ -80,6 +82,71 @@ function readDamage(r: Reader): Power['damage'] {
   return compact({ type, traits, bonus, penetration: damage.number('penetration') })
 }
 
+/** A number, or a list with one for each score of the discipline. */
+function readLevels(r: Reader, key: string): number | number[] | undefined {
+  const value = r.data[key]
+  if (!Array.isArray(value)) return r.number(key)
+  if (value.length === 0 || !value.every((n) => typeof n === 'number')) throw new FieldError(`combat.${key}`)
+  return value
+}
+
+const TOLL = ['wounds', 'amount', 'dice', 'physicalDice', 'blood', 'stolenBlood', 'turns', 'lostTurns']
+const COMBAT = ['perSuccess', 'onSuccess', 'bySuccesses', 'max', 'multipliers', 'soak', 'turns', 'resist']
+const RESIST = ['traits', 'difficulty', 'roll', 'cost']
+
+/** A misspelt word here would go unnoticed and spoil the fights, so it is an error. */
+function only(r: Reader, keys: readonly string[]): void {
+  const wrong = Object.keys(r.data).find((key) => !keys.includes(key))
+  if (wrong) throw new FieldError(`combat.${wrong}`)
+}
+
+function readToll(combat: Reader, key: string): PowerToll | undefined {
+  if (!(key in combat.data)) return undefined
+  const toll = combat.inside(key)
+  only(toll, TOLL)
+  return compact({
+    wounds: toll.oneOf('wounds', ['c', 'l', 'a'] as const), amount: readLevels(toll, 'amount'), dice: toll.number('dice'),
+    physicalDice: toll.number('physicalDice'), blood: toll.number('blood'), stolenBlood: toll.number('stolenBlood'), turns: toll.number('turns'),
+    lostTurns: toll.number('lostTurns'),
+  })
+}
+
+function readBySuccesses(combat: Reader): PowerCombat['bySuccesses'] {
+  if (!('bySuccesses' in combat.data)) return undefined
+  const table = combat.inside('bySuccesses')
+  only(table, ['lostTurns'])
+  const lostTurns = readLevels(table, 'lostTurns')
+  if (!Array.isArray(lostTurns)) throw new FieldError('combat.bySuccesses.lostTurns')
+  return { lostTurns }
+}
+
+function readResist(combat: Reader): PowerResist | undefined {
+  if (!('resist' in combat.data)) return undefined
+  const resist = combat.inside('resist')
+  only(resist, RESIST)
+  const traits = resist.texts('traits')
+  const difficulty = readDifficulty(resist)
+  if (traits.length === 0 || difficulty === undefined) throw new FieldError(`combat.resist.${traits.length === 0 ? 'traits' : 'difficulty'}`)
+  return compact({ traits, difficulty, roll: resist.oneOf('roll', RESIST_ROLLS), cost: 'cost' in resist.data ? resist.numbers('cost') : undefined })
+}
+
+function readCombat(r: Reader): PowerCombat | undefined {
+  if (!('combat' in r.data)) return undefined
+  const combat = r.inside('combat')
+  only(combat, COMBAT)
+  const perSuccess = readToll(combat, 'perSuccess')
+  const onSuccess = readToll(combat, 'onSuccess')
+  const bySuccesses = readBySuccesses(combat)
+  if (!perSuccess && !onSuccess && !bySuccesses) throw new FieldError('combat.perSuccess, combat.onSuccess or combat.bySuccesses')
+  if ('multipliers' in combat.data) only(combat.inside('multipliers'), CREATURE_KINDS)
+  return compact({
+    perSuccess, onSuccess, bySuccesses, max: combat.number('max'),
+    multipliers: 'multipliers' in combat.data ? combat.numbers('multipliers') : undefined,
+    soak: combat.data['soak'] === 'none' ? 'none' as const : readLevels(combat, 'soak'), turns: combat.number('turns'),
+    resist: readResist(combat),
+  })
+}
+
 export const readWeapon = (r: Reader): Weapon => {
   const name = r.text('name')
   const kind = r.oneOf('kind', WEAPON_KINDS)
@@ -99,6 +166,7 @@ export const readPower = (r: Reader): Power =>
     damage: readDamage(r),
     cost: 'cost' in r.data ? r.numbers('cost') : undefined,
     action: r.oneOf('action', POWER_ACTIONS),
+    combat: readCombat(r),
     effect: r.text('effect') ?? '',
   })
 

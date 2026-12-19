@@ -137,7 +137,7 @@ export function PowersEditor({ powers, actor, onChange, given = [], hidden, onHi
               {row(resolved, i)}
               {open === i && (
                 <PowerForm
-                  power={{ name, traits, dice, difficulty, damage, cost, action, effect }} garou={actor.stats.garou}
+                  power={{ name, traits, dice, difficulty, damage, cost, action, combat: power.combat, effect }} garou={actor.stats.garou}
                   onChange={(next, typing) => onChange(powers.with(i, next), typing)}
                   onRemove={() => {
                     onChange(powers.filter((_, at) => at !== i))

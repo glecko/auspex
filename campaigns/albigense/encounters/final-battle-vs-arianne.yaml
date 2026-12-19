@@ -1,0 +1,6 @@
+id: final-battle-vs-arianne
+title: Final battle vs Arianne
+enemies:
+  - npc: arianne-de-montpellier
+  - npc: jean-de-berzy
+  - npc: foucaud-de-berzy

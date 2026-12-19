@@ -115,8 +115,8 @@ function readDate(value: Value | undefined, field: string): number | undefined {
   return day
 }
 
-const writePower = ({ name, traits, dice, difficulty, damage, cost, action, effect }: Power): Fields =>
-  compact({ name, traits, dice, difficulty, damage, cost: cost && compact(cost), action, effect: effect || undefined }) as Fields
+const writePower = ({ name, traits, dice, difficulty, damage, cost, action, combat, effect }: Power): Fields =>
+  compact({ name, traits, dice, difficulty, damage, cost: cost && compact(cost), action, combat, effect: effect || undefined }) as Fields
 
 const writeWeapon = ({ name, kind, bonus, type, difficulty, penetration, reload, effect }: Weapon) =>
   compact({ name, kind, bonus, type, difficulty, penetration, reload, effect })

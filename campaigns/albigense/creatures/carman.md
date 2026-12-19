@@ -36,6 +36,7 @@ powers:
   - name: Pulso psiquico (melee only)
     dice: 8
     difficulty: 7
+    combat: { perSuccess: { wounds: c } }
     effect: Empujar. 1 exito = 1 daño C y propulsar 3m
   - name: Zarpazo de pantera / oso
     dice: 8

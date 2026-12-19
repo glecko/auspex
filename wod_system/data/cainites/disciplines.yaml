@@ -5,7 +5,8 @@
 #                itself: it is given by writing its name among the powers of a character.
 #   chosen:      true keeps a ranked power from being granted automatically.
 #   traits:      added together, they are the dice. Or "dice", with a fixed number. Neither of them: no roll.
-#   difficulty:  a number, or what it depends on, such as FDV
+#   difficulty:  a number, or what it depends on. Traits of the victim and numbers are worked out in a fight: FDV, or Coraje + 4.
+#                So is "nivel de la senda + 3". Any other words are only read.
 #   cost:        { blood: 1, resolucion: 1 }
 #   action:      main, additional, passive (always on, never activated), reflex (activated without spending an action, even
 #                out of turn) or ritual (takes several turns). Without it, main.
@@ -13,6 +14,21 @@
 #                {Trait: a, b, c} shows what that score picks: a at 1, b at 2, c at 3 or more.
 #   bookText:    full reference passage in a YAML literal block (|-), without the power's title; use Markdown emphasis, headings, lists and pipe tables.
 #   damage:      type (c/l/a), optional traits and bonus, added together before extra attack successes.
+#   combat:      what it takes from its victim, for working out fights. It is never shown. Only for what is simple to count.
+#                perSuccess (once for each success) and onSuccess (once, whatever the successes) take any of:
+#                wounds (c/l/a, one unless amount says how many), dice (of every roll, such as -1), physicalDice (of those with
+#                a physical attribute), blood (such as -1), stolenBlood (goes to whoever uses the power), turns and lostTurns (the victim
+#                does nothing for their own side: controlled, paralysed or running away).
+#                bySuccesses: { lostTurns: [0, 1, 2] } gives them for 1 success, for 2, and for 3 or more.
+#                multipliers: of the wounds, the lost dice and the lost turns, for a cainita, mortal, garou or otro. Rounded down. 99 kills, or
+#                leaves no dice.
+#                turns: that the lost dice last. 99 is the whole fight. Those of perSuccess are added to them.
+#                max: successes beyond this one add nothing.
+#                soak: difficulty of absorbing the wounds, or none if nothing absorbs them. Without it, as usual.
+#                resist: { traits, difficulty } of the roll of the victim. Any success avoids it all, unless it has roll: opposed
+#                (each takes one from those of the power) or roll: eachTurn (rolled every lost turn, and one success ends it).
+#                In its difficulty, the traits are those of whoever uses the power. cost is what it costs the victim.
+#                amount and soak can be a list, with one number for each score of the discipline.
 #   form:        a separate form action: name, bonus (add), set (replace), optional powers and returnCost.
 #                brawlDamage adds dice to damage rolled with Pelea. hideDetails shows only the form name.
 #                An NPC form with the same name can supply its portrait and override bonuses or powers.
@@ -88,6 +104,7 @@ Abombwe:
     action: main
     effect: Adopta la forma de un depredador sin copiar sus poderes sobrenaturales
   - name: Encarnar Oscuridad
+    cost: { blood: 3 }
     action: main
     bookText: |-
       Emulando al horror que creó su linaje, el Bonsam se convierte en una masa de oscuridad, retorciéndose y girando según trata de emular a depredadores desconocidos para el hombre. En este forma, el Laibon se convierte en el cazador definitivo: tanto mortal como invisible.
@@ -162,6 +179,8 @@ Animalismo:
     difficulty: 7
     effect: En área, acumulando éxitos. Con tantos como la FDV del objetivo, se niega a atacar. Resistir con Autocontrol D6 cada turno
   - name: Comunión de espíritus
+    traits: [Manipulación, Trato con Animales]
+    difficulty: 8
     action: main
     bookText: |-
       Al establecer contacto visual, el vampiro puede hacer a un lado las funciones superiores de un animal y poseer a la bestia. El cuerpo del vampiro queda en un estado inmóvil no diferente al Letargo, mientras su consciencia se vuelve una con la cáscara del animal.
@@ -240,6 +259,8 @@ Animalismo:
     chosen: true
     effect: Duplica la Sangre que obtiene al alimentarse de animales
   - name: Esquirla de la Bestia
+    traits: [Carisma, Autocontrol]
+    difficulty: 5 + número de objetivos
     action: main
     bookText: |-
       Con Desatar a la Bestia, el vampiro infunde su Bestia en una víctima humana o Cainita, perdiéndola temporalmente de forma efectiva. Con Esquirla de la Bestia puede romper su Bestia en partes más pequeñas, infectando a múltiples personajes a la vez. Los personajes infectados con su Bestia son más susceptibles a sus Disciplinas.
@@ -314,7 +335,7 @@ Auspex:
       - **Quimerismo:** Primero, el personaje debe creer que hay algo erróneo o falso en lo que está viendo y el Narrador debe estar de acuerdo en que el personaje siente ese algo que está mal. Entonces, el personaje afirma que está tratando ver a través de ese engaño de forma activa. En ese punto, los usuarios de Auspex y Quimerismo comparan sus niveles igual que con Ofuscación. Si es necesaria una tirada, sigue las reglas enunciadas para ver a través de Ofuscación.
       - **Otros Poderes:** Es difícil predeterminar qué clase de monstruos entrarán en conflicto con el vampiro. Con eso en mente, cuanto más breve mejor. Con hacer una tirada enfrentada, con el usuario de Auspex tirando Percepción + Consciencia contra la Manipulación + Subterfugio de la otra criatura, debería bastar. El Atributo y la Habilidad usadas por el adversario pueden cambiar a discreción del Narrador. Si hay dudas, el Narrador debería favorecer el misterio y la ambigüedad.
     level: 1
-    traits: [Percepción, Alerta]
+    traits: [Percepción, Conciencia]
     difficulty: 8
     effect: La dificultad cambia con la diferencia de nivel entre las disciplinas
   - name: Leer el alma
@@ -433,9 +454,11 @@ Auspex:
     level: 5
     traits: [Inteligencia, Conciencia]
     difficulty: según el lugar
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     action: main
     effect: El alma va al lugar deseado y el cuerpo queda en letargo. 1 sangre para hablar con otros. Dura la escena
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Deseo del Corazón
     bookText: |-
       Tu personaje puede sentir exactamente lo que su compañero desea escuchar. Con este don, puede saber exactamente qué decir en un determinado momento. Lee las sutiles señales, temblores, pulso, aura, pensamientos superficiales y cada pequeño aspecto de su compañero para descubrir la verdad.
@@ -489,6 +512,7 @@ Auspex:
     level: 7
     chosen: true
     traits: [Percepción]
+    difficulty: Manipulación + habilidad anticipada
     cost: { blood: 1 }
     action: main
     effect: Añade la habilidad que está usando el adversario. Anticipa su acción
@@ -502,6 +526,9 @@ Auspex:
     chosen: true
     effect: Invierte las penalizaciones por heridas para convertirlas en dados adicionales
   - name: Reunión de Almas
+    traits: [Inteligencia, Intimidación]
+    difficulty: Fuerza de Voluntad
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Tu personaje ha progresado más allá de Vuelo del Alma hasta el punto en el que puede traer a otros personajes para que vuelen con él. A los objetivos voluntarios se les puede conceder la habilidad de proyectarse fuera de sus cuerpos; a los no dispuestos se les puede forzar a salir de sus cáscaras.
@@ -510,6 +537,8 @@ Auspex:
     level: 7
     chosen: true
     effect: Interviene sobre un alma separada de su cuerpo. Requiere contacto
+    customRules: |-
+      La dificultad es la Fuerza de Voluntad permanente del objetivo. El vampiro paga 2 puntos de Sangre por activación en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Espada del Alma
     bookText: |-
       Se dice que los más Antiguos usuarios de Auspex pueden matar con una mirada, un pensamiento o un suspiro.
@@ -528,6 +557,8 @@ Auspex:
       | 5 éxitos | El objetivo debe tirar su su Fuerza de Voluntad permanente a dificultad 7. Si tiene éxito, aplica el efecto de cuatro éxitos. Además, el objetivo queda inconsciente el resto de la noche o cae en Letargo si es un Cainita. Si falla, el Asalto Psíquico lo mata instantáneamente. |
     level: 8
     chosen: true
+    traits: [Inteligencia, Intimidación]
+    difficulty: FDV
     cost: { blood: 3, resolucion: 1 }
     action: main
     effect: Ataca directamente el alma mediante contacto físico o visual
@@ -584,6 +615,8 @@ Bardo:
     level: 3
     effect: La reserva de sangre de un animal equivale a sus niveles de Salud
   - name: Pilar de Osiris
+    traits: [Fuerza de Voluntad]
+    cost: { blood: 2 }
     action: ritual
     bookText: |-
       Un Pilar de Osiris es un lugar mágico de paz en el centro de cada templo en el que los Penitentes pueden meditar para incrementar su paz interior y su magia. Sin embargo, el Pilar tiene una desventaja: la Bestia, inicialmente encadenada por el Pilar, se fortalece cuando se está lejos de él.
@@ -592,6 +625,8 @@ Bardo:
     level: 4
     difficulty: según el lugar
     effect: Consagra un refugio con un ritual que ocupa toda la noche
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Revelación
     bookText: |-
       El Penitente comparte parte de su sabiduría, revelando la vastedad del universo y la relativa pequeñez del objetivo dentro de él. Esto deja al objetivo incapaz de actuar mientras sopesa esta revelación. Después, los objetivos retienen un sano respeto por el Penitente, ya sea por su sabiduría o porque teman que se les muestre de nuevo esta revelación.
@@ -779,6 +814,7 @@ Creatio Ignis:
     difficulty: nivel de la senda + 3
     cost: { blood: 1 }
     action: main
+    combat: { onSuccess: { wounds: a, amount: [1, 1, 2, 2, 3] }, soak: [3, 4, 5, 7, 9] }
     effect: "10m de rango por éxito. {Creatio Ignis: 1, 1, 2, 2, 3} agravados por turno, que se absorben a D{Creatio Ignis: 3, 4, 5, 7, 9}"
 
 Iter Pernix:
@@ -828,6 +864,7 @@ Daimonion:
     level: 2
     traits: [Astucia, Intimidación]
     difficulty: Coraje + 4
+    combat: { bySuccesses: { lostTurns: [0, 1, 1, 2] }, resist: { traits: [Coraje], difficulty: FDV, roll: opposed } }
     effect: "Hay que hablarle. 2 éxitos: Rötschreck 1 turno. 3: 2 turnos. 4: catatónico 1 turno"
   - name: Esencia atormentada
     bookText: |-
@@ -839,6 +876,7 @@ Daimonion:
     difficulty: 6
     cost: { blood: 1 }
     action: main
+    damage: { type: a, bonus: 1 }
     effect: Puede gastar más sangre. Agravado = sangre gastada + impactos. Rötschreck D8
   - name: Psicomaquia
     action: main
@@ -871,6 +909,9 @@ Daimonion:
     difficulty: FDV
     effect: Reparte los éxitos entre duración y efecto. Duración 0 = 1 noche
   - name: Cebo Diabolik
+    traits: [Manipulación, Empatía]
+    difficulty: Fuerza de Voluntad
+    cost: { blood: 2 }
     action: main
     bookText: |-
       El Baali centra el peso del Infierno sobre su víctima, dejándola marcada y corrupta para siempre debido a la abrumadora exposición. Esto revela su identidad fundamental y la deja impura y débil. También la hace especialmente vulnerable a las oscuras tentaciones del Baali.
@@ -881,6 +922,8 @@ Daimonion:
     level: 6
     chosen: true
     effect: Afecta a quienes oyen al Baali hablar en lengua infernal
+    customRules: |-
+      La dificultad es la Fuerza de Voluntad permanente del objetivo. Cada tirada cuesta 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Investidura Infernal
     action: main
     bookText: |-
@@ -966,6 +1009,7 @@ Daimonion:
     level: 8
     chosen: true
     traits: [Manipulación, Ocultismo]
+    difficulty: 7
     cost: { blood: 5 }
     action: main
     effect: Invoca un heraldo infernal
@@ -980,6 +1024,7 @@ Daimonion:
       Ira de Adramelech no sólo no funciona sobre personajes que posean Fe Verdadera, sino que el Poder le estalla en la cara al Baali haciendo que el Sol caiga sobre él un turno por cada punto de Fe Verdadera.
     level: 8
     chosen: true
+    traits: [Inteligencia, Ocultismo]
     cost: { blood: 3, resolucion: 1 }
     action: main
     effect: Activa la ira infernal. Consume 3 Sangre por turno
@@ -1045,7 +1090,10 @@ Dementación:
     difficulty: 7
     cost: { blood: 1 }
     action: main
-    effect: Hay que hablarle. 1 éxito = −1 dado a todo durante la escena. D9 para varios, 1 éxito por objetivo
+    combat: { perSuccess: { dice: -1, turns: 1 } }
+    effect: Hay que hablarle. 1 éxito = 1 turno con −1 dado por éxito a todo (a un humano, toda la escena). D9 para varios, 1 éxito por objetivo
+    customRules: |-
+      En combate contra Cainitas o Garou, dura 1 turno por éxito. El lanzamiento tarda 1 turno en lugar de 3.
   - name: Ojos del Caos
     action: main
     bookText: |-
@@ -1081,7 +1129,7 @@ Dementación:
 
       El vampiro que usa Voz de Fuego también debe hacer una tirada de Rötschreck al invocar este Poder, aunque su dificultad para resistirlo es un punto menos de lo normal. Sin embargo, si la tirada inicial para invocar este Poder falla, la dificultad para resistir el Frenesí aumenta en uno. Si la tirada para invocar este Poder fracasa, el Rötschreck es automático.
     level: 4
-    traits: [Manipulación, Intimidación]
+    traits: [Manipulación, Empatía]
     difficulty: 7
     cost: { blood: 1 }
     action: main
@@ -1114,6 +1162,8 @@ Dementación:
 
       Redefinimos totalmente este poder porque sus efectos (que dependen del efecto de Humor del Íncubo) son increíblemente inespecíficos. Copiamos el balancing de [Caldero de Sangre](power:caldero-de-sangre).
   - name: Llamada
+    traits: [Percepción, Empatía]
+    difficulty: 6
     action: main
     bookText: |-
       Los Malkavian dicen que Malkav les habla. A diferencia de Ojos del Caos, esto no es injustificado. Los Malkavian están, de alguna forma, vinculados a un nivel subconsciente por su Sangre común. Incluso sin una lengua común o con distintos Trastornos, los Malkavian suelen entenderse con aterradora velocidad. La exacta naturaleza de este vínculo es objeto de un debate acalorado, el secreto está bien guardado. En las noches futuras, los hábiles Videntes llamarán a esto la Red de Locura.
@@ -1161,10 +1211,15 @@ Dementación:
       Si tiene éxito, lo que cree, percibe y entiende la víctima cambia para favorecer la mentira.
     level: 7
     chosen: true
+    traits: [Inteligencia, Intimidación]
+    difficulty: Fuerza de Voluntad
     cost: { resolucion: 1 }
     action: main
     effect: Usa una verdad dolorosa contra un objetivo mediante contacto visual
+    customRules: |-
+      La dificultad es la Fuerza de Voluntad permanente del objetivo.
   - name: Pavimentar el Camino
+    difficulty: Astucia + Subterfugio
     action: main
     bookText: |-
       El Dionisíaco siguió muchos Caminos en su larga no-vida antes de descansar en el del Pecado. Desarrolló su Poder durante milenios para facilitar los cambios en sí mismo, pero los Antiguos Malkavian son muy capaces de replicar esta hazaña. Este Poder desgarra los aspectos profundamente asentados de la moralidad de un vampiro, alterando su personalidad a su nivel más profundo: los recuerdos de la víctima permanecen intactos, pero su actitud ante la vida cambia de forma fundamental en respuesta a una crisis de fe.
@@ -1175,6 +1230,8 @@ Dementación:
     traits: [Manipulación, Subterfugio]
     effect: Afecta las decisiones del objetivo mediante contacto visual
   - name: Prisión de la Mente
+    traits: [Carisma, Intimidación]
+    difficulty: 8
     action: main
     bookText: |-
       La demencia es la raíz de la inspiración. Algunos Trastornos atrapan a los afligidos en un mundo dentro de su propia mente. Aunque los Malkavian así trastornados rara vez duran mucho, los más poderosos comparten una profunda simpatía. El Antiguo puede crear un pequeño parche dentro del vínculo subconsciente del Clan y atrapar a la víctima ahí, creando un ambiente realista, pero delirante para la mente de la víctima.
@@ -1195,6 +1252,7 @@ Dementación:
       Los vampiros con Ojos del Caos siempre pueden sentir a una víctima afligida por este Poder. Una Disciplina Combinada de Auspex 4 y Dementación 3 puede introducir a un vampiro en el mundo onírico de la víctima, permitiéndole interactuar con un semblante de normalidad (y encontrar una salida, a discreción del Narrador; aunque, en ese caso, el Antiguo que afligió a la víctima siente una llamada inmediata al lugar donde está el vampiro entrometido).
     level: 8
     chosen: true
+    combat: { onSuccess: { lostTurns: 99 }, resist: { traits: [Astucia, Coraje], difficulty: 8, roll: opposed } }
     effect: Atrapa al objetivo en su propia mente tras tocarlo con Vitae
   - name: Don del Hermano
     bookText: |-
@@ -1221,7 +1279,8 @@ Dominación:
     level: 1
     traits: [Manipulación, Intimidación]
     difficulty: FDV
-    effect: "1 éxito: impresión débil. 3: fuerte"
+    combat: { bySuccesses: { lostTurns: [0, 0, 1] } }
+    effect: "1 éxito: impresión débil. 3: fuerte. En combate: 3+ exitos controla durante 1T"
   - name: Subyugación
     action: main
     bookText: |-
@@ -1341,6 +1400,7 @@ Dominación:
     customRules: |-
       El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad.
   - name: Hablar a través de la Sangre
+    difficulty: 4 + generaciones
     action: main
     bookText: |-
       Los vampiros que han alcanzado el culmen de esta Disciplina pueden extender su influencia a través de la Sangre estancada de sus descendientes. Durante el transcurso de las décadas, los objetivos de esta habilidad cambian gradualmente sus metas y maquinaciones para que encajen con la influencia imposiblemente sutil de su Antiguo. Este Poder es tan imperceptible que los objetivos rara vez lo reconocen como una influencia exterior, en su lugar suelen creer que sus propios gustos y deseos han cambiado con el tiempo.
@@ -1353,6 +1413,9 @@ Dominación:
 
 Extinción (Cruscitus):
   - name: Esencia de Sangre
+    traits: [Fuerza de Voluntad]
+    difficulty: 9
+    cost: { blood: 1 }
     action: ritual
     bookText: |-
       Este Poder proporciona pruebas definitivas de un enemigo derrotado. Aterrador de contemplar, Esencia de Sangre muestra uno de los más espeluznantes aspectos de este Disciplina: la habilidad de destilar la esencia de lo que los Cainitas denominan “sangre del corazón”, la sagrada o impía fuerza vital que contiene el alma de una criatura.
@@ -1372,7 +1435,7 @@ Extinción (Cruscitus):
     level: 2
     traits: [Fuerza de Voluntad]
     difficulty: 6
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     action: main
     effect: Convierte uno o más puntos de Sangre en veneno que reduce la Resistencia
   - name: Llamada de Dagon
@@ -1385,9 +1448,13 @@ Extinción (Cruscitus):
 
       El jugador y el objetivo hacen tiradas de Resistencia enfrentadas (la dificultad de cada tirada es igual a la Fuerza de Voluntad del oponente). El objetivo sufre tantos niveles de daño letal no absorbible como el número de éxitos en la tirada de Fuerza de Voluntad del jugador menos los éxitos en la tirada de Fuerza de Voluntad del objetivo. Para continuar derritiendo a su enemigo desde dentro, el jugador puede gastar Fuerza de Voluntad adicional cada turno después del primero, junto con más tiradas adicionales de Resistencia, hasta que es derrotado en una tirada. Un fracaso provoca que el vampiro sufra una cantidad de daño letal igual a sus fallos en la tirada.
     level: 3
-    cost: { blood: 1 }
+    traits: [Percepción, Conciencia]
+    difficulty: 6 a 10
+    cost: { blood: 2 }
     action: main
     effect: Hace daño letal a distancia cuando la víctima lleva al menos una hora con la Vitae del vampiro en su cuerpo
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Caricia de Baal
     bookText: |-
       Caricia de Baal, un refinamiento de Toque del Escorpión, permite a un vampiro transformar su Sangre en una toxina ácida que quema toda carne viva o no-muerta, normalmente distribuyéndola al lamer una hoja antes de asaltar a un oponente. Por lo general, los guerreros escupirán el odioso icor o lo esputarán y vomitarán ríos de Vitae que corroerán a sus enemigos hasta convertirlos en montones de barro burbujeante.
@@ -1398,6 +1465,8 @@ Extinción (Cruscitus):
 
       El personaje puede usar Toque del Escorpión en lugar de Caricia de Baal.
     level: 4
+    traits: [Fuerza de Voluntad]
+    difficulty: 6
     cost: { blood: 3 }
     action: main
     effect: Envenena 3 puntos de sangre, o su arma durante 3 ataques. La víctima recibe 1 agravado por éxito a D6
@@ -1412,6 +1481,9 @@ Extinción (Cruscitus):
     difficulty: 6
     effect: Cada éxito duplica un punto de sangre tras alimentarse de un mortal
   - name: Sabor a Muerte
+    traits: [Fuerza de Voluntad]
+    difficulty: 7
+    cost: { blood: 4 }
     action: main
     bookText: |-
       Al pulir la naturaleza de Caricia de Baal, este nivel de Cruscitus focaliza y muta la Sangre vampírica para convertirla en un jugo nocivo y corrosivo que devora con facilidad carne, hueso, metal y cristal.
@@ -1436,6 +1508,9 @@ Extinción (Cruscitus):
     chosen: true
     effect: Puede absorber sangre por contacto desde cualquier parte de su cuerpo
   - name: Sangre de Destrucción
+    traits: [Fuerza de Voluntad]
+    difficulty: 7
+    cost: { blood: 1 }
     action: reflex
     bookText: |-
       Alguien lo bastante estúpido para beber de un vampiro con Sangre de Destrucción probablemente perecerá y encontrará la Muerte Definitiva de una forma espeluznante incluso antes de que se dé cuenta de su error. Simplemente por atacar a un vampiro con este Poder se arriesga a sufrir daño él mismo o su arma.
@@ -1447,6 +1522,8 @@ Extinción (Cruscitus):
     chosen: true
     effect: Usa Vitae destructiva de forma refleja al defenderse
   - name: Debilitar la Sangre de los Ancianos
+    traits: [Fuerza de Voluntad]
+    difficulty: Resistencia + Fortaleza
     action: main
     bookText: |-
       La expresión culmen de Cruscitus desposee la Sangre de otro vampiro de su potencia para incrementar su Generación.
@@ -1458,6 +1535,9 @@ Extinción (Cruscitus):
 
 Extinción (Hematus):
   - name: Verdad de la sangre
+    traits: [Percepción, Subterfugio]
+    difficulty: FDV
+    cost: { blood: 1 }
     action: ritual
     bookText: |-
       Este Poder permite a un vampiro usar la Sangre de un individuo que está siendo interrogado para adivinar no sólo la verdad de sus palabras, sino la verdad tras esas palabras, como un medio para asegurar que sus juicios están firmemente asentados en la verdad.
@@ -1476,6 +1556,8 @@ Extinción (Hematus):
       | 6+ éxitos | Conoce intuitivamente información de la que el objetivo no es consciente o que ha perdido debido a influencia sobrenatural como Dominación. |
     level: 1
     effect: Con sangre de alguien sabe si dice la verdad, o intuye sus pensamientos y emociones
+    customRules: |-
+      El coste de activación es 1 punto de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Templar la Sangre
     bookText: |-
       Un Cainita puede infundir vitalidad vampírica en un objeto empapado en su Sangre. Desde antiguo, los Visires han hecho uso de este Poder para conservar tanto materiales comunes como las reliquias ancestrales del Clan.
@@ -1510,9 +1592,11 @@ Extinción (Hematus):
     level: 4
     traits: [Fuerza de Voluntad]
     difficulty: poder a purgar + 4
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     action: ritual
     effect: Elimina los efectos de Dominación, Presencia, Dementación y parecidas
+    customRules: |-
+      El coste base de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Ondas del Corazón
     bookText: |-
       Con este Poder, un vampiro puede dejar un eco emocional que resuene en su propia Sangre o en la de aquéllos de los que se alimenta.
@@ -1566,6 +1650,8 @@ Extinción (Hematus):
     difficulty: 7
     effect: Lee el estado de otro personaje tras beber su sangre
   - name: Represar el Río del Corazón
+    traits: [Fuerza de Voluntad]
+    difficulty: 5 + sangre condensada
     action: main
     bookText: |-
       Los vampiros que alcanzan este nivel de Hematus controlan el flujo de la sangre en un cuerpo. Represar el Río del Corazón suele usarse para fortalecer a un vampiro frente a los intentos de otro para drenarlo, pero también puede aplicarse de forma táctica para forzar a un vampiro a agotar su suministro de Sangre y posiblemente empujarlo a un Frenesí de hambre.
@@ -1579,6 +1665,9 @@ Extinción (Hematus):
     chosen: true
     effect: Restringe el flujo de Vitae y puede activarse como defensa
   - name: Canciones de Vitae Distante
+    traits: [Astucia, Intimidación]
+    difficulty: Resolución actual del objetivo
+    cost: { blood: 4 }
     action: main
     bookText: |-
       Este Poder, usado como una espeluznante técnica para castigar a los Cainitas que se alimentan con excesiva crueldad, es un avance refinado que empareja los métodos de Sudor de Sangre y Acelerar la Sangre para invocar impresiones residuales de emociones y personalidad grabadas en el alma de la víctima por la Vitae que ha tomado por la fuerza.
@@ -1592,6 +1681,9 @@ Extinción (Hematus):
     chosen: true
     effect: Actúa a distancia mediante una gota fresca de Vitae del objetivo
   - name: Condenar los Pecados del Padre
+    traits: [Manipulación, Ocultismo]
+    difficulty: 4 + generaciones
+    cost: { blood: 4 }
     action: main
     bookText: |-
       Aunque herencia no equivale a culpa, la Sangre vampírica es a veces conocida por traspasar una mancha de Sire a Chiquillo, quien comete los mismos crímenes; en tales casos, esta técnica se emplea para administrar extensos castigos a toda la prole de un vampiro.
@@ -1642,9 +1734,13 @@ Fortaleza:
       Ten en cuenta que esto puede otorgar Fortaleza más allá del límite de Rasgos normal del objetivo. Esto reemplaza cualquier Fortaleza que ya tuviera el objetivo; no se añade a ninguna Fortaleza que ya poseyera.
     level: 7
     chosen: true
+    traits: [Resistencia, Supervivencia]
+    difficulty: 8
     cost: { blood: 1 }
     action: main
     effect: Transfiere Fortaleza a otro a razón de un punto de Sangre por punto concedido
+    customRules: |-
+      El coste es 1 punto de Sangre base más 1 punto de Sangre por cada punto de Fortaleza otorgado; no cuesta Fuerza de Voluntad temporal.
   - name: Carne Blindada
     bookText: |-
       A este fenomenal nivel de Fortaleza, la piel de tu personaje es como el acero e igual de duradera. Puede tocar metales al rojo vivo sin sufrir daño, y sus manos y piernas son como martillos de guerra.
@@ -2006,9 +2102,12 @@ Necromancia (Podredumbre):
     level: 2
     traits: [Inteligencia, Medicina]
     difficulty: 7
-    cost: { blood: 2 }
+    cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { physicalDice: -1, turns: 1 }, multipliers: { mortal: 99 } }
     effect: 1 éxito = 1 turno con −1 dado por éxito en acciones físicas
+    customRules: |-
+      El coste de activación es 1 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal. En combate contra Cainitas o Garou, cada éxito resta 1 dado de las acciones físicas durante tantos turnos como éxitos.
   - name: Abrazo de la dama cenicienta
     bookText: |-
       Abrazo de la Dama Cenicienta causa que un miembro del objetivo envejezca, se seque y se marchite como las uvas que se dejan en la vid. Los tendones se rompen según los músculos se acortan y encogen. La piel se vuelve más flácida y cetrina, y después fina como el papel y tensa sobre los ahora quebradizos huesos. Los ojos se nublan y se deshacen en polvo. Los cartílagos se desvanecen casi por completo. Los labios y las encías se retraen, y los dientes parecen tiza.
@@ -2017,11 +2116,14 @@ Necromancia (Podredumbre):
 
       El efecto de Abrazo de la Dama Cenicienta dependerá de qué miembro sea el objetivo. Las extremidades lisiadas no pueden beneficiarse de Potencia. Los brazos inutilizados no pueden portar nada más pesado que aproximadamente 0,25 kilos (0,5 libras). Un personaje con la pierna tullida cojeará lentamente, dejando la pierna atrás, y sufrirá el Defecto Andares Extraños (ver pág. 421). Si un necromante elige como objetivo la cara, puede decidir afectar los ojos, los oídos o la boca. Cualquier ataque con éxito al rostro reducirá la Apariencia del objetivo en 1 por cada herida que sufra, con efectos adicionales dependiendo de qué parte tenga por objetivo. Un solo ojo u oído marchito impone un +1 de dificultad en las tiradas de Percepción relevante; perder ambos ojos u oídos impone el Defecto Sentido Disminuido (ver pág. 421). Una lengua marchita provocará Mudo (ver pág. 421).
     level: 3
-    traits: [Destreza, Armas C.C.]
+    traits: [Destreza, Pelea]
     difficulty: 7
     cost: { blood: 2 }
     action: main
+    combat: { onSuccess: { wounds: a, amount: 2 } }
     effect: 2 agravados, y el miembro (o los ojos) queda inútil hasta que sanen
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Don de la Melancolía
     bookText: |-
       Este Poder inflige una virulenta y debilitante enfermedad sobre mortales y Cainitas por igual. Ambos se ven afligidos de una enfermedad que causa mareos, debilidad, malestar y náuseas. La enfermedad es muy contagiosa entre los mortales, quienes pueden transmitírsela de unos a otros por simple proximidad. Un vampiro debe ser objetivo directo del Poder o alimentarse de un mortal infectado para contraerla. Sin embargo, un vampiro infectado extenderá la plaga a cualquiera de quien se alimente hasta que se cure.
@@ -2055,12 +2157,16 @@ Necromancia (Podredumbre):
     level: 5
     traits: [Fuerza de Voluntad]
     difficulty: Resistencia del objetivo + 3
-    cost: { blood: 2, resolucion: 1 }
+    cost: { blood: 2 }
     action: main
+    combat: { perSuccess: { wounds: a }, multipliers: { mortal: 0, garou: 0, otro: 0 } }
     effect: Causa un agravado por éxito a un Cainita tocado con Vitae
+    customRules: |-
+      El coste es 2 puntos de Sangre; no se gasta Fuerza de Voluntad temporal.
 
 Necromancia (Cadáver):
   - name: Algor mortis
+    cost: { blood: 1 }
     action: main
     bookText: |-
       Con el uso de Algor Mortis, un vampiro es capaz de transformarse en una criatura fría y melancólica, impasible ante el dolor mortal o la manipulación emocional. Su cuerpo se transforma en sentido literal: su carne se vuelve más fría y su aliento se congela en el aire cuando habla.
@@ -2070,6 +2176,8 @@ Necromancia (Cadáver):
       Algor Mortis no protege frente al Frenesí. Aunque el necromante puede parecer apático y frío en la superficie, la Bestia aún acecha en los oscuros recovecos del corazón.
     level: 1
     effect: Ignora las penalizaciones por heridas. Sin sangre no entra en letargo
+    customRules: |-
+      El coste de activación es 1 punto de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Indicios de mortalidad
     bookText: |-
       Indicios de Mortalidad inflige los aspectos más desagradables e irritantes de la mortalidad en un vampiro. Estas experiencias se seleccionan directamente de la memoria del usuario de la Disciplina e incluye experiencias como el hambre y la sed propias de los mortales, la necesidad de eliminar desechos, la pobre agudeza sensorial y la vulnerabilidad a los traumas físicos que hasta un Neonato podría menospreciar.
@@ -2078,9 +2186,11 @@ Necromancia (Cadáver):
     level: 2
     traits: [Inteligencia, Medicina]
     difficulty: 8
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     action: main
     effect: 1 éxito = 1 turno de +2D a las tiradas
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Benedictio mortem
     bookText: |-
       Con este Poder, un necromante asume completamente el aspecto de un cadáver y es capaz de deshacerse de las debilidades de su condición vampírica. Un cadáver, después de todo, no se ve particularmente afectado por los rayos del Sol ni es especialmente inflamable.
@@ -2089,11 +2199,14 @@ Necromancia (Cadáver):
     level: 3
     traits: [Resistencia, Ocultismo]
     difficulty: 8
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     action: main
     effect: 1 éxito = 1 turno de inmunidad al sol, al Rötschreck y al frenesí
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
 
   - name: Mortuus in Vultus
+    cost: { blood: 1 }
     action: main
     bookText: |-
       Un Cainita puede hacer que él mismo (u otro vampiro) parezca un cadáver largo tiempo muerto. Puede usar esta habilidad para esconderse a plena vista en una catacumba o una cripta, o infligirlo sobre una víctima no voluntaria como alguna clase de castigo.
@@ -2142,10 +2255,13 @@ Necromancia (Cenotafio):
 
       **Sistema:** El necromante sostiene y examina un objeto durante al menos tres turnos. El jugador gasta entonces un punto de Sangre y tira Percepción + Ocultismo a dificultad 7. Si la supera, el Cainita determina si el objeto tiene importancia para algún fantasma; con tres o más éxitos, la identidad de al menos uno de tales fantasmas (lo que le permite usar la Senda del Sepulcro sobre ese wraith). Si el necromante ya conoce a cualquiera de los fantasmas involucrados, la naturaleza del vínculo se revela junto con su identidad. Un fracaso significa que el necromante no puede volver a usar ese Poder en ese objeto de nuevo.
     level: 2
+    traits: [Percepción, Ocultismo]
+    difficulty: 7
     cost: { blood: 1 }
     action: ritual
     effect: Examina un objeto durante tres turnos para saber si está ligado a un fantasma
   - name: Caminar sobre la Tumba
+    difficulty: 8
     action: additional
     bookText: |-
       El necromante siente cuando está cerca del mundo de los muertos. Un necromante podría usar su percepción natural, mientras que otro podría usar métodos adivinatorios, pero ambos pueden sentir dónde el Inframundo toca el mundo de los vivos. Los fantasmas se ven atraídos por los lugares donde el Manto es fino, haciendo que esos lugares sean muy apropiados para sus propósitos necrománticos.
@@ -2155,15 +2271,21 @@ Necromancia (Cenotafio):
     traits: [Fuerza de Voluntad]
     effect: Evalúa el Manto de un lugar
   - name: Toque de Difuntos
+    traits: [Percepción, Ocultismo]
+    difficulty: 7
     action: additional
     bookText: |-
       El necromante siente instintivamente el leve tirón del Inframundo cuando un individuo recién muerto se aleja de él y pasa a una existencia fantasmal. El necromante puede usar las emociones de obsesión y desesperación que lo acompañan para encontrar el lugar del nuevo fantasma, aunque tal vez necesite Poderes adicionales para poder ver al wraith.
 
       **Sistema**: Cada vez que alguien muere y se convierte en fantasma en un radio de un kilómetro (o media milla) del necromante, éste siente automáticamente la defunción (aunque puede decidir ignorar este Poder “siempre activo”). Esto no señala de forma automática el lugar o identidad del nuevo fantasma, pero el jugador puede gastar un punto temporal de Fuerza de Voluntad y tirar Percepción + Ocultismo a dificultad 7 para que el necromante obtenga una vaga sensación de en qué dirección se encuentra el nuevo espíritu y a qué distancia. Con un éxito, el Vástago puede sentir un tirón vago en una dirección genérica; con tres éxitos, el necromante puede percibir la dirección y estimar la distancia con un error de hasta medio kilómetro o un cuarto de milla. Con cinco éxitos, el necromante siente inmediatamente dónde está localizado el nuevo fantasma con un error máximo de 30 cm o un pie. Un fallo no produce ninguna penalización, pero un fracaso lo conduce en la dirección equivocada. Para evitar sobrecargar la crónica con constantes cacerías de fantasmas, el Narrador puede establecer que ciertas perturbaciones del Inframundo, interferencias mágicas u otros fenómenos similares nublan esta sensación.
     level: 4
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     effect: Percibe la creación de un fantasma a menos de 1 km
+    customRules: |-
+      El coste para precisar la dirección del fantasma es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Atadura Efímera
+    traits: [Manipulación, Ocultismo]
+    difficulty: 8
     action: main
     bookText: |-
       Al infundir un objeto, persona o lugar con su propia energía cenicienta, el necromante puede crear un Grillete artificial en lugar de tener que confiar en encontrar uno por casualidad.
@@ -2172,8 +2294,10 @@ Necromancia (Cenotafio):
 
       Un Grillete creado de esta forma funciona, a todos los efectos necromáticos y fantasmales, como un Grillete normal: puede detectarse con Poderes de Necromancia, el necromante gana una bonificación de –2 a la dificultad de Necromancia contra el wraith afín a él y, de igual forma, el fantasma descubre que ejercer sus Poderes sobre el objeto le resulta mucho más fácil (así el vampiro podría convertir a un Ghoul en un huésped para un wraith familiar mediante la posesión). El fantasma puede hundirse en el Grillete para sanarse, pero si el Grillete es destruido, el wraith es desterrado a alguna región inaccesible del Inframundo. Atadura Efímera dura una noche por éxito obtenido. El gasto de un punto adicional de Fuerza de Voluntad temporal incrementa esta duración a una semana por éxito, mientras que gastar un punto de Fuerza de Voluntad permanente extiende la duración a un año y un día. Un fracaso provoca que el Poder falle y hace que el fantasma sea consciente de forma inmediata de lo que el necromante está tratando de hacer.
     level: 5
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     effect: Crea un vínculo fantasmal con una persona u objeto al que expone a Vitae
+    customRules: |-
+      El coste es 2 puntos de Sangre en lugar de 1 punto de Sangre y 1 punto de Fuerza de Voluntad temporal.
 
 Necromancia (Embrujo):
   - name: Canción de los Muertos
@@ -2183,6 +2307,7 @@ Necromancia (Embrujo):
       **Sistema:** El vampiro canta a la víctima mientras su jugador gasta un punto de Sangre y tira Manipulación + Ocultismo (dificultad igual a la Fuerza de Voluntad del objetivo). Un fracaso indica que el vampiro se afecta a sí mismo como si hubiera tenido tantos éxitos como los 1 obtenidos. Durante tantas noches como éxitos obtenidos, el objetivo sufre depresión y una ansiedad mórbida. Esta fijación añade dos dados de dificultad a las tiradas Sociales (salvo a las que implican Intimidación) y añade +1 a la dificultad de todas las demás tiradas no reflejas. Si un objetivo sufre los efectos de este Poder durante más noches seguidas que su Fuerza de Voluntad permanente, pierde un punto de Fuerza de Voluntad permanente. Este ciclo continúa tras un intervalo igual a su nueva puntuación en días, con la víctima perdiendo un punto de Fuerza de Voluntad permanente tras cada nueva iteración. Una vez que la Fuerza de Voluntad de un personaje cae a cero, éste comete suicidio (si está vivo) o cae en Letargo (si es un vampiro). Si el Poder se interrumpe durante al menos una noche, la víctima recupera su Fuerza de Voluntad a un ritmo de un punto permanente por semana. Un vampiro que cae en Letargo por quedar con 0 puntos permanentes de Fuerza de Voluntad despierta con su puntuación original.
     level: 1
     traits: [Manipulación, Ocultismo]
+    difficulty: FDV
     cost: { blood: 1 }
     action: main
     effect: Afecta al oyente con una canción sobrenatural
@@ -2203,6 +2328,8 @@ Necromancia (Embrujo):
 
       **Sistema:** El vampiro establece contacto visual con la víctima, mientras que su jugador gasta un punto de Sangre y tira Manipulación + Ocultismo (dificultad igual a la Fuerza de Voluntad permanente del objetivo). Si tiene éxito, la víctima siente una ligera sensación de incomodidad. La siguiente vez que duerme, sufre terribles pesadillas sobre su propia defunción. Aunque no puede recordar completamente el contenido de sus visiones una vez despierta, el trauma emocional le impide recuperar Fuerza de Voluntad. Además, su retorcido *déjà vu* y una paranoia antinatural le proporcionan el Defecto Pesadillas (ver pág. 422), y se comporta como si siempre estuviera cerca de alguien con Presencia Inquietante (ver pág. 427) durante el día. Un fracaso al lanzar este Poder inflige los mismos terribles sueños sobre el vampiro cuando éste dormita.
     level: 3
+    traits: [Manipulación, Ocultismo]
+    difficulty: FDV
     cost: { blood: 1 }
     action: main
     effect: Aflige a la víctima mediante contacto visual
@@ -2213,6 +2340,7 @@ Necromancia (Embrujo):
       **Sistema:** El personaje imagina la aparición deseada mientras el jugador gasta un punto de Sangre y tira Manipulación + Ocultismo a dificultad 7. Un fracaso llama la atención de un fantasma maligno, dando al vampiro el Defecto Embrujado (ver pág. 427) durante tantas noches como 1 haya obtenido. Cada éxito permite al vampiro crear un fenómeno o añadir una característica o condición a otro fantasma. Por ejemplo, tres éxitos podrían animar sombras para que se mezclen y retuerzan (un éxito) y crear una ilusión de vísceras chorreantes que estalla en un montón de moscas cuando alguien se acerca (un éxito por las vísceras y otro por el efecto condicional). Este Poder puede crear apariciones en cualquier sitio que el conjurador pueda ver. El Narrador es el árbitro definitivo de lo que es posible y lo que no con este Poder.
     level: 4
     traits: [Manipulación, Ocultismo]
+    difficulty: 7
     cost: { blood: 1 }
     action: main
     effect: Proyecta una aparición concebida por el vampiro
@@ -2238,6 +2366,7 @@ Necromancia (Jardín Crepuscular):
 
       **Sistema:** Una Lilin susurra uno de los nombres secretos de Lilith. Cualquier objetivo a 100 pasos o menos en el campo visual del personaje oirá los susurros como si el invocador estuviera hablándole directamente al oído. El objetivo debe hacer inmediatamente una tirada de Fuerza de Voluntad a dificultad 8 o será atormentado por pesadillas y alucinaciones durante tantos días y noches como la Manipulación del invocador. Esto provoca que el objetivo pierda dos dados de todas sus reservas mientras dura este Poder.
     level: 1
+    combat: { onSuccess: { dice: -2 }, turns: 99, resist: { traits: [Fuerza de Voluntad], difficulty: 8 } }
     effect: Afecta a un objetivo a la vista a no más de 100 pasos
   - name: Beso de la Madre Oscura
     bookText: |-
@@ -2268,6 +2397,8 @@ Necromancia (Jardín Crepuscular):
     action: main
     effect: Libera un humor sobrenatural al abrirse la piel
   - name: Placenta del Nunca Nacido
+    traits: [Percepción, Ocultismo]
+    difficulty: 7
     action: ritual
     bookText: |-
       Al usar este Poder, la Lamia fortalece su conexión con el negro corazón de la Madre Oscura. Al completar un corto ritual en el que bebe al menos cinco puntos de Sangre de un cadáver frío, obtiene parte de las duramente ganadas fuerza y sabiduría de la sufrida Lilith.
@@ -2316,6 +2447,9 @@ Necromancia (Sepulcro):
     action: main
     effect: Llama a un fantasma
   - name: Compeler Alma
+    traits: [Manipulación, Ocultismo]
+    difficulty: 6
+    cost: { blood: 1 }
     action: main
     bookText: |-
       Al usar este Poder un vampiro puede doblegar a un fantasma a su voluntad durante un corto período de tiempo. Esta habilidad requiere una gran confianza, ya que un fallo en su determinación puede tener desastrosas consecuencias para el necromante
@@ -2343,6 +2477,8 @@ Necromancia (Sepulcro):
 
       Cada éxito vincula al fantasma durante una noche. El vampiro puede simplemente ignorar sus éxitos y vincularlo durante una semana si gasta un punto temporal de Fuerza de Voluntad. Si gasta un punto permanente de Fuerza de Voluntad, puede vincular al fantasma durante un año y un día. Un fantasma puede tratar de dejar el área haciendo una tirada extendida de Fuerza de Voluntad a dificultad 9 (se requiere acumular 4 éxitos). No es una tarea fácil para un fantasma, que sufre un nivel de daño agravado por cada tirada que intente. Si el fantasma queda reducido a Salud 0, es arrojado entre gritos de vuelta a las más oscuras profundidades del Inframundo para enfrentarse a una horrible agonía espiritual. La ordalía durará al menos un mes (si sobrevive), durante la cual no puede ser invocado o contactarse de otra forma con él.
     level: 4
+    traits: [Manipulación, Ocultismo]
+    difficulty: Resolución actual del fantasma + 4
     cost: { blood: 1 }
     action: main
     effect: Ata a un fantasma al lugar u objeto que marca con un círculo
@@ -2385,12 +2521,16 @@ Necromancia (Cenizas):
       **Sistema:** El jugador debe gastar un punto temporal de Fuerza de Voluntad y superar una tirada de Astucia + Ocultismo a dificultad 7 para activar Tocar los Infiernos durante una escena. Si desea extender el Poder durante escenas adicionales, puede hacerlo a un coste de un punto de Sangre por escena.
     level: 3
     traits: [Astucia, Ocultismo]
+    difficulty: 7
     cost: { blood: 2 }
     action: additional
     effect: Toca cosas y seres del otro lado del Manto
     customRules: |-
       El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad.
   - name: Ex Nihilo
+    traits: [Resistencia, Ocultismo]
+    difficulty: 8
+    cost: { blood: 3 }
     action: main
     bookText: |-
       Ex Nihilo permite a un necromante entrar físicamente en el Inframundo. Mientras está en el Inframundo parece un fantasma particularmente sólido. Puede ser herido, pero sólo por las cosas que infligirían daño agravado a un fantasma, como las crueles armas forjadas con almas esgrimidas por guerreros fantasmales, por ejemplo, o ciertas magias fantasmales.
@@ -2406,6 +2546,8 @@ Necromancia (Cenizas):
       Los vampiros en el Inframundo deben llevar sustento con ellos; no pueden alimentarse de fantasmas sin algún otro Poder (como Festín de Pischacha, ver pág. 291).
     level: 4
     effect: Dibuja una puerta con tiza o sangre para entrar al Inframundo
+    customRules: |-
+      El coste de activación es 3 puntos de Sangre en lugar de 2 puntos de Fuerza de Voluntad temporal.
   - name: Dominio del Manto
     bookText: |-
       Con este Poder, el necromante puede ayudar u obstaculizar enormemente la habilidad de los fantasmas para funcionar en el mundo vivo. Puede usar este Poder para fortalecer a los fantasmas a su servicio, para impedir un asalto fantasmal o como favor a una banda de fantasmas que desea interactuar con (o causar el caos en) el mundo vivo.
@@ -2415,6 +2557,7 @@ Necromancia (Cenizas):
       Por cada –2 de dificultad a las magias fantasmales este Poder provoca (redondeando hacia arriba) que la dificultad de otros Poderes y rituales de Necromancia se reduzca en 1.
     level: 5
     traits: [Fuerza de Voluntad]
+    difficulty: 9
     cost: { resolucion: 2 }
     action: main
     effect: Modifica la fuerza del Manto
@@ -2431,6 +2574,7 @@ Necromancia (Vítrea):
     difficulty: 6
     effect: Adquiere Visión de Muerte
   - name: Aura de Descomposición
+    cost: { blood: 1 }
     action: main
     bookText: |-
       La oscura mano de la entropía está en todas partes. Todo a nuestro alrededor contiene las semillas de su propia ruina. Este Poder acelera el inevitable destino de cualquier objeto inanimado atrapado por la terrible aura del necromante, permitiendo que el vampiro haga que cualquier objeto se descomponga en un montón de desechos.
@@ -2481,6 +2625,9 @@ Necromancia (Vítrea):
     action: main
     effect: Invoca un efecto entrópico; puede invertir más Sangre
   - name: Alarido Nocturno
+    traits: [Manipulación, Ocultismo]
+    difficulty: 6
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Al usar Alarido Nocturno, un necromante es capaz de demostrar su dominio de las fuerzas de la entropía. Puede apartarla de sus aliados para ayudarlos o puede canalizarla directamente a sus enemigos y obstaculizarlos.
@@ -2491,7 +2638,10 @@ Necromancia (Vítrea):
 
       Si el jugador fracasa, invoca una manada de Espectros como en Maldición del Maelstrom, pero éstos tendrán por objetivo al necromante. Sufre los efectos de Maldición del Maelstrom como si fuera su pretendido y único objetivo.
     level: 5
+    combat: { onSuccess: { wounds: a } }
     effect: Concentra las fuerzas de entropía en un grito
+    customRules: |-
+      El coste para afectar a un objetivo es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal. Los objetivos adicionales siguen costando 1 punto de Sangre cada uno.
 
 Obtenebración:
   - name: Juego de Sombras
@@ -2555,6 +2705,8 @@ Obtenebración:
     action: main
     effect: Tarda tres turnos en adoptar forma de sombra; no inflige ni recibe daño físico
   - name: Caminar por el Abismo
+    traits: [Inteligencia, Sigilo]
+    difficulty: 7
     action: main
     bookText: |-
       Al atravesar el Abismo, esta habilidad permite que un personaje entre en un parche de oscuridad y emerja en un segundo parche de oscuridad en su campo de visión. El personaje también puede usar este Poder para extender su mano hasta una sombra y alcanzar algo al alcance de otra sombra.
@@ -2614,6 +2766,8 @@ Obtenebración:
       **Sistema:** El jugador gasta dos puntos de Fuerza de Voluntad y se concentra durante tres turnos. Durante este tiempo, la oscuridad sale de la mano del personaje, creciendo hasta llenar la zona. Al final del tercer turno, el jugador tira Manipulación + Ocultismo a dificultad 6. Todo el mundo en el área de oscuridad sufre esos niveles de Salud de daño (agravado, si las víctimas son vampiros) de forma inmediata. Seis éxitos causan seis niveles de daño, no seis dados de daño. Después de que Dominios de Ahrimán cause daño, colapsa llevándose los cuerpos de cualquiera que muriese y de los mortales reducidos a un nivel de Salud cuando entraron en contacto con la terrible sombra. Por cada criatura viva que arrastre, aún viva y gritando, el vampiro recupera un punto de Fuerza de Voluntad.
     level: 9
     chosen: true
+    traits: [Manipulación, Ocultismo]
+    difficulty: 6
     cost: { resolucion: 2 }
     action: main
     effect: La oscuridad se extiende tras concentrarse tres turnos
@@ -2725,6 +2879,7 @@ Ofuscación:
     action: main
     effect: Impide que el objetivo oiga el exterior
   - name: Segador del Corazón
+    traits: [Manipulación, Expresión]
     action: main
     bookText: |-
       **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
@@ -2737,6 +2892,7 @@ Ofuscación:
     difficulty: Astucia + Conciencia del objetivo (máx. 9)
     effect: Variante de Máscara de las mil caras que explota la percepción del objetivo
   - name: Ocultar la Creación de Dios
+    difficulty: 9
     action: main
     bookText: |-
       **Reglas generales Ofuscación**: La mayoría de Poderes de Ofuscación duran una escena una vez activados, a menos que el Cainita decida ponerles fin. No es necesaria una concentración extraordinaria para mantenerlos una vez activados.
@@ -2770,10 +2926,13 @@ Ogham:
 
       Cuando se ha diseminado la Sangre de todos los sacrificios, el jugador hace la tirada de activación (Destreza). Si supera la tirada, las plantas permanecen durmientes de forma indefinida hasta que las activa un mortal o Cainita que entre en la zona afectada (los animales y los Lhiannan no despiertan a las plantas). Cuando se activan, quienes están en la zona, a excepción de cualquier Lhiannan, sufren una penalización de –2 a todas las reservas de dados por la distracción y la interferencia física, y reducen a la mitad su velocidad de movimiento. Además, las víctimas deben hacer una tirada de Destreza + Atletismo cada turno para evitar tres dados de daño contundente según las plantas cobran vida haciéndolos tropezar, agarrándolos y asaltándolos en su despertar.
     level: 1
-    traits: [Astucia, Ocultismo]
+    traits: [Destreza, Ocultismo]
     difficulty: 5
     effect: Consagra el territorio con un sacrificio y un árbol vivo
   - name: Glasto de Teutates
+    traits: [Resistencia, Ocultismo]
+    difficulty: 6
+    cost: { blood: 1 }
     action: ritual
     bookText: |-
       **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
@@ -2792,6 +2951,7 @@ Ogham:
     level: 2
     effect: Prepara la protección de un guerrero mortal
   - name: Mhallacht de la Cyoeraeth
+    cost: { blood: 1 }
     action: ritual
     bookText: |-
       **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
@@ -2807,10 +2967,11 @@ Ogham:
 
       Además de los efectos estándar, si la mhallacht se lleva a cabo en las fechas correspondientes a Yule (20 a 23 de diciembre), Imbolc (2 de febrero), Ostara (19 a 22 de marzo), Beltaine (1 de mayo), Pleno Verano (19 a 23 de junio), Lughnasadh (1 de agosto), Mabon (21 a 24 de septiembre) o Samhain (1 de noviembre), el Lhiannan puede conmemorar a Cernunnos clavando y atando la cornamenta de un venado a la cabeza del compañero. Cuando el Poder surte efecto, el objetivo debe superar una tirada de Coraje a dificultad 8. Si es un mortal y falla la tirada, se ve sobrecogido por el miedo y huye en dirección opuesta al compañero hasta que se derrumba de cansancio. Si el objetivo es un Cainita y falla la tirada, la dificultad de todas las tiradas para evitar el Frenesí aumenta en 2.
     level: 3
-    traits: [Astucia, Ocultismo]
-    difficulty: 6
+    traits: [Carisma, Ocultismo]
+    difficulty: 7
     effect: Maldice a un enemigo mediante un vínculo personal y un dolmen
   - name: Glasto de Taranis
+    cost: { blood: 5 }
     action: ritual
     bookText: |-
       **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
@@ -2822,10 +2983,11 @@ Ogham:
 
       **Sistema:** Lleva tres noches preparar este Poder y requiere una víctima mortal. Durante las tres noches de preparación, el Lhiannan debe construir un hombre de mimbre de 8 metros (25 pies) de alto. Una vez construido, el jugador gasta cinco puntos de Sangre a lo largo de cinco turnos mientras el Lhiannan corta su muñeca y salpica de Sangre la efigie. El Lhiannan encierra a su sacrificio mortal dentro de la efigie y entonces le prende fuego. El hombre de mimbre arde hasta convertirse en cenizas, lo que lleva unas tres horas. Si el Lhiannan tiene un recipiente de alguna clase, puede guardar las cenizas recogidas para usarlas más adelante. Después, mezcla algo de cenizas con glasto y gasta un turno pintando el símbolo de Taranis (una rueda de ocho radios) en su pecho desnudo. Una vez trazado el símbolo, el jugador hace la tirada de activación (Resistencia). Si la supera, el símbolo abrasa su piel con el ruido de un trueno, causándole un nivel no absorbible de daño agravado y dejándole una suave y carbonizada cicatriz grisácea. Mientras el Poder esté activo, el Lhiannan es inmune al Rötschreck y todo el daño debido al fuego y la luz solar se considera letal y puede absorberse de forma normal. Sólo puede invocarse Glasto de Taranis una vez a partir de las cenizas de un solo hombre de mimbre.
     level: 4
-    traits: [Astucia, Ocultismo]
-    difficulty: 7
+    traits: [Resistencia, Ocultismo]
+    difficulty: 8
     effect: Requiere tres noches y una efigie de mimbre
   - name: Sed de Donn
+    cost: { blood: 1 }
     action: ritual
     bookText: |-
       **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
@@ -2837,8 +2999,8 @@ Ogham:
 
       **Sistema:** Lleva una escena preparar este Poder y requiere un mínimo de un sacrificio mortal. El Lhiannan sujeta al sacrificio en un dolmen que haya erigido (o encontrado), y corta su muñeca y da un punto de Sangre a la víctima (o víctimas) antes de hundir un instrumento afilado en su diafragma. El jugador hace entonces la tirada de activación (Fuerza), la dificultad disminuye en 1 por cada víctima sacrificada por encima de la primera (hasta un mínimo de 4). Si supera la tirada, el Lhiannan sufre del Defecto Toque de Escarcha (ver pág. 426), pero gana la habilidad de consumir la energía espiritual de la misma tierra durante el resto de la noche. Cada “trago” lleva un turno y le permite recuperar un punto temporal de Fuerza de Voluntad y un punto de Sangre al tiempo que agota las energías de la zona, convirtiendo una extensión de tierra de 3 metros (10 pies) de radio en un erial incapaz de sostener vida alguna durante todo un año. Si Sed de Donn se realiza en un área de especial poder y significado (como la Danza del Gigante [N.d.T.: Stonehenge]), el Lhiannan gana de forma permanente un Espíritu Mentor (ver pág. 426), si no lo tiene ya.
     level: 5
-    traits: [Astucia, Ocultismo]
-    difficulty: 8
+    traits: [Fuerza, Ocultismo]
+    difficulty: 9
     effect: Prepara un sacrificio en un dolmen para alimentar al oficiante
 
 Potencia:
@@ -2992,6 +3154,7 @@ Potestas Exsecrabilis:
     difficulty: 5
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { physicalDice: -1 }, max: 3, turns: 99 }
     effect: Reduce en 1D por éxito las reservas físicas de la víctima. Máximo −3D
   - name: Chivo Expiatorio
     bookText: |-
@@ -3129,6 +3292,7 @@ Potestas Vitae:
     difficulty: 5
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { blood: -1 } }
     effect: 1 éxito = obliga a gastar 1 sangre (heridas, atributos), y +1D a su frenesí
   - name: Recipiente interior
     bookText: |-
@@ -3155,6 +3319,7 @@ Potestas Vitae:
     difficulty: 7
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { stolenBlood: 1, wounds: l }, multipliers: { cainita: 0, garou: 0.5 } }
     effect: 1 éxito = roba 1 sangre, o 1 letal a humanos. A un garou, 1 letal por cada 2 éxitos. Crea vínculos
     customRules: |-
       El taumaturgo puede elegir entre si absorberá la sangre (rellenando su Vitae, pero creando vínculos de sangre con el objetivo) o dejarla caer alrededor del objetivo. Debe elegir antes de tirar los dados.
@@ -3170,6 +3335,7 @@ Potestas Vitae:
     difficulty: 8
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { wounds: a }, multipliers: { mortal: 99, garou: 0.5 } }
     effect: 1 éxito = 1 agravado. A un humano, 1 éxito lo mata. A un garou, 1 agravado por cada 2 éxitos
 
 Presencia:
@@ -3211,6 +3377,7 @@ Presencia:
     level: 2
     traits: [Carisma, Intimidación]
     difficulty: Astucia + Coraje
+    combat: { perSuccess: { dice: -1 }, turns: 1 }
     effect: 1 éxito = −1 dado mientras le mire. Se acumula por turnos; con 0 éxitos se rompe. A −6, llora en el suelo
   - name: Encantamiento
     bookText: |-
@@ -3238,6 +3405,7 @@ Presencia:
     difficulty: FDV
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { lostTurns: 1 }, multipliers: { mortal: 99 }, resist: { traits: [Autocontrol], difficulty: 8 } }
     effect: 1 éxito = 1 turno de control. Resistir con Autocontrol D8
     customRules: |-
       En combate contra otros Cainitas, cada éxito concede 1T de control sobre la víctima. La víctima puede interpretar las órdenes del lanzador con algo de creatividad. La dificultad se calcula usando la FDV total de la víctima, no la temporal.
@@ -3281,9 +3449,11 @@ Presencia:
 
       Un éxito permite al individuo actuar de forma normal por el momento, aunque siente el peso del desagrado del vampiro aplastándolo. Un sujeto que falla la tirada aborta la acción que pretendía realizar e incluso llegará a extremos absurdos para humillarse ante el vampiro, sin importar quién más esté mirando. Los efectos de Majestad duran una escena.
     level: 5
-    cost: { blood: 1 }
+    cost: { blood: 2 }
     action: main
     effect: Éxito automático, 3 turnos. Cada acción en su contra exige Coraje D8
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Amor
     bookText: |-
       **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
@@ -3300,6 +3470,7 @@ Presencia:
     difficulty: FDV
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { lostTurns: 1 }, multipliers: { mortal: 99 }, resist: { traits: [Fuerza de Voluntad], difficulty: 8, cost: { resolucion: 1 } } }
     effect: 1 éxito = 1 turno de vínculo de sangre. Resistir gastando resolución, FDV D8
     customRules: |-
       En combate contra otros Cainitas, cada éxito concede 1T de control sobre la víctima, como el de un Vínculo de Sangre. La dificultad se calcula usando la FDV total de la víctima, no la temporal.
@@ -3338,10 +3509,13 @@ Presencia:
       Un éxito permite al vampiro añadir tantos dados de bonificación como puntos de Presencia tenga a todas las tiradas Sociales del objetivo. Cada 2 éxitos también permite reducir la dificultad de todas las tiradas Sociales del objetivo. Un fallo significa que el vampiro no puede ayudar más al objetivo. El Poder permanece activo durante una escena o hasta que el vampiro decida no mantenerlo más tiempo.
     level: 6
     chosen: true
+    traits: [Manipulación, Empatía]
+    difficulty: 7
     cost: { blood: 1 }
     action: main
     effect: Proyecta una impresión sobre otro personaje visible y audible
   - name: Mirada Paralizante
+    difficulty: Resolución actual del objetivo
     action: main
     bookText: |-
       **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
@@ -3363,6 +3537,7 @@ Presencia:
     level: 6
     chosen: true
     traits: [Manipulación, Intimidación]
+    combat: { bySuccesses: { lostTurns: [3, 99] }, resist: { traits: [Coraje], difficulty: Intimidación + 3, roll: eachTurn } }
     effect: Paraliza al objetivo mediante contacto visual
   - name: Cooperación
     bookText: |-
@@ -3391,7 +3566,7 @@ Presencia:
     action: main
     effect: Hace que un grupo colabore
   - name: Orden Irresistible
-    action: main
+    action: passive
     bookText: |-
       **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
 
@@ -3402,6 +3577,9 @@ Presencia:
     chosen: true
     effect: Los mortales no pueden gastar Resolución para resistir la Presencia del vampiro
   - name: Pulso de la Gente
+    traits: [Carisma, Liderazgo]
+    difficulty: 9
+    cost: { blood: 2 }
     action: main
     bookText: |-
       **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
@@ -3420,6 +3598,8 @@ Presencia:
     level: 9
     chosen: true
     effect: Manipula el ánimo colectivo en un lugar que conoce y en el que está presente
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
 
 Protean:
   - name: Ojos de la Bestia
@@ -3494,6 +3674,7 @@ Protean:
     action: main
     effect: Se vuelve niebla en tres turnos, uno menos por cada Sangre adicional. No puede atacar físicamente
   - name: Adaptación
+    cost: { blood: 1 }
     action: main
     bookText: |-
       El cuerpo de tu personaje puede cambiar de formas sutiles y rápidas para evitar las irritaciones y amenazas de su entorno inmediato. Puede adaptar sus sentidos para solventar diferencias y carencias.
@@ -3509,7 +3690,7 @@ Protean:
       **Sistema:** Gasta tres puntos de Sangre. La transformación es refleja. Las reservas de dados de daño para infligir daño físico al personaje se reducen a la mitad (redondeando hacia abajo). El fuego, la luz solar y otros medios sobrenaturales de daño agravado atraviesan Carne de Mármol.
     level: 6
     cost: { blood: 3 }
-    action: main
+    action: reflex
     chosen: true
     effect: Endurece el cuerpo para reducir el daño físico
   - name: Control de la Tierra
@@ -3522,6 +3703,7 @@ Protean:
     chosen: true
     effect: Permite desplazarse bajo tierra tras fundirse con ella
   - name: Don de Loki
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Un Gangrel con este Don puede asumir la forma de la última cosa de la que se alimentó, sea humano, Cainita o animal. No gana ningún poder, conocimiento o habilidad de su víctima, sólo su apariencia. Aunque, si toma la apariencia de un humano o un animal, se despoja de todos los signos de su herencia Cainita.
@@ -3533,6 +3715,9 @@ Protean:
     chosen: true
     effect: Permite asumir otras formas animales además de las habituales
   - name: Reversión a la Verdadera Forma
+    traits: [Manipulación, Trato con Animales]
+    difficulty: Resolución actual del objetivo
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Con este Poder el vampiro fuerza que una criatura cambiaformas retorne a su verdadera forma. Los Gangrel se transforman de animales a vampiros, los Lupinos adoptan sus formas humanas y otros cambiaformas vuelven a su forma por defecto con un simple toque.
@@ -3541,7 +3726,10 @@ Protean:
     level: 6
     chosen: true
     effect: Fuerza a un cambiaformas a recuperar su forma original
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Sueño Etéreo
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Con este Poder, el Gangrel duerme en la forma de Niebla Acechante. Esto le vuelve casi invulnerable a los asaltos diurnos de todo tipo salvo por el fuego o la luz solar.
@@ -3550,7 +3738,10 @@ Protean:
     level: 6
     chosen: true
     effect: Permite reposar en forma de niebla
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Cuerpo Espectral
+    cost: { blood: 3 }
     action: main
     bookText: |-
       El cuerpo del vampiro está tan completamente controlado que puede parecer ser él mismo y, al tiempo, no tener sustancia alguna. Tras adoptar el Cuerpo Espectral, se comporta como hacía con Niebla Acechante, sólo que con beneficios añadidos. Puede sencillamente atravesar muros, hundirse en los suelos y, por lo demás, moverse como desee.
@@ -3571,6 +3762,7 @@ Protean:
     chosen: true
     effect: Permite que la tierra arrastre a otros al usar Fusión con la tierra
   - name: Forma de la Ira de la Bestia
+    cost: { blood: 3 }
     action: main
     bookText: |-
       La forma del Antiguo se transmuta una vez más, pero no sólo en el animal en el que una vez se convirtió. Ahora se convierte en una gran bestia, algo entre su propia y peligrosa forma y una gigantesca versión humanoide de la bestia por la que mayor afinidad tenga. Hombres cuervo de grandes alas, una enfurecida mujer lobuna o una horda de ratas del tamaño y la forma de un gigante de 3 metros (10 pies) son todos ejemplos posibles.
@@ -3590,6 +3782,9 @@ Protean:
     chosen: true
     effect: Adopta una forma de combate monstruosa
   - name: Purificar la Bestia Empalada
+    traits: [Fuerza de Voluntad]
+    difficulty: 8
+    cost: { blood: 1 }
     action: reflex
     bookText: |-
       Los más Antiguos del Clan Gangrel no pueden ser estacados. Este Poder es la razón de por qué. Con esfuerzo, el propio cuerpo del vampiro rechaza cualquier objeto extraño dentro de él. De forma apropiada.
@@ -3669,9 +3864,12 @@ Quimerismo:
     level: 5
     traits: [Manipulación, Subterfugio]
     difficulty: Percepción + Autocontrol
-    cost: { blood: 2 }
+    cost: { blood: 3 }
     action: main
+    combat: { perSuccess: { wounds: l }, soak: none }
     effect: 1 éxito = 1 letal que no se absorbe. Convencerle de que no es real, Carisma + Empatía D8, 2 éxitos
+    customRules: |-
+      El coste de activación es 3 puntos de Sangre en lugar de 2 puntos de Fuerza de Voluntad temporal.
   - name: Dominio del Fatuus
     action: main
     bookText: |-
@@ -3682,6 +3880,9 @@ Quimerismo:
     chosen: true
     effect: Perfecciona la creación de ilusiones menores
   - name: Pesadilla Compartida
+    traits: [Manipulación, Subterfugio]
+    difficulty: Percepción + Autocontrol
+    cost: { blood: 3 }
     action: main
     bookText: |-
       Aunque todo el mundo puede ver una ilusión creada con Realidad Horrenta, ésta sólo afecta físicamente a una persona. Con este nivel de Quimerismo, un Ravnos puede infligir sus ilusiones a toda una multitud.
@@ -3690,7 +3891,10 @@ Quimerismo:
     level: 6
     chosen: true
     effect: Extiende una ilusión dañina a más de un objetivo
+    customRules: |-
+      El coste de activación es 3 puntos de Sangre en lugar del coste indicado en el texto.
   - name: Espada de los Demonios
+    cost: { blood: 3 }
     action: main
     bookText: |-
       Con extrema concentración, el Ravnos crea una hoja de ilusoria que parece real y puede infligir terribles heridas a sus enemigos. Los Ravnos de Oriente usan estas espadas para combatir demonios en su patria. Los Ravnos europeos encuentran la hoja igual de útil para lidiar con sus propios demonios.
@@ -3699,7 +3903,11 @@ Quimerismo:
     level: 7
     chosen: true
     effect: Usa una ilusión como arma
+    customRules: |-
+      El coste de activación es 3 puntos de Sangre en lugar del coste indicado en el texto.
   - name: Fatuus Lejano
+    traits: [Percepción, Subterfugio]
+    difficulty: según la familiaridad
     action: main
     bookText: |-
       El vampiro puede proyectar sus ilusiones en cualquier espacio que pueda ver o imaginar. Normalmente, el Cainita debe ver o ser capaz de visualizar el lugar de alguna forma para proyectar una ilusión allí. El vampiro puede proyectar ilusiones basándose en una descripción, aunque esto es mucho más difícil de lograr.
@@ -3716,6 +3924,8 @@ Quimerismo:
     chosen: true
     effect: Permite colocar ilusiones a distancia
   - name: Interrumpir Realidad
+    traits: [Manipulación, Subterfugio]
+    difficulty: 7
     action: main
     bookText: |-
       Un Ravnos con este Poder puede hacer que un objeto ordinario o una persona parezcan extraordinarios, inspirando dudas sobre su realidad. Por ejemplo, el vampiro podría hacer que una espada normal resplandezca con una brillante luz, haciendo que quienes la ven duden acerca de que si lo que están viendo no es más que un palo transformado por un truco de luz o una alucinación. Los usos más elaborados pueden hacer que un hombre parezca y suene irreal hasta el punto que la gente con la que interactúe rechace creer que él está realmente ahí. El vampiro puede hacer que un simple objeto parezca irreal o aplicarlo a grupos enteros de gente.
@@ -3733,6 +3943,9 @@ Quimerismo:
     chosen: true
     effect: Oculta de la percepción algo que realmente está presente
   - name: Sinestesia
+    traits: [Manipulación, Subterfugio]
+    difficulty: Resolución actual del objetivo
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Un Ravnos con este nivel de dominio sobre Quimerismo puede reorganizar los sentidos de una víctima para que se adecúen a sus preferencias. Puede seleccionar a un objetivo e infligirle un serio y completo caso de sinestesia, haciendo imposible que interactúe con el mundo de ninguna forma significativa mientra dure el Poder. El vampiro puede controlar completamente los sentidos de la víctima y puede cambiarlos para adecuarlos a sus necesidades. Por ejemplo, puede hacer que una víctima vea sonidos como cegadores fogonazos de color o hacer que todas las sensaciones táctiles se registren como suaves notas musicales. Si se usa contra una multitud, las sensaciones se cambian de forma aleatoria, así que un hombre podría ver lo que normalmente vería otro cerca de él y sentir lo que normalmente sentiría una mujer calle abajo. El resultado del intercambio es desorientador para todo el mundo involucrado.
@@ -3749,7 +3962,12 @@ Quimerismo:
     level: 8
     chosen: true
     effect: Mezcla o intercambia los sentidos del objetivo
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Visiones de Asura
+    traits: [Manipulación, Subterfugio]
+    difficulty: Resolución actual del objetivo
+    cost: { blood: 2 }
     action: main
     bookText: |-
       El vampiro es capaz de infligir ilusiones constantes a una víctima, influyendo sutilmente en su mente para hacerle cuestionarse todo. La víctima experimenta ilusiones aleatorias (que afectan todos sus sentidos a la vez) de sucesos cotidianos. Por ejemplo, cuando la víctima camina por la ciudad puede que le pare un buhonero, puede sentir que alguien trata de robarle dinero o puede oír a alguien llamarlo por su nombre. Estas imágenes siempre se desvanecen en el momento en el que la víctima reacciona ante ellos, mostrándole que no eran más que una ilusión. De cuando en cuando, la ilusión muestra algo horrible, como un edificio cercano en llamas o el ataque de un odiado enemigo. Al final, la víctima comienza a preguntarse si algo de lo que ve es real.
@@ -3760,7 +3978,12 @@ Quimerismo:
     level: 8
     chosen: true
     effect: Somete a una víctima a visiones ilusorias
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Invención
+    traits: [Manipulación, Subterfugio]
+    difficulty: 6 o FDV del objetivo
+    cost: { blood: 5, resolucion: 1 }
     action: main
     bookText: |-
       A este nivel, un Ravnos puede directamente ajustar o crear objetos o criaturas reales, aunque el efecto sólo dura un corto período de tiempo. Un vampiro con este Poder puede alterar la sustancia de una espada, haciéndola blanda e inútil, o transformar el agua de una fuente en delicada niebla. Aunque es mucho más difícil, un vampiro podría incluso usar este Poder para expulsar de la existencia un objeto al convertirlo en aire sin dejar ningún rastro de su anterior realidad.
@@ -3806,6 +4029,7 @@ Serpentis:
     difficulty: 7
     cost: { blood: 1 }
     action: main
+    damage: { type: a, traits: [Fuerza] }
     effect: Lengua como ataque adicional de Fuerza agravado; también permite beber Sangre
   - name: Carne de Serpiente
     bookText: |-
@@ -3859,6 +4083,7 @@ Serpentis:
     action: main
     effect: Crea una criatura y reserva un nivel de Salud hasta que regrese; puede invertir más Sangre
   - name: Veneno de Equidna
+    cost: { blood: 1 }
     action: main
     bookText: |-
       **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
@@ -3870,6 +4095,7 @@ Serpentis:
     chosen: true
     effect: Usa un veneno sobrenatural
   - name: Forma de Tormenta
+    cost: { blood: 2 }
     action: main
     bookText: |-
       **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
@@ -3883,6 +4109,7 @@ Serpentis:
     chosen: true
     effect: Adopta la forma de una tormenta
   - name: Furia de Cerbero
+    cost: { blood: 2 }
     action: main
     bookText: |-
       **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
@@ -3896,6 +4123,7 @@ Serpentis:
     chosen: true
     effect: Desata una transformación monstruosa de combate
   - name: Cabeza de Dios
+    cost: { blood: 3 }
     action: main
     bookText: |-
       **Regla general Serpentis**: Las transformaciones de Serpentis duran una escena a menos que se especifique lo contrario, o a menos que se acaben de forma prematura. Además, los Poderes de Serpentis se pueden usar de forma conjunta.
@@ -3979,9 +4207,12 @@ Spiritus:
     difficulty: 6
     cost: { blood: 1 }
     action: main
-    effect: 1 éxito = −1 a las tiradas del objetivo y +1 a las de manipularlo
+    combat: { perSuccess: { physicalDice: -1, turns: 1 } }
+    effect: 1 éxito = 1 turno con −1 dado por éxito a sus tiradas físicas y +1 a las sociales contra él
     customRules: |-
       Poder nuevo que reemplaza a "Hambre Bestial", dado que hemos reemplazado la Fuerza de Voluntad temporal por Resolución.
+
+      Tira Manipulación + Intimidación a D6. Por cada éxito, reduce en 1 las reservas de dados de tiradas fisicas del objetivo, y aumenta en 1 la reserva de dados de tiradas sociales de la Ahriman contra ese objetivo. El efecto dura 1 turno por exito de la tirada.
   - name: La Bestia Salvaje
     bookText: |-
       Del carro de Freyja tiraban dos gatos, Bygul y Trjegul, y el usuario de Spiritus disfruta de un vínculo especial con estas criaturas. El vampiro se convierte en algo similar a un gato, ya que se vuelve más ágil y fuerte. Asume una postura medio agazapada, sus pupilas se vuelven rasgadas y desarrolla salvajes garras en sus manos. Los animales reaccionan con miedo ante La Bestia Salvaje y los mortales la ven como un monstruo, si es que acaso la ven.
@@ -4011,6 +4242,8 @@ Spiritus:
       La Ahrimán se mezcla con un espíritu animal indígena y sus cuerpos y mentes se convierten en uno.
 
       **Sistema:** No es necesaria ninguna tirada, pero el jugador debe gastar un punto de Sangre y uno de Fuerza de Voluntad temporal. El vampiro se mezcla por completo con un espíritu animal de su elección, creando de forma efectiva una nueva criatura. La Inteligencia del vampiro disminuye en 2 y su Astucia en 1, pero ya no se ve afectado por la luz del Sol y permanece despierto sin necesidad de una tirada al coste de dos puntos temporales de Fuerza de Voluntad al día. Dado que el vampiro está cohabitando con el espíritu, puede elegir ser corpóreo o incorpóreo y puede viajar a los reinos espirituales. Puede usar Animalismo, Celeridad, Fortaleza, Potencia y Spiritus mientras está en la forma de La Bestia Espiritual. La duración de este Poder es indefinida, aunque el vampiro debe pagar otro punto de Sangre y otro de Fuerza de Voluntad temporal para volver a su forma; un vampiro que no pueda pagar este coste y no tenga medios para readquirirlo podría acabar atrapado.
+    customRules: |-
+      Cambiar de forma (tanto de ida como de vuelta) cuesta 3 puntos de Sangre en vez de 1 de Sangre y 1 de FDV temporal.
     level: 6
     cost: { blood: 3 }
     action: main
@@ -4082,6 +4315,9 @@ Temporis:
     action: main
     effect: Acelera al vampiro; aplica la Celeridad de la campaña cuando el poder concede acciones
   - name: Beso de Láquesis
+    traits: [Manipulación, Ocultismo]
+    difficulty: Resistencia + 4
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Los Verdaderos Brujah con este Poder obtienen un dominio limitado sobre la edad física de los objetos e individuos. Al gobernar la habilidad para acelerar el proceso de envejecimiento o destejer la entropía y aligerar la opresión del tiempo, el vampiro puede hacer madurar o hacer retroceder décadas o incluso siglos al objetivo en un abrir y cerrar de ojos.
@@ -4106,6 +4342,9 @@ Temporis:
     chosen: true
     effect: Envejece o rejuvenece un objetivo
   - name: Engañar al Destino
+    traits: [Astucia, Ocultismo]
+    difficulty: 7
+    cost: { blood: 5 }
     action: main
     bookText: |-
       Este Poder, la antítesis de Don de Cloto, permite salir completamente fuera del tiempo, dando la apariencia de un mundo contenido en un delicado suspenso, pausado en un momento de estasis. Una vez activado, el vampiro y aquéllos a los que lleva con él pueden pasear de forma casual para evitar amenazas, ajustar aspectos de un escenario para producir un resultado más favorable (como lanzar ataques propios), o incluso abandonar la zona por completo sin ser detectados.
@@ -4114,7 +4353,12 @@ Temporis:
     level: 7
     chosen: true
     effect: Permite alterar el resultado de un instante
+    customRules: |-
+      El coste de activación es 5 puntos de Sangre en lugar del coste indicado en el texto.
   - name: Beso de Clío
+    traits: [Resistencia, Ocultismo]
+    difficulty: 8
+    cost: { blood: 5 }
     action: main
     bookText: |-
       Llamado así por la musa de la historia, el Beso de Clío sortea las mareas del tiempo al proyectar a un vampiro al pasado, permitiéndole recobrar algo (o a alguien) para traerlo al presente. Los estudiosos de la historia podrían emplear este Poder para verificar los hechos de eventos del pasado, mientras que otros pueden encontrar valor en buscar consejo o hacerse con objetos largo tiempo perdidos y enterrados por las arenas del tiempo. A pesar de que un esfuerzo coordinado previo de los Verdaderos Brujah con la intención de recobrar a su Progenitor terminó en un desastroso cataclismo, persisten los rumores de que se está planeando un segundo intento.
@@ -4189,6 +4433,9 @@ Valeren (Sanador):
     difficulty: según el criterio del narrador (el original usa Camino)
     effect: Extrae el alma de otro vampiro para calmar a su Bestia
   - name: Juicio del Padre
+    traits: [Manipulación, Medicina]
+    difficulty: 7
+    cost: { blood: 2 }
     action: main
     bookText: |-
       La Sangre de Caín es un don. El Salubri pronuncia un juicio sobre quienes la usan mal y su tercer ojo brilla como el débil halo de Rafael. El Unicornio vuelve inerte una porción de la Vitae del objetivo, bloqueándola para que no pueda alimentar Disciplinas o sanar su cuerpo no-muerto por pura fuerza de voluntad. El objetivo siente que su Sangre se amalgama dentro de él, coagulándose en trozos oscuros e inertes. Hasta los Antiguos más poderosos temen el uso repetido de este Poder.
@@ -4197,6 +4444,8 @@ Valeren (Sanador):
     level: 6
     chosen: true
     effect: Afecta la Vitae del objetivo
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Mirada Bendita
     action: main
     bookText: |-
@@ -4207,6 +4456,9 @@ Valeren (Sanador):
     chosen: true
     effect: Beneficia a un objetivo con la mirada del tercer ojo
   - name: Canción de Rayzeel
+    traits: [Carisma, Expresión]
+    difficulty: 7
+    cost: { blood: 2 }
     action: main
     bookText: |-
       La música amansa a las bestias salvajes. La voz y los instrumentos sanan el alma y confieren concentración. Se dice que Rayzeel creó la Canción que sacó a Saulot de la depresión tras las guerras Baali. Los Salubri que proceden de tradiciones judeocristianas llaman a este Poder Bendición del Rey David. Cuando interpretan música apropiada para la situación (una nostálgica melodía de cuerda es apropiada para la mayoría de situaciones, aunque una alegre combinación de flauta y percusión antes de una batalla hace que el alma la acompañe), el Salubri centra el alma de todos los involucrados en la tarea entre manos.
@@ -4219,7 +4471,12 @@ Valeren (Sanador):
     level: 8
     chosen: true
     effect: Poder de curación espiritual
+    customRules: |-
+      El coste es 2 puntos de Sangre por cada grupo de hasta tres oyentes, en lugar de 1 punto de Fuerza de Voluntad temporal por cada tres oyentes.
   - name: Puerta del Cielo
+    traits: [Fuerza de Voluntad]
+    difficulty: 8
+    cost: { blood: 5, resolucion: 2 }
     action: main
     bookText: |-
       El cúlmen de Valeren implica la sanación milagrosa del cuerpo y el alma, incluso revirtiendo la propia muerte. El tercer ojo brilla con un fulgor dorado, formando un brillante halo en torno al Salubri según traza gentilmente líneas alrededor de los puntos de los chakras del cadáver. El alma del objetivo se reconstruye, se une con la del Salubri y después fluye del tercer ojo para reintegrarse visiblemente con el cuerpo. Con un jadeo, el mortal resucita y las heridas mortales sanan conforme la vida se restaura.
@@ -4293,6 +4550,7 @@ Valeren (Guerrero):
     customRules: |-
       El coste de activación es 1 punto de Sangre en lugar de 1 punto de Fuerza de Voluntad.
   - name: Venganza de Samiel
+    cost: { blood: 3 }
     action: main
     bookText: |-
       Al invocar el nombre y el espíritu de su largamente destruido Progenitor, el Salubri contraataca con velocidad sobrehumana e infalible precisión.
@@ -4302,6 +4560,8 @@ Valeren (Guerrero):
     chosen: true
     effect: Concentra el tercer ojo en un ataque
   - name: Combate Onírico
+    traits: [Fuerza de Voluntad]
+    difficulty: 7
     action: main
     bookText: |-
       Los Guerreros Salubri usan Combate Onírico para enfrentarse a fantasmas o demonios a los que no pueden afectar físicamente. Cada vez más, descubren que les permite enfrentarse a Antiguos y entidades poderosas en un terreno de juego más igualado. Los pocos Sanadores y Vigilantes que han aprendido Valeren Guerrero también encuentran el Poder extremadamente útil, ya que su naturaleza menos marcial importa poco en el paisaje onírico.
@@ -4369,6 +4629,8 @@ Valeren (Vigilante):
 
       **Sistema:** El personaje gasta un punto de Sangre (el cual brota de debajo de la punta de sus dedos), toca a la víctima (untando la Sangre en ella, lo cual es posible que requiera una tirada de Sigilo) y después el jugador debe tirar Manipulación + Empatía a dificultad 7. Cada éxito extiende la duración del Poder una noche. La dificultad de las tiradas Sociales del objetivo aumenta en 1, ya que se encuentra bajo un miasma de molestia y sospecha. Incluso los actos mundanos o positivos atraen significativa atención negativa, inspiran celos y provocan que se escrute cada defecto.
     level: 3
+    traits: [Manipulación, Empatía]
+    difficulty: 7
     cost: { blood: 1 }
     action: main
     effect: Marca al objetivo con Vitae mediante el tacto
@@ -4414,6 +4676,9 @@ Valeren (Vigilante):
     chosen: true
     effect: Infunde rechazo sobrenatural
   - name: Purificación
+    traits: [Fuerza de Voluntad]
+    difficulty: 8
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Magos, Wan Kuei y cambiaformas, todos ellos comandan espíritus y demonios. Estas criaturas existen en sus propios mundos, pero infestan el nuestro. Sin embargo, los Vigilantes los ven y buscan no sólo sanar la infección (como un buen Salubri debería), sino librar a sus rivales de potenciales sirvientes.
@@ -4422,7 +4687,12 @@ Valeren (Vigilante):
     level: 8
     chosen: true
     effect: Purga una influencia sobrenatural bajo las condiciones del manual
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
   - name: Intercambio de Almas
+    traits: [Manipulación, Ocultismo]
+    difficulty: 8
+    cost: { blood: 2 }
     action: main
     bookText: |-
       Erudito y ladrón, rara vez se ve a los Chiquillos gemelos de Zao-lat en estas noches. El dominio de mayor Poder de los Vigilantes requiere una mezcla de ambos aspectos: investigación erudita y arcana del alma y la adquisición de las cosas más valiosas. Combinados, los Matusalenes Vigilantes pueden lograr la mayor redistribución de todas: un alma.
@@ -4431,6 +4701,8 @@ Valeren (Vigilante):
     level: 9
     chosen: true
     effect: Cambia de cuerpo mediante un intercambio de almas
+    customRules: |-
+      El coste de activación es 2 puntos de Sangre en lugar de 1 punto de Fuerza de Voluntad temporal.
 
 Vicisitud:
   - name: Semblante Maleable
@@ -4467,6 +4739,7 @@ Vicisitud:
     difficulty: 7
     cost: { blood: 1 }
     action: main
+    combat: { perSuccess: { wounds: l } }
     effect: 1 éxito = 1 letal
   - name: Despertar la forma zulo
     bookText: |-

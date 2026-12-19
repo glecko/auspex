@@ -1,7 +1,8 @@
 import type { HealthLevel, Wound } from './health'
 
 export type FormKey = number | string
-export type CreatureKind = 'cainita' | 'mortal' | 'garou' | 'otro'
+export const CREATURE_KINDS = ['cainita', 'mortal', 'garou', 'otro'] as const
+export type CreatureKind = (typeof CREATURE_KINDS)[number]
 
 /** What using a power takes: the main action of the turn, the additional one, nothing because it is always on, nothing even out of turn, or several turns. */
 export const POWER_ACTIONS = ['main', 'additional', 'passive', 'reflex', 'ritual'] as const
@@ -22,6 +23,7 @@ export interface Power {
   action?: PowerAction
   /** Of a weapon: the turns that go by, reloading or taking aim, between one attack and the next. */
   reload?: number
+  combat?: PowerCombat
   effect: string
 }
 
@@ -31,6 +33,56 @@ export type PowerDamage = {
   bonus?: number
   /** Points of armour it ignores. */
   penetration?: number
+}
+
+/** What a power takes from its victim, for working out fights. Dice and blood are written as what they change, such as -1. */
+export type PowerToll = {
+  wounds?: Wound
+  /** How many wounds, 1 if missing. A list gives one for each score of the discipline. */
+  amount?: number | number[]
+  /** Dice of every roll. */
+  dice?: number
+  /** Dice of the rolls with a physical attribute. */
+  physicalDice?: number
+  blood?: number
+  /** Blood that goes from the victim to whoever uses the power. */
+  stolenBlood?: number
+  /** Turns without the dice, added to those of the power. */
+  turns?: number
+  /** Turns in which the victim does nothing for their own side: controlled, paralysed or running away. */
+  lostTurns?: number
+}
+
+/** How the roll of the victim works: one success avoids it all, each takes one from those of the power, or one ends it, rolling every lost turn. */
+export const RESIST_ROLLS = ['once', 'opposed', 'eachTurn'] as const
+
+export type PowerResist = {
+  traits: string[]
+  /** In words, such as "Intimidación + 3", the traits are those of whoever uses the power. */
+  difficulty: number | string
+  /** Missing for "once". */
+  roll?: (typeof RESIST_ROLLS)[number]
+  /** What the roll costs the victim. */
+  cost?: Record<string, number>
+}
+
+export type PowerCombat = {
+  /** Once for each success… */
+  perSuccess?: PowerToll
+  /** …and once however many there are. */
+  onSuccess?: PowerToll
+  /** Turns lost with one success, with two… and, with more than the list has, the last of them. */
+  bySuccesses?: { lostTurns: number[] }
+  /** Successes beyond this one add nothing. */
+  max?: number
+  /** The wounds, the lost dice and the lost turns, not the blood or how long the dice are lost, are multiplied by this for each kind of victim, rounding down. */
+  multipliers?: Partial<Record<CreatureKind, number>>
+  /** Difficulty of absorbing the wounds, with a list giving one for each score of the discipline, or "none" if nothing does. */
+  soak?: number | number[] | 'none'
+  /** Turns that the lost dice last. 99 for the whole fight. */
+  turns?: number
+  /** What the victim can roll to avoid it. */
+  resist?: PowerResist
 }
 
 export const WEAPON_KINDS = ['brawl', 'melee', 'distance', 'thrown'] as const

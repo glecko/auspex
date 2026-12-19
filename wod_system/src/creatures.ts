@@ -135,9 +135,10 @@ export function ownPower(p: Power): OwnedPower {
   const entry = namedPowerReference(p.name)
   if (!entry) return p
   const action = p.action ?? entry.power.action
-  const known = { ...entry.power, action, discipline: entry.kind === 'discipline' ? entry.group : undefined, reference: entry.key }
+  const combat = p.combat ?? entry.power.combat
+  const known = { ...entry.power, action, combat, discipline: entry.kind === 'discipline' ? entry.group : undefined, reference: entry.key }
   if (!p.traits && p.dice === undefined && !p.damage && !p.effect) return known
-  return known.form ? { ...known, ...p, cost: p.cost ?? known.cost, action, reference: entry.key } : { ...p, action, reference: entry.key }
+  return known.form ? { ...known, ...p, cost: p.cost ?? known.cost, action, combat, reference: entry.key } : { ...p, action, combat, discipline: known.discipline, reference: entry.key }
 }
 
 /** What is written in the character's file, and whatever their disciplines give. */
