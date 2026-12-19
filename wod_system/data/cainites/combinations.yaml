@@ -1,0 +1,282 @@
+# V20 Edad Oscura, chapter five.
+# Prerequisites are informational; acquisition is always manual.
+# Optional fields: effect (short play aid), bookText (full passage).
+powers:
+  - name: Agonía Simpática
+    action: reflex
+    bookText: |-
+      **Fortaleza 4, Quimerismo 2.**
+
+      Éste es uno de los primeros Poderes desarrollados por los Ravnos que les permite tener éxito en el combate incluso contra oponentes más competentes. Como el nombre sugiere, Agonía Simpática posibilita a un vampiro desplazar su dolor a sus enemigos, permitiéndole seguir luchando a pesar de sufrir terribles heridas.
+
+      **Sistema:** El jugador gasta de forma refleja un punto de Sangre y tira Manipulación + Intimidación (dificultad igual a la Percepción o el Autocontrol del objetivo, lo que sea mayor). Cada éxito permite al Ravnos ignorar las penalizaciones por heridas asociadas con un nivel de Salud de daño e inflige una herida fantasma a su objetivo. Las penalizaciones se asignan en base a la suma del daño real y fantasma de la víctima, incluso para poner a una víctima en Letargo. Este Poder sólo puede afectar a un objetivo a la vez, y no sana ni inflige heridas reales. El Poder dura una escena, aunque el Ravnos puede cancelar su uso en cualquier momento y reinvocarlo contra un nuevo objetivo.
+
+      **Coste de Experiencia:** 28.
+    requires: [Fortaleza 4, Quimerismo 2]
+  - name: Arsenal de Carne y Hueso
+    action: main
+    bookText: |-
+      **Protean 2, Vicisitud 3.**
+
+      El vampiro puede crear feroces armas con su piel y sus huesos. Puede crear cuchillas, espinas y otras armas toscas de forma instantánea que surgen de su carne. Con tiempo, puede crear armas más ornadas y precisas. La aplicación de Protean hace que arrasen al enemigo con facilidad.
+
+      **Sistema:** Este Poder cuesta dos puntos de Sangre por arma. Hacer armas más grandes (cualquier cosa que normalmente requeriría empuñarla con ambas manos) cuesta 4 puntos de Sangre. Tira Destreza + Artesanía Corporal a dificultad 7. Las armas creadas mediante Arsenal de Carne y Hueso causan daño agravado.
+
+      **Coste de Experiencia:** 21.
+    requires: [Protean 2, Vicisitud 3]
+  - name: Aura de Rabia Maldita
+    action: main
+    bookText: |-
+      **Animalismo 3, Presencia 2.**
+
+      Los practicantes del Camino de la Bestia desarrollaron este Poder que permite al vampiro dejar exudar a su Bestia hacia el mundo que la rodea, inspirando tanto rabia y furia como sus cruentos Frenesíes en todos a su alrededor.
+
+      **Sistema:** Gasta un punto de Sangre y tira Carisma + Intimidación a dificultad 7. Las dificultades de Autocontrol e Instinto para resistir el Frenesí aumentan en 1 por cada éxito durante el resto de la escena. Este Poder afecta a todos los vampiros en el campo visual del personaje. Sigue afectando durante toda la noche a los vampiros que abandonen la presencia del Cainita. Los mortales se ven afectados en menor grado y deben hacer tiradas de Autocontrol para resistir acciones violentas e impulsivas.
+
+      **Coste de Experiencia:** 21.
+    requires: [Animalismo 3, Presencia 2]
+  - name: Aura de Verdad Ineludible
+    action: main
+    bookText: |-
+      **Dominación 4, Presencia 4.**
+
+      Con este Poder, quienes están en presencia del vampiro sólo pueden decir la verdad. La presencia del vampiro queda definida por aquellos personajes a quienes el vampiro puede oír; por esta razón, Auspex añade otra dimensión a la utilidad del Poder. Los personajes que traten de mentir descubren que son incapaces de hablar. La verdad para este Poder depende de quien habla; un personaje puede dar información falsa que él crea cierta, pero no puede engañar al oyente. El Poder es bastante obvio en sus efectos y un personaje puede optar por abandonar la presencia del vampiro.
+
+      **Sistema:** Tira Carisma + Liderazgo con una dificultad igual a la mayor cantidad de puntos temporales de Fuerza de Voluntad de entre todos los objetivos. Usa la tabla siguiente para los resultados. Un personaje con cinco éxitos rompe el límite de rango; un personaje que abandone la presencia del vampiro sólo puede decir la verdad durante toda la noche, sin importar adónde vaya.
+
+      | Éxitos | Efecto |
+      | --- | --- |
+      | 1 éxito | La siguiente afirmación hecha por los afectados debe ser verdad. |
+      | 2 éxitos | Durante el siguiente minuto, los afectados sólo pueden decir la verdad. |
+      | 3 éxitos | Durante diez minutos, los afectados sólo pueden decir la verdad. |
+      | 4 éxitos | Durante el resto de la escena, los afectados sólo pueden decir la verdad. |
+      | 5 éxitos | Durante el resto de la noche, los afectados sólo pueden decir la verdad. |
+
+      **Coste de Experiencia:** 28.
+    requires: [Dominación 4, Presencia 4]
+  - name: Brillo de Mentiras
+    action: passive
+    bookText: |-
+      **Auspex 2, Valeren 1.**
+
+      El tercer ojo se abre y entonces se entorna para un detallado escrutinio. El ojo del Salubri comienza a discernir entre verdad y engaño con la facilidad de la luz diseminada por un cristal. Las mentiras se vuelven obvias a la mirada del tercer ojo, permitiendo que un Salubri perceptivo las juzgue con facilidad.
+
+      **Sistema:** Cualquier mentira dicha en presencia del Salubri debe superar una tirada de Manipulación + Subterfugio a dificultad 8 contra Percepción + Empatía a dificultad 6. Superarla significa que el objetivo aún miente, pero el Salubri reconoce el engaño. Sin embargo, no puede reconocer los engaños más sutiles como las omisiones o las medias verdades.
+
+      **Coste de Experiencia:** 14.
+    requires: [Auspex 2, Valeren 1]
+  - name: Creación Efímera
+    action: main
+    bookText: |-
+      **Fortaleza 3, Quimerismo 5.**
+
+      Con este Poder, un Ravnos puede dar peso y sustancia a sus ilusiones, haciéndolas funcionalmente reales. No creer no es más efectivo que tratar de ignorar la realidad, aunque las ilusiones se desvanecen al amanecer. Este Poder suele usarse para crear armas o artefactos preciados para engañar a los necios.
+
+      **Sistema:** El jugador gasta 3 puntos de Sangre, un punto temporal de Fuerza de Voluntad y tira Fuerza de Voluntad a dificultad 7. Si tiene éxito, la ilusión del vampiro aparece en sus manos, sólida y real como cualquier objeto normal. Los objetos creados no pueden ser más altos que el vampiro que los cree y deben ser inanimados. Pueden tener partes móviles, pero los objetos complicados son mucho más difíciles de crear y requieren una tirada de Inteligencia + Artesanía (a discreción del Narrador). El objeto es funcionalmente real y no puede ser puesto en duda, pero cualquiera con Auspex o una magia similar mayor que la puntuación de Quimerismo del vampiro puede gastar un punto temporal de Fuerza de Voluntad para ver a través de la ilusión e ignorar sus efectos. Por lo demás, el objeto permanece intacto hasta que se destruye de forma normal o hasta que llega el amanecer, momento en el que se desvanece.
+
+      **Coste de Experiencia:** 35.
+    requires: [Fortaleza 3, Quimerismo 5]
+  - name: En Retrospectiva
+    action: additional
+    bookText: |-
+      **Auspex 3, Temporis 1.**
+
+      En Retrospectiva confiere al vampiro la habilidad de transportar su psique atrás en el tiempo para rastrear la historia de un objeto o ser al que toque, revelando todos los detalles a la vez, como un torrente de información.
+
+      **Sistema:** El jugador toca al objetivo que tira Percepción + Consciencia (dificultad 8, +1 por siglo de edad, cada punto de Temporis que posea reduce la dificultad en 1, mínimo 4). Los fallos se vuelven a tirar como daño contundente, dando como resultado una sobrecarga de información que se estrella contra la mente del vampiro como un fragmentado batiburrillo. El vampiro puede negar un fallo por éxito obtenido en la tirada, a expensas de que dicho éxito proporcione información discernible del objetivo. Cada éxito concede al personaje la habilidad de revisar la información y extraer un hecho relevante del objetivo a partir de su historia (a discreción del Narrador), antes de que el conocimiento se desvanezca y el vampiro vuelva a su propia corriente temporal. Los ejemplos incluyen ver a un Cainita concreto sosteniendo el objeto, aprender determinadas actividades de un vampiro en días o siglos pasados, y descubrir conocimiento de libros destruidos (o incluso borradores tempranos de los mismos) cuando se sujeta la pluma con la que se escribieron.
+
+      Aunque En Retrospectiva puede ofrecer datos sobre la historia de un objeto u objetivo, no imparte ningún significado emocional que pueda tener asociado o que pueda sentir durante su viaje. El tremendo volumen de información recibido impide cualquier oportunidad de que el Cainita intente una tirada de Empatía; puede ser testigo de que ocurrió un asesinato, pero no podría determinar si fue un crimen pasional o a sangre fría.
+
+      Normalmente, cualquier intento de mirar en el futuro de un objetivo revela un infinito y fragmentado tapiz de posibilidades imposible de surcar para el personaje. Sin embargo, para los objetos o seres con destinos fuertes o distintivos, todos los patrones terminan por unirse en un único y distinguible punto que es claramente visible para el personaje.
+
+      **Coste de Experiencia:** 10.
+    requires: [Auspex 3, Temporis 1]
+  - name: Escudo Sagrado de Vicente de las Navas de Tolosa
+    action: main
+    bookText: |-
+      **Fortaleza 1, Obtenebración 2.**
+
+      Vicente de las Navas de Tolosa es un Lasombra que lucha contra lo Infernal. En sus búsquedas, ha desarrollado esta combinación de Obtenebración y Fortaleza como ayuda para protegerse contra las fuerzas impías del mundo. Gasta un punto temporal de Fuerza de Voluntad y un punto de Sangre para activar este Poder durante una noche. Los demonios y los personajes en Caminos realmente blasfemos e impíos son casi incapaces de actuar de forma directa contra el vampiro. Cualquier acción con menos éxitos que la Obtenebración de tu personaje falla automáticamente. Además, la dificultad más baja posible para cualquiera de dichas acciones contra tu personaje es su puntuación de Camino.
+
+      **Coste de Experiencia:** 7.
+    requires: [Fortaleza 1, Obtenebración 2]
+  - name: Forma Sawafi
+    action: main
+    bookText: |-
+      **Protean 3, Serpentis 5.**
+
+      Este ancestral truco Setita permite al vampiro convertirse en una violenta tormenta de arena. Gasta un punto de Sangre y la transformación tarda en completarse tres turnos. Puntos adicionales pueden reducir ese tiempo a razón de punto por turno. La tormenta de arena abarca entre un metro y cinco de diámetro, a elección del personaje. Esto puede ajustarse con un turno de concentración. Además, puede dejar la arena inactiva de forma refleja. Se mueve a su velocidad normal. No puede sufrir daño físico. Sufre daño normal de la luz del Sol, pero un nivel de daño menos por turno del fuego. Cualquiera dentro de la tormenta de arena sufre una penalización de –2 en todas sus tiradas basadas en Percepción, ya que la arena sacude sus sentidos. Igualmente, el vampiro puede dividir sus puntos de Protean y Serpentis como puntos de daño contundente como desee entre quienes estén dentro de la tormenta.
+
+      **Coste de Experiencia:** 15.
+    requires: [Protean 3, Serpentis 5]
+  - name: Honor de Comneno
+    action: main
+    bookText: |-
+      **Fortaleza 3, Hechicería Koldúnica 2.**
+
+      Esta combinación proviene de un caballero koldúnico llamado Nicholas Comneno. Le permite mantener la fuerza de su espíritu sin importar lo que le asalte. Activar este Poder requiere que el vampiro escarifique un glifo koldúnico en su piel, lo que le causa un nivel de daño letal. Mientras el glifo persista, cualquier tirada de Convicción o Instinto que deba hacer para resistir apartarse de su Camino gana +1 dado y –1 de dificultad. Sólo puede tener activo un uso de este Poder a la vez.
+
+      **Coste de Experiencia:** 5.
+    requires: [Fortaleza 3, Hechicería Koldúnica 2]
+  - name: La Larga Marcha
+    action: additional
+    bookText: |-
+      **Celeridad 2, Fortaleza 2.**
+
+      En el Oscuro Mundo Medieval, el Clan Assamita hace largas y extensas caminatas a lo largo de vastos terrenos de campos, bosques y montañas. La mayoría de los Cainitas serían víctimas de los elementos, los Lupinos u otras cosas más oscuras. Sin embargo, los Assamitas han desarrollado La Larga Marcha para estos viajes. Les permite viajar rápidamente durante largos períodos.
+
+      **Sistema:** La Larga Marcha puede usarse en cualquier momento que el personaje esté realizando un largo viaje.
+
+      Sus beneficios terminan cada vez que el personaje deba realizar acciones inesperadas y discordantes, como un combate. Para activar La Larga Marcha, el personaje gasta un punto de Sangre. Durante la siguiente hora multiplica toda la velocidad de carrera del personaje por sus puntos de Celeridad más uno. Viaja a esa velocidad toda una hora. En una noche concreta, sólo puede usar La Larga Marcha durante tantas horas como su Fortaleza.
+
+      **Coste de Experiencia:** 14.
+    requires: [Celeridad 2, Fortaleza 2]
+  - name: Mano del Maestro Artesano
+    action: main
+    bookText: |-
+      **Auspex 1, Celeridad 1.**
+
+      Los Toreador desarrollaron este don para crear arte con sorprendente velocidad y precisión. El vampiro se mueve con una presteza inhumana con total uso de su habilidad. Esto crea objetos complejos en momentos.
+
+      **Sistema:** Gasta un punto de Sangre. El vampiro puede crear lo que un humano haría en una hora en el curso de un turno de un minuto. Con múltiples puntos de Sangre, puede crear enormes instalaciones de arte o incluso una casa en una hora. Alternativamente, puede usar un punto de Sangre para crear lo que llevaría un minuto en un turno de tres segundos. Esto permite al vampiro crear trampas complejas sobre la marcha.
+
+      **Coste de Experiencia:** 7.
+    requires: [Auspex 1, Celeridad 1]
+  - name: Maldición de Pesadillas
+    action: main
+    bookText: |-
+      **Auspex 4, Quimerismo 5.**
+
+      Este Poder fue desarrollado como medio de castigo para aquéllos que merecían un destino peor que la muerte. El Ravnos crea una imagen del mayor miedo de la víctima, disponiéndolo para que lo acose día y noche. Sólo la víctima puede percibir su pesadilla, pero para ella parece muy real y sólida.
+
+      **Sistema:** El jugador gasta un punto temporal de Fuerza de Voluntad y tira Percepción + Intimidación a una dificultad igual a los puntos temporales actuales de Fuerza de Voluntad del objetivo. La ilusión está activa tantas noches como éxitos obtenidos. El Ravnos debe concentrarse todo un turno para extraer de la mente de la víctima su mayor miedo y darle vida. Debe poder ver a la víctima para usar este Poder, aunque puede asumir una penalización de +2 para usarlo sobre alguien en un radio de 1,5 kilómetros (1 milla) siempre que tenga acceso a un objeto personal suyo. Si su prevista víctima está a más de esa distancia, el Poder no tiene efecto. El jugador puede escoger extender la duración de la maldición gastando Sangre al usar el poder; cada punto añade toda una noche a la maldición. La ilusión desaparece al salir el Sol al final de la última noche.
+
+      Mientras sea acosada por estas visiones de pesadilla, la víctima sufre los efectos de los Defectos Embrujado y Pesadillas; ver Méritos y Defectos, pág. 419.
+
+      **Coste de Experiencia:** 35.
+    requires: [Auspex 4, Quimerismo 5]
+  - name: Ojo del Despiadado Cielo
+    action: main
+    bookText: |-
+      **Auspex 4, Valeren (Guerrero) 4.**
+
+      El tercer ojo del Salubri se abre de forma imposible, ardiendo con un dorado incandescente. El orbe es un reflejo de la virtud interior del Salubri, pero se manifiesta como el Sol en su cénit, iluminando el área y abrasando la carne no-muerta.
+
+      **Sistema:** El vampiro mira en la dirección general que desee iluminar con el Poder, mientras gasta un punto de Sangre y otro temporal de Fuerza de Voluntad (por turno). Entonces tira Conciencia a dificultad 6. Superarla provoca que el tercer ojo del Cainita se abra y brille, arrojando una luminosidad como la luz del Sol directo que inflige daño por turno a todos los vampiros en su línea visual al exponerse a ella. Dado que la luz de este Poder se emite como un resplandor en lugar de como un rayo, no puede discriminar entre amigos y enemigos. El Salubri no es inmune a esta luz y sufre tres dados de daño letal cada turno, que puede absorber de forma normal. Cualquiera de tales heridas que sufra se manifiesta como lágrimas de Sangre que se derraman desde el tercer ojo. Sólo los Cainitas que se adscriben a la Virtud Conciencia pueden beneficiarse de este Poder.
+
+      **Coste de Experiencia:** 28.
+    requires: [Auspex 4, Valeren (Guerrero) 4]
+  - name: Pájaro en la Oreja
+    cost: { blood: 1 }
+    action: main
+    effect: Un pájaro ilusorio busca a alguien y le da un mensaje con su voz
+    bookText: |-
+      **Animalismo 2, Quimerismo 2.**
+
+      Los Ravnos desarrollaron este Poder para poder comunicarse mejor entre jati distantes. El vampiro imbuye un mensaje en un animal pequeño que lo lleva a su previsto receptor, transmitiéndolo con la propia voz del vampiro.
+
+      **Sistema:** El jugador gasta un punto temporal de Fuerza de Voluntad y tira Manipulación + Subterfugio a dificultad 7 para imbuir el mensaje en un animal pequeño. El animal puede ser cualquier criatura, pero si debe viajar a grandes distancias, lo mejor es un pájaro. El Ravnos le dice al animal el mensaje que quiere transmitir y con él le ordena que lo entregue a su previsto receptor. El vampiro debe tener en mente una imagen clara de a quién debe encontrar el animal. Cuando éste llegue a su destino, el mensaje es entregado como el vampiro lo dijo, la ilusión de su voz emana del animal.
+
+      Una vez se usa el Poder, el animal tiene tantos días para encontrar al receptor designado y entregar el mensaje como éxitos obtenidos; de otra forma, la compulsión desaparece y el mensaje se pierde.
+
+      **Coste de Experiencia:** 14.
+    customRules: |-
+      Cuesta 1 punto de Sangre en lugar de 1 de Fuerza de Voluntad, dado que hemos reemplazado la Fuerza de Voluntad temporal por Resolución.
+    requires: [Animalismo 2, Quimerismo 2]
+  - name: Resistencia Penitente
+    action: reflex
+    bookText: |-
+      **Fortaleza 4, Valeren (Sanador) 4.**
+
+      La maldición solar de Uriel no puede dañar la promesa de redención de Rafael. Al ser su pureza conocida por todos, los Salubri pueden andar brevemente bajo el Sol sin miedo; la luz solar abrasa su Maldición y no su piel.
+
+      **Sistema:** El vampiro puede gastar de forma refleja un punto de Sangre cada vez que se vea expuesto a la luz del Sol. Hasta que el vampiro agote su reserva de Sangre, no necesita hacer tiradas de Rötschreck. Se hacen tiradas para tal daño, en lugar de aplicarlo como éxitos automáticos, y se resiste de forma normal únicamente con Fortaleza. Cada nivel de heridas consume un punto de la Vitae del Cainita en lugar de causarle heridas reales; una vez que el vampiro se queda sin Sangre, sufre daño de forma normal y debe enfrentarse al Frenesí. Sólo los Cainitas que se adscriben a las Virtudes Conciencia y Autocontrol pueden beneficiarse de este Poder.
+
+      **Coste de Experiencia:** 28.
+    requires: [Fortaleza 4, Valeren (Sanador) 4]
+  - name: Resurrección del Santo Cubierto de Sangre
+    action: ritual
+    bookText: |-
+      **Auspex 5, Fortaleza 3, Valeren (Sanador) 9.**
+
+      Un vampiro llamado Daniel, el Santo Cubierto de Sangre, creó esta legendaria habilidad sólo disponible para unos pocos entre la Progenie de Saulot. Permite al vampiro llamar de vuelta a los muertos mientras aún quede parte de sus restos terrenos. Requiere diez puntos de Sangre, la cual se derrama sobre los restos. Tira el Camino de tu personaje a dificultad 9. Un éxito traerá de vuelta un cadáver completo durante una noche. Dos regenerarán por completo los restos y lo traerán de vuelta un mes. Tres hacen la resurrección completa y permanente. Sin embargo, el vampiro que usa este Poder pierde un punto permanente de Camino. Esto disminuye su capacidad de incrementar su Camino. Por ejemplo, un Salubri que haya usado este Poder tres veces sólo puede llegar a tener 7 puntos de Camino.
+
+      **Coste de Experiencia:** 35.
+    requires: [Auspex 5, Fortaleza 3, Valeren (Sanador) 9]
+  - name: Retener la Sangre Ágil
+    action: passive
+    bookText: |-
+      **Celeridad 3, Extinción (Cruscitus) 2.**
+
+      Los Guerreros Assamitas que han alcanzado cierto dominio sobre Celeridad y Extinción Cruscitus han aprendido cómo perfeccionar su Sangre por medios más eficientes. Con este Poder, el vampiro recupera la Sangre gastada para activar Celeridad.
+
+      **Sistema:** Cualquier Sangre usada para adquirir acciones adicionales mediante Celeridad vuelve a la reserva de Sangre del vampiro como si nunca se hubiera usado a un ritmo de punto por minuto. Una vez aprendido, se considera que este Poder está siempre activo.
+
+      **Coste de Experiencia:** 21.
+    requires: [Celeridad 3, Extinción (Cruscitus) 2]
+    effect: La sangre gastada en Celeridad vuelve al turno siguiente
+  - name: Rostro de Amor Verdadero
+    action: main
+    bookText: |-
+      **Ofuscación 3, Presencia 3.**
+
+      Rostro de Amor Verdadero mezcla Ofuscación y Presencia de una forma extraña: el vampiro toma la apariencia del amor verdadero de una víctima. Aunque útil en muchas formas, el vampiro no necesita saber qué aspecto tiene; incluso si puede creer saber cuál es el verdadero amor de su víctima, podría estar equivocado y no ver la máscara en sí mismo.
+
+      **Sistema:** Tira Carisma + Empatía a dificultad 6; el vampiro debe haberse encontrado con la víctima en cuestión. El éxito hace que el vampiro parezca el amor verdadero de la víctima para todos los presentes durante el resto de la escena. Esta habilidad no concede conocimientos sobre el amor verdadero; el vampiro podría tener que emplear Subterfugio, Interpretación, Empatía u otras habilidades para mantener la charada.
+
+      **Coste de Experiencia:** 21.
+    requires: [Ofuscación 3, Presencia 3]
+  - name: Ruptura de Memoria
+    action: main
+    bookText: |-
+      **Ofuscación 2, Presencia 2.**
+
+      Este don favorecido por los Baali y los Setitas fuerza a una única víctima a olvidar la presencia de un vampiro durante una única escena o evento aislado. Una vez que el vampiro activa Ruptura de Memoria es como si nunca hubiera estado allí. La víctima niega cualquier evidencia de lo contrario.
+
+      **Sistema:** Aunque Ruptura de Memoria sólo afecta a una única víctima, puede activarse múltiples veces para afectar a múltiples víctimas. Gasta un punto de Sangre y tira Manipulación + Subterfugio a una dificultad igual a los puntos temporales actuales de Fuerza de Voluntad de la víctima. Si supera la tirada, los recuerdos de ésta desplazan al vampiro, diciendo que nunca estuvo ahí. Los personajes con más puntos permanentes de Fuerza de Voluntad que la Ofuscación del Cainita pueden terminar por recordar la presencia del vampiro si se le presentan evidencias claras de su presencia. Las aplicaciones creativas de Auspex, Dominación u otras Disciplinas pueden desenterrar los recuerdos reprimidos.
+
+      **Coste de Experiencia:** 14.
+    requires: [Ofuscación 2, Presencia 2]
+  - name: Sangre Apócrifa
+    action: ritual
+    cost: { blood: 1 }
+    bookText: |-
+      **Auspex 1, Ofuscación 1.**
+
+      Los Nosferatu tratan con secretos tan oscuros que no pueden arriesgarse a que haya filtraciones. Con este fin, crearon Sangre Apócrifa, que les permite comunicarse de forma secreta mediante mensajes en su Sangre. La comunicación puede ocurrir en persona, al probar la Sangre codificada. Normalmente, esto se hace mediante viales de Sangre o a través de un beso sangriento. Alternativamente, el vampiro puede infundir una porción significativa de su Sangre en un mensaje escrito o dibujado, el cual porta un significado alternativo.
+
+      La mayoría de Nosferatu codifica aún más estos mensajes, para que incluso un vampiro que detecte el Poder aún deba decodificar el saber que contiene. Un mensaje codificado puede ser bastante detallado; un único uso de este Poder puede equivaler a una hoja escrita. Algunos Nosferatu mantienen madrigueras y catacumbas enteras llenas de bibliotecas codificadas cuyos libros de origen hace mucho que desaparecieron.
+
+      **Sistema:** Gasta un punto de Sangre para que el personaje recupere o entienda el mensaje. En la comunicación en directo y en persona no es necesaria ninguna tirada. Para los mensajes incrustados, un solo punto de Sangre permite que el mensaje dure una noche; dos, que dure una semana; tres, un mes; cuatro, un año y cinco de forma indefinida. Un personaje que tiene conocimiento de una misiva oculta puede tirar Percepción + Ocultismo a dificultad 7 para sentir el mensaje.
+
+      **Coste de Experiencia:** 7.
+    requires: [Auspex 1, Ofuscación 1]
+  - name: Transfiguración de la Bestia
+    action: ritual
+    bookText: |-
+      **Valeren 5, Vicisitud 3.**
+
+      Una Salubri Sanador zoroástrica llamada Kairam Ahmed Hamdan desarrolló este Poder junto con la Vojvotkinja [N.d.T.: Duquesa en serbo-croata] Tzimisce Livia Yorke. Sus esfuerzos permiten al vampiro reestructurar por igual el cuerpo y el alma de una criatura.
+
+      Gasta un punto de Fuerza de Voluntad, una hora y tres puntos de Sangre para activar este Poder. Tira Manipulación + Empatía a una dificultad igual al Camino o Fuerza de Voluntad del objetivo, sea cual sea mayor. Los éxitos actúan de forma idéntica a los tres primeros Poderes de Vicisitud. Adicionalmente, cada éxito permite al personaje incrementar o reducir el Camino o las Virtudes de la víctima en un punto. Si lleva a 0 el Camino de un personaje, los éxitos adicionales pueden introducirlo en un nuevo Camino siempre que también haya reducido las Virtudes necesarias. Si esto incrementase el Camino o las Virtudes de un personaje por encima de sus puntuaciones iniciales, los puntos adicionales se desvanecen a un ritmo de uno por noche (a elección del jugador). La víctima recibe un Trastorno en el proceso, el cual sólo desaparece tras gastar tantos puntos temporales de Fuerza de Voluntad como dos veces los puntos cambiados.
+
+      Todos, salvo los Caminos más despiadados, consideran forzar a un personaje a cambiar de forma involuntaria de Camino una violación grave, ya que puede ser un destino peor que la muerte para la identidad de la víctima.
+
+      **Coste de Experiencia:** 20.
+    requires: [Valeren 5, Vicisitud 3]
+  - name: Vigilia del Guardián
+    action: main
+    bookText: |-
+      **Auspex 1, Celeridad 1, Fortaleza 1.**
+
+      Desarrollado por un Malkavian que huía de sus perseguidores, Vigilia del Guardián permite al Cainita un duradero y sobrenatural sentido del peligro. No puede ser sorprendido o emboscado por aquéllos que lo asaltarían.
+
+      **Sistema:** Gasta un punto de Sangre. Durante el resto de la noche, el personaje no puede ser emboscado o sorprendido por métodos mundanos. Cualquier intento de Sigilo no sobrenatural con él falla automáticamente. Contra Ofuscación y otras habilidades similares, compara el Auspex del Cainita de la forma que normalmente lo harías (ver pág. 195).
+
+      Si Vigilia del Guardián alerta al personaje, se asume que tiene la mayor Iniciativa en el primer turno de un combate. Tras ese primer turno debe tirar de forma normal.
+
+      Este Poder sólo protege contra la primera emboscada de esa noche. El personaje puede reactivar Vigilia del Guardián con otro punto de Sangre. Además, puede activarlo justo antes de dormir para beneficiarse de su protección durante el día.
+
+      **Coste de Experiencia:** 7.
+    requires: [Auspex 1, Celeridad 1, Fortaleza 1]
+    effect: Inmune a las emboscadas, salvo por poderes de Ofuscación

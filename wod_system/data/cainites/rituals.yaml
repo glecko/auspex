@@ -1,0 +1,511 @@
+# V20 Edad Oscura, chapter five.
+# Levels are for reference only: a character acquires each ritual by name.
+# Optional fields: effect (short play aid), bookText (full passage), action (as in disciplines.yaml, but ritual without it).
+Misticismo del Abismo:
+  - name: Ojos del Abismo
+    bookText: |-
+      Con este ritual, el místico del Abismo invoca diminutos habitantes del Abismo para que actúen como sirvientes, usándolos principalmente como espías.
+
+      **Sistema:** El vampiro apaga una pequeña llama (por ejemplo, la de una vela) con su mano desnuda, sufriendo un nivel de daño agravado. Entonces hace una tirada de Rötschreck a dificultad 4. Si lo supera, tira Inteligencia + Ocultismo a dificultad 6. Un fracaso provoca un nivel de daño agravado adicional. Con un éxito, se invoca a un diminuto elemental del Abismo que consume la llama extinguida.
+
+      La criatura permanece tantas noches como éxitos se hayan obtenido. El elemental responderá y obedecerá todas las órdenes dadas por su invocador. No puede afectar al mundo material, aunque puede comunicarse mentalmente entrando en la sombra de una persona. Cualquier no-místico que se comunique con un elemental del Abismo de esta forma debe hacer una tirada de Coraje a dificultad 6. Un fallo provoca un Trastorno temporal que dura el resto de la noche. Con un fracaso el Trastorno es permanente y sólo puede curarse mediante el uso repetido de Fuerza de Voluntad.
+
+      El elemental está siempre en forma de sombra (como en Avatar Tenebroso, ver pág. 230), puede volar 30 metros (o yardas) por turno y queda destruido instantáneamente por el fuego o la luz del Sol. Una versión de nivel 2 de este ritual: Garras del Abismo, puede invocar elementales que son corpóreos y hasta pueden atacar a enemigos.
+
+      ## GARRA DEL ABISMO
+
+      El elemental del Abismo parece parte de una masa amorfa de negra oscuridad, Puede tomar temporalmente la forma que desee, hasta el tamaño de un niño humano.
+
+      **Atributos:** Fuerza 2, Destreza 5, Resistencia 1, Carisma 1, Manipulación 3, Apariencia 0, Percepción 3, Inteligencia 2, Astucia 3.
+
+      **Habilidades:** Alerta 3, Atletismo 3, Intimidación 2, Pelea 3, Sigilo 5 (+1 mientras esté entre sombras).
+
+      **Disciplinas:** Obtenebración 3.
+
+      **Fuerza de Voluntad:** 5.
+
+      **Salud:** OK x 3, Atenuado (–2) x2, Destruido.
+    level: 1
+  - name: Rasgar el Velo
+    bookText: |-
+      Cuando uno mira al Abismo, el Abismo le devuelve la mirada. Este ritual sintoniza la visión del místico a la oscuridad al emplear la vigilante mirada de Ahrimán, aunque marca al místico para siempre.
+
+      **Sistema:** El místico usa Juego de Sombras para crear una bola de sombra en su mano y mira en sus profundidades. El jugador tira Percepción + Ocultismo a dificultad 8. Superarla da como resultado que el personaje adquiera de forma permanente el Mérito Visión Oscura. Un fallo simplemente significa que el ritual no tiene éxito y debe intentarse otra noche, mientras que un fracaso provoca que se adquiera Visión Oscura como Defecto.
+
+      Cuando un personaje usa Visión Oscura tras adquirirla con este ritual, sus ojos se vuelven completamente negros, sin reflejo alguno, ventanas al propio Abismo. Este efecto es permanente para los personajes que han obtenido Visión Oscura como resultado de fracasar en el ritual.
+    level: 1
+  - name: Subsumir la Oscuridad
+    bookText: |-
+      Usando esta habilidad, el místico consume el Abismo para acelerar la curación.
+
+      **Sistema:** El vampiro gasta todo un turno meditando en el Abismo; después, gasta un punto temporal de Fuerza de Voluntad y tira Resistencia + Ocultismo a dificultad 8, un fracaso provoca un nivel de daño agravado. Cada éxito permite al vampiro gastar un punto de Sangre para sanar dos niveles de daño letal o cuatro de daño contundente, para tal gasto se ignoran los límites de Generación.
+
+      Sin embargo, una vez que el místico lanza este ritual, el Abismo consume toda la Sangre obtenida por alimentarse hasta que recibe una cantidad de puntos de Sangre igual a la Sangre gastada para sanar. Un místico no puede usar este ritual más de una vez por noche, y no puede usarlo hasta que se haya saldado completamente su deuda con el Abismo. Además, usar este ritual marca el alma del místico. Tras usarlo, la Sangre del místico se vuelve negra y absorbe toda luz. Este efecto marca al místico como algo claramente ajeno. Cualquier mortal que vea al místico sangrar (o llorar) debe superar una tirada de Coraje a dificultad 6 o pierde un dado en todas las tiradas durante el resto de la escena.
+    level: 2
+  - name: Invocar a la Sombra Hambrienta
+    bookText: |-
+      Con este ritual, el místico invoca a una Sombra Hambrienta, un soldado del Abismo de tamaño humano. Eternamente hambrientos y fieramente independientes, tratarán de destrozar a cualquier vampiro lo bastante estúpido para invocarlos.
+
+      **Sistema:** Comenzando justo tras el ocaso, el místico pinta un círculo con su propia Sangre. Pasa horas realizando cánticos de evocación, y completa la invocación justo después de que se ponga la Luna. Al completarlo, el místico tira Inteligencia + Ocultismo a dificultad 9. La dificultad puede reducirse en 1 por cada místico adicional que ayude en el ritual, con un número máximo de participantes igual a la puntuación de Ocultismo del lanzador. Un fallo significa que el ritual no logra producir una Sombra, y un fracaso que la Sombra ataca al conjurador.
+
+      Si tiene éxito, el místico invoca a una Sombra Hambrienta. Ésta posee Fuerza, Destreza y Resistencia iguales a la puntuación del conjurador en Obtenebración, con un nivel máximo de 4. Siempre está en forma de sombra como las Garras del Abismo.
+
+      ## SOMBRA HAMBRIENTA
+
+      Las siguientes puntuaciones son iguales a la puntuación de Obtenebración del conjurador.
+
+      **Atributos:** Fuerza, Resistencia, Destreza.
+
+      **Habilidades:** Alerta, Atletismo, Intimidación, Pelea, Pelea con Armas, Sigilo.
+
+      También posee:
+
+      **Disciplinas:** Asigna un número de puntos de Disciplinas igual a la puntuación de Obtenebración del conjurador. La Sombra Hambrienta no puede poseer Disciplinas que no conozcan el conjurador o los místicos que lo asisten (si los hay).
+
+      **Fuerza de Voluntad:** 6.
+
+      **Salud:** 12.
+    level: 3
+  - name: Revelación de Baltasar
+    bookText: |-
+      Esta extraña expresión de Misticismo del Abismo proviene de la Línea de Sangre Kiasyd. Retira los velos que mantienen una mente estable y a salvo de las oscuras verdades del mundo. El ritualista encanta un pequeño objeto, normalmente una moneda. Cualquiera que la sostenga debe hacer una tirada de Fuerza de Voluntad a dificultad 9 menos su puntuación de Obtenebración. Un fallo provoca un Trastorno elegido al encantar el objeto que dura hasta que la víctima haya gastado tanta Fuerza de Voluntad como la puntuación de Obtenebración del ritualista. Además, la víctima ve Sombras Nocturnas y otras extrañas entidades por todas partes. Esto causa un +2 de dificultad en todas las tiradas de Percepción y un +2 a la dificultad de todas las tiradas de Coraje mientras el Trastorno persista.
+    level: 3
+  - name: Tercer Ojo de Rickard Argentis
+    bookText: |-
+      Este ritual invoca un misterioso tercer ojo, formado de energías abisales, que se encuentra en la frente del conjurador y le protege del daño. Se tardan diez minutos en conjurar este ritual tan próximo al ocaso como sea posible, momento en el cual el conjurador decide cuánta Sangre invertir en el ojo. En cualquier momento en el que sea emboscado o sorprendido, el ojo gastará uno de los puntos de Sangre invertidos. Cuando esto ocurre, el conjurador tiene automáticamente éxito en la tirada para reaccionar a la sorpresa, y el ojo invoca de forma refleja un Brazo de Ahrimán (ver pág. 228) contra su atacante, que puede atacar de forma inmediata. Si el jugador escoge gastar más puntos de Sangre, pueden invocarse Brazos adicionales contra otros atacantes, pero no más de uno por atacante.
+
+      Una vez se ha gastado toda la Sangre, el ojo desaparece hasta que se vuelve a conjurar.
+    level: 3
+  - name: Reflejos de Revelación Hueca
+    bookText: |-
+      Un personaje con esta habilidad mira a través de la oscuridad del Abismo para ver objetos, lugares o personas distantes.
+
+      **Sistema:** El conjurador invoca un Nocturno (ver pág. 228) y doblega su forma a su voluntad, forzándolo a contraerse en una esfera que pueda sostener con ambas manos. Para intentar esto, el conjurador tira Percepción + Ocultismo a dificultad 7. Un fracaso deja al personaje agotado por el intento: tira dos dados menos en todas las tiradas durante el resto de la escena. Con un fallo, el Nocturno se expande y actúa como normalmente lo haría. Si se tiene éxito, el Nocturno se convierte en una ventana fija a cualquier objeto, lugar o persona que el conjurador haya visto previamente. Esta ventana permanece abierta durante el resto de la escena o hasta que el objetivo se aleje de la ventana. No obstante, mantener la ventana requiere concentración; el conjurador pierde 2 dados de las reservas de dados de Alerta mientras la ventana esté activa.
+
+      Cualquier personaje con Obtenebración y con habilidades que aumentan sobrenaturalmente los sentidos, como Auspex, puede tirar Percepción + Ocultismo a dificultad 8 para detectar la atenta mirada de las sombras a su alrededor.
+    level: 4
+  - name: Susurros en la Oscuridad
+    bookText: |-
+      El Abismo existía antes de la Creación y persistirá tras su destrucción. Su memoria abarca todo lo que se conoce o se ha conocido jamás, así como misterios demasiado profundos como para que la mente humana pueda sondearlos. Enviando los propios pensamientos al Abismo, se pueden buscar respuestas a las más profundas preguntas.
+
+      **Sistema:** El conjurador invoca y contrae a un Nocturno, como en Reflejos de Revelación Hueca, hasta que cabe en la palma de su mano. Entonces focaliza sus pensamientos en una única cuestión, a la cual el Narrador asigna una puntuación de 1 a 10 basándose en la importancia o complejidad de la respuesta, siendo 1 conocimiento trivial y 10 auténticamente revelador.
+
+      Cuando esté listo, el conjurador devora al Nocturno. Una vez hecho, el vampiro cae en Letargo mientras su consciencia es catapultada al Abismo. Por cada noche que pase en Letargo, el jugador tira Inteligencia + Ocultismo a dificultad 8. Los éxitos se acumulan a lo largo de las sucesivas noches hasta que igualan la puntuación de la pregunta.
+
+      Por supuesto, tratar de contactar con los alienígenas pensamientos del Abismo puede ser peligroso. Si el místico no acumula ningún éxito en su tirada de una noche, el intervalo entre tiradas se incrementa de una noche o varias noches, y luego a semanas, y así sucesivamente. Incluso tener éxito en el ritual deja al místico alterado para siempre, ya que nunca podrá desalojar por completo de su alma la ajena hambre del Abismo. Tras usar este ritual, cuando lidie con vampiros no místicos, reduce la dificultad de todas las tiradas de Intimidación en 1 e incrementa la dificultad de todas las tiradas Sociales en 1 (2 cuando lidia con humanos). Esta penalización no es acumulativa.
+
+      Las leyendas dicen que ésta es la razón tras el custodiado sueño de Lasombra en el Castillo de las Sombras y que yace soñando con una forma de destruir la propia Creación.
+    level: 5
+  - name: En la Sima
+    bookText: |-
+      Con este ritual, el místico entra voluntariamente en el Abismo, atravesando el reino infinito de la nada para viajar a cualquier lugar en el que haya estado previamente.
+
+      **Sistema:** Como preparación, el místico gasta una hora y tres puntos de su propia Sangre pintando una puerta con glifos del Abismo. Cuando termina, tira Inteligencia + Ocultismo a dificultad 7. Con un fracaso, se abre un portal al Abismo en la puerta, pero sólo el tiempo suficiente para descargar tantas Sombras Hambrientas como 1 obtenidos en la tirada. Un fallo provoca que los glifos resplandezcan y desaparezcan sin resultado. Superar la tirada da como resultado que se abra un portal estable sin ninguna reacción negativa que permanece abierto tantos turnos como éxitos se han obtenido.
+
+      Una vez que el personaje atraviesa el portal, le dice su destino al Abismo y tira Astucia + Obtenebración a dificultad 6 para abrir un portal para salir de él. Cada intento fallido incrementa la dificultad hasta un máximo de 10. Además, el místico sufre un nivel de daño letal que no puede sanarse mientras esté dentro del portal. Cada fracaso atrae a una Sombra Hambrienta.
+
+      Los no místicos pueden entrar en un portal abierto al Abismo gastando Fuerza de Voluntad. El místico puede escoger guiarlos permaneciendo en contacto físico. De lo contrario, su dificultad para salir del Abismo es 8. Los no místicos no pueden comprender el informe caos del Abismo y sólo ven total oscuridad. Un no místico que trate de usar medios sobrenaturales para potenciar sus sentidos mientras está en el Abismo debe hacer una tirada de Fuerza de Voluntad o ganar inmediatamente un Trastorno, ya que el horrible vacío suele ser demasiado para que los no místicos lidien con él.
+
+      Cada vez que un vampiro cruza el Abismo se arriesga a una contaminación permanente. Al dejar el Abismo, cada personaje debe tirar su Fuerza de Voluntad contra una dificultad igual al número de tiradas que necesitó para salir del Abismo. Un fallo provoca que gane el Defecto Sombra Animada (ver pág. 427).
+    level: 6
+  - name: Evocación de la Mazmorra
+    bookText: |-
+      Con esta habilidad, el místico provoca que las sombras cercanas estallen y devoren a una víctima, mandándola al Abismo.
+
+      **Sistema:** El místico pasa todo un turno concentrándose antes de gastar tres puntos de Sangre y tirar Percepción + Ocultismo a dificultad 6 contra un objetivo que debe estar en su campo visual. Este ataque no puede pararse, pero puede esquivarse. Un ataque con éxito da como resultado que la víctima sea arrastrada al Abismo, donde permanece durante un número de noches igual a la puntuación de Obtenebración del conjurador, aunque el místico puede gastar un punto de Sangre para invocarlo de vuelta antes.
+
+      El Abismo es una aterradora experiencia para quien no está iniciado en sus misterios. Cualquier personaje sin ningún nivel de Misticismo del Abismo adquiere un Trastorno tras su experiencia que sólo puede curarse mediante el repetido uso de Fuerza de Voluntad. Fracasar al conjurar este ritual provoca que éste se vuelva contra el vampiro y lo arrastre al Abismo durante un número de horas igual a su puntuación de Obtenebración. Si la Fuerza de Voluntad del conjurador es menor que su puntuación de Obtenebración, adquiere un Trastorno como si fuera un no místico que ha sido objetivo de este Poder.
+
+      Existe una versión de 8 puntos de este ritual, conocida como Invocación del Abismo. Con dicho ritual, el místico pronuncia el nombre de una persona que desee llevar a él. Esa persona es arrastrada al Abismo, igual que antes, y es inmediatamente expulsada en el lugar donde está el místico, al tiempo que sufre todos los efectos anteriores por atravesar el Abismo.
+    level: 7
+  - name: Llanto que Mata la Luz
+    bookText: |-
+      Esta habilidad permite al vampiro abrir un agujero en el propio tejido de la realidad, provocando que el Abismo cubra el cielo bloqueando la Luna, las estrellas y hasta la luz del Sol. El conjurador realiza este ritual a riesgo de su propia existencia. Este ritual es raro, incluso entre los místicos del Abismo, ya que sólo se ha realizado una vez que se tenga memoria.
+
+      **Sistema:** Para aprender Llanto que Mata la Luz, el vampiro pasa todas las noches de una semana en completo y absoluto silencio, dedicando cada momento que esté despierto a meditar en su odio por la luz y la existencia material. Si en algún momento rompe su silencio, debe comenzar de nuevo. Una vez ha pasado la semana, tira Inteligencia + Ocultismo a dificultad 8. Con un fracaso, el personaje es arrastrado al Abismo durante un siglo por cada 1 obtenido. Permanece alerta y consciente, nunca cae en Letargo por falta de Sangre y gana tantos Trastornos como 1 obtenidos en la tirada.
+
+      Si supera la tirada, el místico adivina la forma de la palabra que encapsula al Abismo. Esta palabra se convierte en parte del místico y no puede discernirla ningún otro personaje mediante telepatía o cualquier otro método sobrenatural. El místico puede callarse esta palabra tanto tiempo como desee: días, años, décadas, antes de liberarla y que el Abismo oscurezca el cielo durante una hora. Durante este tiempo, todos los vampiros son inmunes al Rötschreck y no necesitan preocuparse por la luz solar, ni siquiera a mediodía. Una vez que la hora se termina, la palabra desaparece de la mente del místico y debe volverse a aprender.
+
+      Incluso cuando tiene éxito, permitir ser un conducto directo del Abismo tiene riesgos directos. Tras usar este Poder, tira un número de dados igual a la puntuación de Camino del místico a dificultad 4. Cada éxito permite que éste retenga 2 puntos de Camino si sigue el Camino del Abismo y 1 punto si no sigue el Camino del Abismo. Si el Camino del místico queda reducido a 0 de esta forma, el Abismo aniquila completamente su existencia.
+    level: 8
+  - name: Reclamación de Lord Aludian
+    bookText: |-
+      Con la mayoría de rituales de Misticismo del Abismo, un vampiro crea un pequeño agujero en la realidad, dejando temporalmente que algo primario, oscuro y desconocido atraviese el portal. Esta espectacular expresión de tenebroso dominio destroza las barreras entre los reinos de la carne y de la sombra de forma casi permanente. Esto maldice una zona para que se convierta en el centro de sombrías pesadillas de forma indefinida.
+
+      Este ritual requiere una tirada extendida de Manipulación + Ocultismo a dificultad 8. Cada tirada representa una hora y puedes hacer tantas tiradas como puntos permanentes de Fuerza de Voluntad tenga tu personaje. Se requieren cinco éxitos para reclamar cinco metros de diámetro, los cuales pueden permitir la entrada a una sombra (ver pág. 276). Los éxitos adicionales pueden gastarse para añadir cinco metros adicionales al diámetro o permitir que entre otra sombra más. Estas sombras pueden abandonar la cercanía del portal. Sin embargo, el portal sólo puede soportar un número total de intrusos según se determine en la tirada inicial. Cada vez que una sombra muere, retorna al atardecer. Las sombras son totalmente serviles con el conjurador.
+
+      El portal sólo se cierra cuando se cierra de forma voluntaria, se expone a la luz del Sol o a Fe Verdadera. Un personaje sólo puede tener uno de tales portales abierto a la vez.
+    level: 8
+Necromancia:
+  - name: Fuego Fatuo
+    bookText: |-
+      El celebrante debe encender una pequeña vela verde, dejar que se consuma (lo que lleva unos quince minutos) y con las cenizas y la cera residuales crea una pequeña esfera. Ésta se coloca entonces en la persona objetivo.
+    level: 1
+  - name: Llamada de los Muertos Hambrientos
+    bookText: |-
+      Llamada de los Muertos Hambrientos es un ritual que se usa para comunicarse a través del Manto o para hacer enloquecer a un rival. El celebrante canta y esparce un puñado de judías negras. Al final del ritual (que dura unos diez minutos), el necromante enciende una vela negra y quema un solo cabello del objetivo en su llama. El objetivo es entonces capaz de oír la voz de los muertos.
+
+      Sin embargo, tan crudo ritual produce resultados tenebrosos. A menos que el objetivo sea capaz de superar los éxitos del conjurador en una tirada de Percepción + Ocultismo a dificultad 9, las voces de los muertos serán una cacofonía de aullidos, lamentos y maldiciones. Tenga éxito o no, cualquier objetivo tiene +2 de dificultad a todas las tiradas relacionadas con la percepción auditiva y puede pensar que se está volviendo loco.
+
+      Llamada de los Muertos Hambrientos dura mientras la vela negra continúe ardiendo.
+    level: 1
+  - name: Piedra Vidente
+    bookText: |-
+      Este ritual Impundulu crea una piedra mágica que puede usarse para seguir el rastro a los amigos o enemigos del necromante, vivos o muertos. Para crear una Piedra Vidente, un necromante debe pintar el nombre de una persona con la sangre de un pájaro (la tradición germánica insiste en usar la sangre de una abubilla) sobre una piedra pulida y consagrada. El necromante debe apaciguar a los espíritus mediante un ritual como una danza, una oración o una ofrenda. Los espíritus fantasmales aparecerán entonces en la Piedra Vidente y susurrarán el paradero del objetivo en el oído del necromante.
+
+      La piedra pierde sus poderes tras un mes a menos que el necromante gaste un punto de Sangre para renovar la magia.
+    level: 1
+  - name: Visión Final
+    bookText: |-
+      Hay dos escuelas de pensamiento sobre cómo conducir el ritual de Visión Final. Los adeptos de la primera escuela lo realizan arrojando unas pocas gotas de Sangre en el ojo de un hombre muerto y rezando una breve oración por su alma. Otros conducen el ritual devorando de forma lenta y reverencial uno de los ojos del muerto. La mayoría de necromantes tienen una fuerte preferencia por un método. A pesar de cuál use el necromante, este ritual debe utilizarse sobre un cadáver con al menos un ojo intacto y lleva al menos cinco minutos.
+
+      El número de éxitos en la tirada del ritual determina la claridad de los resultados.
+
+      | Éxitos | Resultado |
+      | --- | --- |
+      | 1 éxito | Una sensación básica de la muerte del objetivo. |
+      | 2 éxitos | Una imagen clara de la muerte del objetivo y los segundos que la precedieron. |
+      | 3 éxitos | Una imagen clara, con sonido, de varios minutos anteriores a la muerte del objetivo. |
+      | 4 éxitos | Una imagen clara, con sonido, de la media hora anterior a la muerte del objetivo. |
+      | 5 éxitos | Percepción sensorial completa de la hora que precedió a la muerte del objetivo. |
+
+      Si el jugador fracasa, su personaje es asaltado con vagas y confusas visiones de su propia Muerte Definitiva, lo que provocará inmediatamente una tirada de Rötschreck (ver pág. 357).
+    level: 1
+  - name: Mano de Gloria
+    bookText: |-
+      Una Mano de Gloria es una vela creada con un propósito especial. Cuando la Mano se enciende a 50 pasos o menos de cualquier hogar, todos los residentes mortales en su interior caerán en un profundo sueño (o permanecerán dormidos incapaces de despertar).
+
+      Para crear una Mano, un necromante debe momificar en una jarra de barro con salitre y pimienta la mano izquierda de un criminal al que se ha colgado. Tras dos semanas, cubre la mano con cera hecha de sebo extraído de la grasa de un hombre condenado. Cada dedo, incluido el pulgar, puede encenderse una vez. La Mano de Gloria permanece activa mientras la vela esté encendida. Sólo la sangre o la leche pueden extinguir la vela; todos los otros medios para apagar las llamas fallarán.
+
+      Si cualquiera de los residentes de la casa permanece despierto tras encender la vela, la mano bajará un dedo por cada residente que no esté dormido. Si el jugador fracasa en la tirada, todos los dedos permanecen extendidos, pero los efectos adormecedores no tendrán lugar.
+    level: 2
+  - name: Memento Mori
+    bookText: |-
+      Este ritual atormenta a un objetivo con aterradoras visiones de su propia defunción. Para conducir el ritual, un necromante toma una pequeña prenda personal del objetivo. Podría ser una muestra de fluido corporal, pelo o hasta una posesión muy usada. El celebrante debe cavar una tumba de al menos 2 metros (6 pies) de profundidad y no menos de 1 metro (3 pies) de ancho. Puede usar medios sobrenaturales para hacerlo, como Potencia o Protean, pero debe trabajar directamente y sin ninguna otra ayuda. Cuando haya terminado de enterrar la prenda, el ritual comienza a tener efecto.
+
+      El objetivo sufre terribles e intermitentes visiones de su propia muerte durante una semana. Cada vez que el objetivo sufra una visión, debe tirar Coraje a dificultad 7. Si falla, no puede realizar ninguna otra acción aparte de encogerse de terror hasta que pasa la visión.
+    level: 2
+  - name: Negación de Antonius
+    bookText: |-
+      Un prodigio de la Sangre de Augustus Giovani, llamado Antonius Giovani, creó este retorcido ritual durante los estudios tempranos de la Línea de Sangre. Deniega la muerte a una víctima, aunque temporalmente. Sin embargo, no niega el dolor. El ritual requiere que el vampiro sacrifique temporalmente un punto permanente (no temporal) de Fuerza de Voluntad, que sólo se recupera la noche después de que decida poner fin a los efectos. Al conjurar este ritual, la víctima gana un número de niveles de Salud Incapacitado fantasma igual a los éxitos del conjurador. El personaje no puede estar Incapacitado, sólo Tullido, sin importar el daño que sufra. La víctima no puede sanar estos niveles de Salud fantasma bajo ninguna circunstancia, y si el ritual termina, cualquier herida en ellos se añade como daño agravado a su registro de Salud normal.
+    level: 2
+  - name: Ojo de Bruja
+    bookText: |-
+      Implantando un ojo encantado del cadáver de un alma sin reposo en su propia cuenca ocular, el necromante puede ganar permanentemente la habilidad Visión de Muerte (ver pág. 403). El ritual es complejo y realizarlo lleva toda una noche. A medianoche, el celebrante se saca su propio ojo y el del cadáver. Entonces coloca el ojo del cadáver en su propia cuenca ocular y su ojo en la del cadáver. La sanación vampírica tiene lugar de forma instantánea, sellando el ojo del muerto en su cuenca ocular. Sin embargo, el propio ojo no sana. Permanece inmóvil y podrido en la cara del necromante, provocando que su Apariencia disminuya en 1 cuando el ojo sea visible. Hasta un ojo recién obtenido se nublará y pudrirá en cuestión de horas. Esto incrementa la dificultad de las tiradas de Percepción que impliquen visión mundana en 1. Sin embargo, dado que el ojo ya no es una ventana al alma del necromante, el Ojo de Bruja incrementa la dificultad de todos las Disciplinas que requieran contacto visual en 1.
+
+      El Ojo de Bruja también complica la vida del vampiro a nivel sobrenatural. Cualquier fantasma cuyo cuerpo haya sido profanado por el ritual lo sabe inmediatamente y probablemente estará contrariado por las acciones del necromante. Incluso si éste completa el ritual con éxito, el fantasma mantiene una conexión sobrenatural con el Ojo de Bruja, provocando que todas las tiradas mágicas que haga contra el necromante se realicen a –1 de dificultad.
+    level: 2
+  - name: Preparar el Recipiente
+    bookText: |-
+      Este ritual funciona tanto como método para facilitar las labores de médium como elemento de negociación con los fantasmas que desean caminar por las Tierras de la Piel o como forma singular de tortura psicológica. Preparar el Recipiente convierte a un objetivo (voluntario o no) en un receptáculo adecuado para la posesión espiritual. El objetivo debe tener una capucha (como la usada con los ahorcados) sobre su cabeza durante una hora. Hasta el siguiente amanecer (sin importar si la capucha sigue en su lugar o no), cualquier fantasma o espíritu que trate de poseer al objetivo obtiene dos éxitos automáticos al hacerlo. Para más información sobre la posesión fantasmal, ver pág. 403.
+    level: 2
+  - name: Totenpass
+    bookText: |-
+      El necromante Impundulu “mata” ceremonialmente a un mortal, colocándolo en un féretro y poniendo dos monedas sobre los ojos o una tablilla inscrita sobre el pecho. El mortal puede dejar su cuerpo y viajar al Inframundo. No está totalmente separado de su cuerpo: los fantasmas y otras entidades que usen Visión de Vida o Percepción el Aura verán un cordón de plata que va desde su alma a su cuerpo aún vivo. Puede percibir el Inframundo y hablar con los fantasmas, pero no puede afectar físicamente al Inframundo.
+    level: 2
+  - name: Escudo de Tempestad
+    bookText: |-
+      Un necromante puede usar Escudo de Tempestad como una defensa de emergencia contra fantasmas hostiles. Para levantar un Escudo de Tempestad, un necromante debe gastar un turno realizando una danza ritual (Destreza + Interpretación a dificultad 6, o dificultad 7 en combate). En el siguiente turno, el celebrante se muerde el labio (sufriendo un nivel de daño contundente por punto de Sangre) y escupe en el suelo formando un círculo. El jugador hace entonces la tirada de ritual. Si la supera, ningún fantasma puede entrar en el círculo y la dificultad para todos los fantamas que tenga por objetivo de sus magias a cualquier criatura dentro del círculo aumenta en 2. El ritual dura 15 minutos o hasta que se rompe el círculo.
+    level: 3
+  - name: Estruendo de los Condenados
+    bookText: |-
+      Este ritual sella cualquier espacio contra los intentos de escuchar a escondidas tanto por medios mundanos como sobrenaturales. El necromante dibuja una línea de cenizas continua en el suelo. Mientras ésta no se rompa, nadie fuera de la línea puede oír nada de lo que ocurra dentro. Lo único que oiría quien tratase de escuchar a escondidas serían vagos ecos del Inframundo como los descritos en Llamada de los Muertos Hambrientos (ver pág. 292). Si un oyente usa medios sobrenaturales como Auspex, puede hacer una tirada de Percepción + Ocultismo a dificultad 7 contra los éxitos obtenidos por el celebrante. Si fracasa en esta tirada, queda sordo por el resto de la noche.
+    level: 3
+  - name: Tambores de Pesadilla
+    bookText: |-
+      El reino de los sueños está muy cerca del de los muertos. Al usar Tambores de Pesadilla, un necromante Impundulu puede hacer oscuros tratos con los habitantes del Inframundo para que acosen los sueños de sus rivales hasta que enloquezcan.
+
+      Para activar este ritual, un celebrante cubre una posesión personal del objetivo con su propia Sangre. Después quema la posesión, mandando una Reliquia al Inframundo. Mientras arde, el necromante marca un ritmo constante con un tambor hecho de piel de al menos tres humanos. El tambor es inaudible para los vivos, pero para los muertos es ensordecedoramente estruendoso y llena a los fantasmas de agonía. A cambio de silencio, los fantasmas atormentan al enemigo del necromante enviándole pesadillas durante tanto tiempo como diga el vampiro. Los fantasmas más poderosos pueden negociar (aunque bajo coacción) que el necromante realice algún favor por ellos a cambio de sus servicios.
+
+      Un fracaso provoca que los fantasmas de la zona se enfurezcan por los Tambores de Pesadilla. En lugar de atormentar al objetivo del necromante atacarán directamente al conjurador o lo acosarán en sus sueños.
+    level: 3
+  - name: Bastone del Diavolo
+    bookText: |-
+      Hasta los fantasmas poderosos temen y aborrecen a un necromante con un Bastone del Diavolo, o un “Bastón del Diablo”. Crear un Bastone es una tarea complicada. El Giovani que lo fabrique debe cortar la pierna de un mortal vivo, extraer el fémur de los tejidos circundantes y sumergirlo en plomo hirviendo. Cuando se ha enfriado, inscribe en el fémur una letanía de maldiciones. Una vez que ha terminado de tallarlo, debe golpear al mortal hasta matarlo con su propio fémur.
+
+      Para activar los Poderes de un Bastón del Diablo, el portador debe gastar un punto temporal de Fuerza de Voluntad. Durante la siguiente escena, cualquier fantasma golpeado con el Bastón pierde un punto de su reserva de Pasión (ver pág. 403). Un fantasma no necesita estar manifestándose para ser golpeado con el Bastón; éste afecta a objetivos incorpóreos igual a que corpóreos. El Bastón del Diablo causa un dado adicional de daño agravado a un fantasma que actualmente esté poseyendo a un huésped corpóreo.
+
+      Los fantasmas sienten instintivamente la presencia de un Bastón del Diablo y son reacios a aproximarse a cualquiera que posea uno. Cualquier necromante que porte un Bastón del Diablo y que trate de invocar o atraer fantasmas lo hace con un +1 de dificultad, incluso si no lo está esgrimiendo durante la invocación.
+    level: 4
+  - name: Visión de San Antonio
+    bookText: |-
+      Con este ritual, el necromante puede otorgar a otros Visión del Manto (como se describe en la pág. 290) durante un número de horas igual a su Resistencia. Encanta un puñado de trigo infectado con cornezuelo (una clase común de hongo tóxico) con un ritual de una hora de duración. Por cada éxito obtenido en la tirada de ritual, puede crear tres dosis. El encantamiento elimina la toxicidad del cornezuelo, pero si fracasa, crea tres dosis de trigo altamente tóxico que infligirá ocho dados de daño letal a cualquiera que las ingiera, ya sea mortal o vampiro.
+    level: 4
+  - name: Estancia Órfica
+    bookText: |-
+      Estancia Órfica permite a un necromante proyectar su alma fuera de su cuerpo y existir de forma efectiva como un fantasma mientras dure este ritual.
+
+      Estancia Órfica requiere que el vampiro se vista con ropas fúnebres y se rodee con bienes funerarios. Se acuesta y medita desde el ocaso hasta medianoche. Tras la medianoche, queda libre de su cuerpo. Puede errar por el Inframundo e interactuar con objetos y criaturas como si fuera un fantasma durante tantas horas como éxitos obtenidos en la tirada del ritual. Cuando éste expire, retorna de forma inmediata a su cuerpo. Estancia Órfica no puede usarse para recuperar objetos del Inframundo.
+    level: 5
+  - name: Frío del Olvido
+    bookText: |-
+      El objetivo de este poderoso ritual invoca el poder del Olvido, la gran y devoradora Nada destinada a consumir el universo. Al hacerlo, el objetivo obtiene un considerable poder sobre el fuego. Para conjurar este ritual, un objetivo debe yacer desnudo sobre la tierra mientras un bloque de hielo no menor que el largo de su antebrazo se derrite en su pecho. Esto inflige tres niveles de daño contundente a los mortales. El ritual lleva doce horas menos el número de éxitos obtenidos en la tirada de ritual, y permanece activo durante tantas noches como la puntuación de Ocultismo del necromante.
+
+      Un objetivo infundido con Frío del Olvido no arde con facilidad. Sufre daño letal en lugar de agravado a causa del fuego. Supera automáticamente todas las tiradas de Rötschreck provocadas por la presencia de fuego (pero no todas las tiradas ocasionadas por otras razones, como la luz del Sol). También puede tratar de extinguir cualquier fuego en su campo de visión por mera fuerza de voluntad. Para hacer esto, el jugador tira Fuerza de Voluntad a dificultad 9. Cada éxito reduce la dificultad de absorber un fuego en 1, y un fuego con una dificultad de absorción 2 queda extinguido de forma efectiva.
+
+      Un necromante no invoca el poder del Olvido a la ligera. El Olvido deslustra el alma de cualquiera que recurra a él, provocando que aparezcan vetas negras en su aura de una forma similar (aunque no idéntica) a un vampiro que ha cometido el pecado del Amaranto. El vampiro también irradia una palpable aura de quietud y frío, y debería tratársele como si poseyera los Defectos Toque de Escarcha y Presencia Inquietante (ver pág. 426 y 427) mientras duren los efectos del ritual. Por último, la llamada del Olvido atrae a los Espectros. Con su deseo de ver todo el mundo arrojado al Vacío, pueden decidir que el necromante es un buen lugar por el que empezar.
+    level: 5
+  - name: Mano de Hombre Muerto
+    bookText: |-
+      Al realizar el ritual Mano de Hombre Muerto, un necromante Impundulu puede infligir a un rival una terrible y agotadora enfermedad. El ritual requiere una mano recién cortada y un trozo de tela blanca que haya estado en contacto con los fluidos corporales del objetivo (por ejemplo, sangre o saliva). El necromante coloca la tela doblada en el puño de la mano cortada. Después, hace una tirada estándar y gasta dos puntos de Sangre por cada punto de Resistencia y Fortaleza posea el objetivo. Si tiene éxito, el objetivo experimenta una espantosa transformación: conforme la Mano de Hombre Muerto se pudre, también lo hace el cuerpo del objetivo. Se convierte en un cadáver pútrido, infestado de larvas, ante sus propios ojos. La maldición progresa de la forma siguiente, con el objetivo perdiendo lentamente niveles de Salud de acuerdo a la siguiente tabla:
+
+      | Nivel de Salud | Tiempo hasta la siguiente pérdida |
+      | --- | --- |
+      | Magullado | 12 horas. |
+      | Lastimado | 12 horas. |
+      | Lesionado | 6 horas. |
+      | Herido | 3 horas. |
+      | Malherido | 1 hora. |
+      | Tullido | 30 minutos. |
+      | Incapacitado | 12 horas. |
+
+      Tras doce horas, los mortales Incapacitados mueren y los Cainitas Incapacitados caen en Letargo. La única forma de detener el proceso es retirar la tela de la Mano de Hombre Muerto o destruir ésta por completo.
+    level: 5
+  - name: Tesoros del Hades
+    bookText: |-
+      Este complejo y largo ritual permite a un necromante recuperar Reliquias del Inframundo. El ritual requiere que el necromante cante durante seis horas mientras quema una réplica de la Reliquia (la cual no necesita estar bien fabricada o resultar convincente). Al final del ritual, la Reliquia aparecerá en las cenizas de la réplica. Para invocar una Reliquia, el celebrante debe haberla visto antes. Este ritual no puede usarse para recuperar objetos del Inframundo que no sean Reliquias, como las espadas corta almas de los reyes fantasma.
+
+      Es improbable que pueda tomarse una Reliquia útil sin que nadie se dé cuenta. Las Reliquias son preciadas comodidades celosamente guardadas en el Inframundo, y los fantasmas tienen una sorprendente forma de rastrear los necromantes entrometidos que saquean sus tesoros.
+
+      Los objetos tomados del Inframundo permanecerán en el mundo vivo hasta la víspera de Todos los Santos, momento en el que retornan a las tierras sin Sol. Un necromante sólo puede invocar una Reliquia concreta una vez cada cien años.
+    level: 5
+Taumaturgia:
+  - name: Cifrar / Descifrar Misiva
+    bookText: |-
+      Este ritual debe realizarse de forma separada por cada página, lámina o superficie que el conjurador desee o bien descifrar o bien cifrar.
+
+      Para cifrar un documento, el conjurador lo redacta con su Sangre y menciona el nombre de la persona que desee que lo lea. Sólo el autor y la persona a la que está dirigida pueden comprender el texto. La escritura parece un simple galimatías para cualquier otro que observe la carta.
+
+      Para descifrar un documento que no esté dirigido al conjurador o para traducir un escrito en una lengua con la que no está familiarizado, el conjurador deja caer una gota de su Sangre en la página que desea comprender. Entonces medita durante 10 minutos. El jugador recibe tantos dados adicionales en una tirada para traducir, decodificar o comprender el trabajo en cuestión como éxitos tuviera al activar el ritual. Esto no cambia realmente la página a la que afecta; simplemente permite que el conjurador la lea. La dificultad para descifrar documentos codificados con este ritual es 6 + los éxitos obtenidos al activar el ritual (dificultad máxima 9).
+    level: 1
+  - name: Contrato de Sangre
+    bookText: |-
+      Este ritual crea un acuerdo irrompible entre dos o más partes que lo firmen. El contrato debe estar escrito con la sangre de quienquiera que ponga su nombre al documento. Quienes lo firman pierden permanentemente un cantidad de puntos de su reserva máxima de Sangre, que vuelven a cada individuo al completar los términos específicos que se les aplican en el contrato. Si el documento es destruido antes de completar los términos, los firmantes nunca pueden recuperar los puntos de Sangre invertidos de su reserva máxima.
+    level: 1
+  - name: Defensa del Refugio Sagrado
+    bookText: |-
+      Este ritual filtra cualquier luz solar que entre en un recinto convirtiéndola en inofensiva luz de Luna, volviendo a los Cainitas en su interior inmunes a cualquier daño o al Rötschreck que normalmente provocaría la luz del Sol. Este ritual debe conjurarse dentro de un espacio cerrado, como una única habitación o cueva. Se necesita una hora para realizarlo y dura mientras el conjurador permanezca dentro de los confines de ese espacio.
+
+      Éste es un ritual de refugio, ver Dedicar el Refugio, pág. 309.
+    level: 1
+  - name: Despertar con la Frescura de la Tarde
+    bookText: |-
+      Si ocurre cualquier circunstancia potencialmente dañina, el conjurador se despierta de inmediato, durante cualquier momento del día, dispuesto a encarar el problema. Este ritual requiere una hora de preparación durante la cual el conjurador esparce las cenizas de un gallo quemado sobre la zona donde pretende descansar inmediatamente antes de dormir durante el día. Cualquier interrupción en la ceremonia vuelve inefectivo el ritual. Si se despierta durante el día, el conjurador puede ignorar la regla que limita sus reservas de dados a su puntuación de Camino durante el resto de la escena.
+    level: 1
+  - name: Desviación de la Muerte de Madera
+    bookText: |-
+      Se requiere una hora y colocar una astilla de madera bajo la lengua del conjurador para realizar este ritual. Ya esté activo o descansando el conjurador, la primera estaca que atravesaría su corazón se desintegra en la mano del atacante, junto con la astilla. Una estaca que alguien simplemente sostenga cerca del conjurador, o que tenga guardada, no se ve afectada; la estaca debe usarse de forma activa para empalar al conjurador. Si se retira la astilla, el ritual se anula. El conjurador no puede crear múltiples astillas por adelantado.
+    level: 1
+  - name: Dominó de la Vida
+    bookText: |-
+      Durante toda una noche, el conjurador puede mostrar todos los rasgos asociados con ser un humano vivo, incluyendo comer, respirar, temperatura corporal y tono de piel. Al realizar este ritual puede incluso eludir una Debilidad de Clan o restricción de Camino que normalmente le impediría lograr estas características. Este ritual no restaura la vida de vuelta al conjurador; sólo le permite parecer vivo. Se requieren 15 minutos para conjurar Dominó de la Vida. Durante el resto de la noche, el vampiro debe portar con él un vial de sangre humana fresca para mantener el engaño.
+    level: 1
+  - name: Égida de Ambrus Kelemen
+    bookText: |-
+      Este ritual fue una Fuente de protección principal contra los Tzimisce durante la ascensión del naciente Clan. El lanzador crea una baratija, una pieza de joyería, y la lleva hasta que se gasta. La baratija contiene tantas cargas como la puntuación de Taumaturgia del vampiro. Las cargas pueden gastarse para añadir dados adicionales a cualquier tirada para detectar sorpresa o a cualquier reserva de dados de absorción contra daño contundente o letal. Un personaje sólo puede tener una Égida encantada a la vez, pero puede dársela a otro personaje.
+    level: 1
+  - name: Iluminar el Rastro de la Presa
+    bookText: |-
+      Este ritual causa que el camino que sigue el objetivo se ilumine con un resplandor sólo visible para el conjurador. Para que este ritual tenga efecto, el conjurador debe quemar un objeto pequeño, como un trozo de tela o una carta, que haya estado en posesión del objetivo durante un mínimo de 24 horas. El conjurador debe tener una imagen mental o saber el nombre de su presa. A partir de ese momento, la estela del individuo brilla con una claridad que depende del tiempo que haga que pasase por ese camino: los rastros viejos brillan vagamente, mientras que los frescos resplandecen de forma brillante. Este ritual sólo funciona si el objetivo viaja por tierra (a pie, a caballo, en carruaje, etc.). El rastro termina si el objetivo vadea un río, se sumerge en agua o si ha alcanzado el destino de su viaje.
+    level: 1
+  - name: Pureza de la Carne
+    bookText: |-
+      Este ritual purga lentamente al conjurador de todas las impurezas físicas que le sean ajenas. Suciedad, alcohol, drogas, venenos y enfermedades, las armas que empalen al vampiro, los *piercings* alojados en su carne y los tatuajes también se ven afectados. Los objetos eliminados de esta forma caen al suelo o son exudados por su piel. Pureza de la Carne no elimina encantamientos o compulsiones místicas. Se requiere una hora de tranquila meditación para activar este ritual.
+    level: 1
+  - name: Arma Ardiente
+    bookText: |-
+      Este ritual afecta sólo a armas utilizables por humanos; no afecta a peñascos o armamento de sitio. El conjurador debe cortarse la palma de la mano usando el arma (o un objeto afilado si el arma no tiene filo) infligiéndose un nivel de daño letal no absorbible; el jugador gasta tres puntos de Sangre. Si el ritual tiene éxito, el arma queda cubierta de una llama verde y fría que no provoca Rötschreck. La llama puede ocultarse cubriéndola y no prenderá otros objetos. El arma inflige daño agravado durante un número de golpes igual a los éxitos obtenidos. Quien la esgrima puede escoger que un golpe inflija daño normal o agravado, aunque el arma debe golpear a un objeto para gastar una de sus cargas. Si un arma de cuerpo a cuerpo hecha de madera e imbuida estaca a un vampiro, éste sufre un nivel de daño agravado por cada éxito que aún quede en el arma, agotando así todas sus cargas. Los misiles encantados retienen su magia un único ataque; cada éxito obtenido en la tirada de activación añade un dado adicional al daño del arma. Sólo puede activarse un Arma Ardiente por arma a la vez; deben gastarse las cargas del arma antes de que pueda realizarse el ritual de nuevo sobre ella.
+    level: 2
+  - name: Camino de la Sangre
+    bookText: |-
+      El conjurador puede rastrear el linaje del Cainita objetivo y sus Juramentos de Sangre actuales. Para realizar este ritual se requiere un punto de Sangre del objetivo y tres horas; cada éxito reduce el tiempo de realización en 15 minutos. El conjurador aprende la Generación y Clan o Línea de Sangre del objetivo, y cada éxito permite al conjurador “ver una Generación atrás”, proporcionándole una imagen mental del rostro de los ancestros del objetivo. Con tres éxitos, el conjurador descubre todas las partes con las que el objetivo mantiene un Vínculo de Sangre, ya sea como reinante o como esclavo.
+    level: 2
+  - name: Conversar con Cainita
+    bookText: |-
+      Activando este ritual, un conjurador puede unir su mente con la de otro Cainita y hablar telepáticamente con él sin importar la distancia. El conjurador debe meditar durante diez minutos frente a un objeto físico poseído alguna vez por el otro Cainita para crear la conexión. La comunicación puede mantenerse durante una escena o hasta que cualquiera de las partes la dé por finalizada.
+    level: 2
+  - name: Extinguir
+    bookText: |-
+      Este ritual permite que el conjurador apague llamas de hasta el tamaño de una pira. Para activar este ritual, el conjurador apaga con los dedos una vela (lo que provoca una tirada de Rötschreck) mientras escupe al suelo. Durante el resto de la noche, el conjurador puede pronunciar una sílaba mágica para extinguir tantos fuegos como éxitos obtuviera en la tirada de activación.
+    level: 2
+  - name: Invocar Espíritu Guardián
+    bookText: |-
+      El conjurador invoca a un espíritu con el expreso propósito de que lo proteja. El espíritu sirve al conjurador durante 24 horas y le ayuda únicamente alertándole del peligro. Aunque el espíritu no puede hablar, el conjurador suele ser sacudido (y despertado, si está durmiendo) por una sensación súbita e intuitiva cuando algo está mal. El espíritu es sólo visible para el conjurador o para aquéllos capaces de verlo mediante percepción sobrenatural, como Auspex. El espíritu sólo aparece durante momentos de peligro y mira al conjurador mientras apunta en la dirección de la amenaza.
+    level: 2
+  - name: Ponerse la Máscara de Sombras
+    bookText: |-
+      Este ritual vuelve la forma del objetivo translúcida y nebulosa al tiempo que amortigua el sonido de sus pasos. El conjurador puede incluir en el ritual a un número de objetivos igual a su puntuación de Astucia. Ponerse la Máscara de Sombras requiere cinco minutos por cada individuo que se beneficie de sus efectos. Para detectar a un sujeto bajo los efectos de este ritual, el observador debe superar una tirada de Percepción + Alerta a dificultad 5 + el Sigilo del conjurador, hasta una dificultad máxima de 9. La detección es automática si un observador tiene activado un Poder (como Auspex) suficiente para atravesar el Poder de Ofuscación Máscara de las Mil Caras. Ponerse la Máscara de Sombras dura tantas horas como los éxitos obtenidos en la tirada de activación o hasta que el conjurador lo termine de forma voluntaria.
+
+      Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág 309.
+    level: 2
+  - name: Protección
+    bookText: |-
+      Al invocar este ritual, el conjurador crea una protección que impide que intrusos indeseados entren en un lugar o toquen un objeto. Las protecciones pueden lanzarse sobre objetos o espacios cerrados, como un corredor o el rastrillo de un castillo, pero sólo puede conjurarse una protección en un objeto o espacio concretos a la vez. El ritualista pasa una hora preparando ceremonialmente la zona u objeto a proteger y después se arranca un pelo de la cabeza y lo parte por la mitad. Si supera la tirada de activación, ningún sujeto que no cumpla los requisitos mínimos especificados por el conjurador puede mover o colarse en el objeto o espacio protegidos ni siquiera levemente. Todas las protecciones están vinculadas a un único Atributo que el conjurador elige al activar el ritual. Para poder tomar un objeto protegido o entrar en una habitación protegida, un sujeto debe poseer tantos puntos o más en ese Atributo como el nivel de la Protección. Los niveles de Rasgo para las Protecciones empiezan a 2, como un ritual de nivel dos. Conjurar una Protección a mayor nivel incrementa la puntuación de Rasgo de forma proporcional al ritual conjurado. Por ejemplo, una Protección de nivel tres tiene una puntuación de Rasgo mínima de 3 vinculada a un Atributo concreto escogido por el conjurador al activarla. Nadie con una puntuación inferior a 3 en el Atributo vinculado a la Protección puede entrar en el lugar o recoger el objeto sobre los que se haya conjurado la protección. Si lo desea, el conjurador puede designar una contraseña que, cuando se pronuncia mentalmente al tocar la Protección, permite a otros sortear el requisito de un mínimo en un Atributo. La Protección dura tantas semanas como éxitos obtenidos en la tirada de activación.
+
+      A un coste de un punto temporal de Fuerza de Voluntad por intento, un sujeto al que se le haya impedido interactuar con un objeto o espacio protegidos puede tirar Fuerza de Voluntad como una acción extendida a dificultad 4 + el nivel de la Protección. Son necesarios tantos éxitos como la puntuación de Taumaturgia del conjurador para romper una Protección individual. Romper una Protección está acompañado por el sonido de un cristal al romperse, algo que el conjurador puede oír esté donde esté. Tras eso, la Protección queda anulada por completo y cualquiera puede interactuar libremente con el objeto o dentro de ese lugar.
+
+      Éste un un ritual de refugio, ver Dedicar el Refugio, pág. 309.
+    level: 2
+  - name: Remedio de la Patria
+    bookText: |-
+      El conjurador puede crear una pasta curativa mezclando un puñado de tierra de la ciudad o villa donde fue Abrazado con dos puntos de su Sangre inmortal. Puede usarse un puñado por noche para sanar una herida agravada.
+    level: 2
+  - name: Testigo de Susurros
+    bookText: |-
+      Este ritual crea un artefacto adivinatorio que puede usarse para observar enemigos y eventos desde una posición de relativa seguridad o para oír a través de grandes distancias. Este ritual requiere un alfiler de 8 centímetros (3 pulgadas), un trozo de hilo, la garra de un cuervo, tres puntos de Sangre del conjurador, un recipiente y un ojo u oreja humanos sanos (uno o el otro, pero no ambos). El conjurador cose el ojo o la oreja a la garra y después une artefacto a un recipiente que contenga su Vitae. Tras una semana, el artefacto se anima y puede situarse en cualquier lugar que el conjurador desee sondear desde lejos. La garra permite al Testigo de Susurros una movilidad limitada y la habilidad de agarrarse a cualquier superficie. Para ver u oír mediante el artefacto, el usuario se concentra durante cinco minutos y gasta un punto de Sangre. Una vez que se establece la conexión, el conjurador puede mover mentalmente y a voluntad el artefacto 30 centímetros (un pie) por turno. Durante todo el tiempo que desee el conjurador, el aparato reemplaza sus percepciones visuales o auditivas (dependiendo de si usó un ojo o una oreja al crear el artefacto): en lugar de lo que está ante él, ve u oye lo que el aparato ve u oye, pero usa su propia Percepción. Un Testigo de Susurros tiene un nivel de Salud y un punto en cada Atributo Físico. El conjurador puede desactivarlo a voluntad y puede reactivarlo en cualquier momento siguiendo los mismos pasos descritos con anterioridad. Sigue funcionando hasta que se le destruye.
+    level: 2
+  - name: Asistentes Animados
+    bookText: |-
+      Este ritual permite al intrépido conjurador animar sirvientes temporales. El ritualista se hace un corte en el brazo y derrama un punto de Sangre mientras recita ensalmos durante cinco minutos por cada 3 metros (10 pies) de espacio. Este ritual dura una noche por cada éxito obtenido y animará cualquier objeto que haya por las inmediaciones, como rocas, matraces de cristal, herramientas de disección, plumas o libros. Todos los objetos están vinculados de forma intuitiva al subconsciente del conjurador. Cualquier herramienta que éste necesite se pone a su alcance ella sola o realiza tareas menores por él, como tomar notas, limpiar, coser, triturar ingredientes en un mortero, etc. Sin embargo, estos objetos no pueden atacar físicamente o defender al conjurador.
+
+      Éste es un ritual de refugio, ver Dedicar el Refugio, pág. 309.
+    level: 3
+  - name: Astil de Sosiego Retardado
+    bookText: |-
+      La estaca para este ritual debe estar tallada en madera de serbal, cubrirse con tres puntos de Sangre del conjurador y ennegrecerse sobre un fuego de madera de roble. El ritual puede realizarse sobre otras armas empaladoras de madera, como lanzas, flechas y espadas de prácticas, siempre que estén hechas de madera de serbal. Se tardan cinco horas en activar el ritual, menos 30 minutos por cada éxito en la tirada de ritual. Los ataques con un Astil de Sosiego Retardado se ejecutan con las reglas de estacamiento normales, pero el atacante sólo necesita obtener suficientes éxitos para hacer al menos un nivel de Salud de daño, ya que el ataque no necesita tener por objetivo el corazón. Si se inflige al menos un nivel de Salud de daño tras la tirada de absorción del objetivo, la punta del astil se rompe y comienza a abrirse el camino a través de la carne de su víctima hacia su corazón. El Narrador hace una tirada extendida una vez por turno, usando la puntuación de Taumaturgia del conjurador a dificultad 9. Los éxitos representan el progreso de la punta hacia el corazón de la víctima y se añaden a los éxitos obtenidos en el ataque inicial. Cuando el astil acumula un total de 15 éxitos, la punta alcanza el corazón de la víctima, paralizando a los Cainitas y matando de forma instantánea a mortales y Ghouls. Puede hacerse un intento para eliminar quirúrgicamente la punta del astil por turno con una tirada extendida de Destreza + Medicina a dificultad 7. El cirujano debe acumular tantos éxitos como los actualmente acumulados por el astil para poder extraer la punta. Cada tirada individual de cirugía que obtenga menos de tres éxitos inflige al paciente un nivel de Salud letal no absorbible.
+
+      El astil tiene efecto tantas noches como éxitos obtenidos en la tirada de activación inicial.
+    level: 3
+  - name: Espejo de la Segunda Visión
+    bookText: |-
+      El conjurador baña un espejo ordinario (no menor de 6 centímetros o 4 pulgadas de ancho y no más de 50 centímetros o 18 pulgadas) en una pequeña cantidad de su Sangre mientras recita un conjuro ritual que tarda una hora en completarse. Después, el espejo refleja imágenes de las verdaderas formas de otras criaturas sobrenaturales: los hombres lobo aparecen en sus formas híbridas, los magos brillan con un chispeante halo, los wraiths se vuelven visibles, puede verse a los sujetos bajo el disfraz de Ofuscación, las ilusiones no arrojan ningún reflejo y a quienes poseen Fe Verdadera los envuelven nubes de luz dorada. El espejo retiene sus poderes durante tantas noches como los éxitos obtenidos en la tirada de activación inicial.
+
+      Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
+    level: 3
+  - name: Paso Incorpóreo
+    bookText: |-
+      Este ritual vuelve al conjurador totalmente inmaterial, haciéndole invulnerable a los ataques físicos y capaz de caminar a través de muros, traspasar puertas cerradas y escapar de ataduras físicas como cuerdas o esposas. Este ritual requiere seis horas de preparación y un espejo de cuerpo entero capaz de reflejar al conjurador de pies a cabeza. Al completar el ritual, el conjurador atraviesa el espejo volviéndose insustancial hasta que vuelve a atravesarlo por segunda vez o hasta el amanecer. Si se rompe el espejo mientras el conjurador aún es incorpóreo, éste se quiebra en trozos idénticos a los del espejo, destruyéndolo al instante. Mientras sea incorpóreo, el conjurador puede volar o planear a su velocidad de movimiento normal, pero no puede interactuar con el mundo físico de ninguna forma. Además, obtiene el Defecto Sin Reflejo (ver pág. 426) mientras dure el ritual. Una vez termina el ritual, el conjurador se rematerializa en cualquier lugar en el que pueda estar en ese momento, y una vez más vuelve a estar sujeto a las leyes de la naturaleza física. Hay relatos que advierten de temerarios taumaturgos que quedaron atrapados en muros o en cámaras selladas cuando el ritual terminó y no estaban prestando la debida atención al tiempo.
+    level: 3
+  - name: Vincular al Familiar
+    bookText: |-
+      Dado que el Juramento de Sangre es mucho más sencillo que la vinculación ritual (al permitir a los Cainitas transformar a mortales y bestias en Ghoul con un solo trago de Sangre), algunos taumaturgos ansían compañía más elevada. Comenzando al anochecer, el conjurador pinta un círculo de sellos con sangre humana fresca, terminando el último símbolo al dar la medianoche. El conjurador drena toda la sangre de la bestia que pretenda que hospede a su espíritu familiar y después la alimenta con su Vitae en una parodia del Abrazo mientras recita ensalmos. Si el ritual tiene éxito, un espíritu familiar es atraído por el animal y capturado dentro del círculo protector; al final termina por sucumbir a su nuevo cuerpo cuando el ritual lo funde con la bestia para restaurar toda la salud del animal. El espíritu familiar puede estar resentido por el confinamiento en un primer momento, pero puede aplacársele tratándolo bien. Un familiar es idéntico a su contrapartida animal en todos los aspectos (usa las estadísticas para el tipo de animal elegido, ver pág. 396), pero tiene las siguientes características adicionales:
+
+      - Es inmune al Juramento de Sangre, la compulsión mental o social de naturaleza sobrenatural (como Animalismo) y no puede convertírsele en Ghoul.
+      - Gana un punto adicional de Inteligencia, poseyendo aproximadamente la misma capacidad intelectual que un niño de 10 años.
+      - Puede hablar verbalmente la lengua nativa de su amo y comunicarse telepáticamente con él, sin importar la distancia que los separe.
+      - El conjurador y el familiar sienten y comparten mutuamente el dolor (aunque no el daño real).
+      - El conjurador puede gastar un punto de Sangre para adoptar las percepciones del familiar a expensa de las suyas, permitiendo que su consciencia resida en el cuerpo de la bestia y experimentando a través de los sentidos de ésta.
+      - Todos los familiares son leales como si estuvieran Vinculados por el Juramento de Sangre; por ello, mientras se les alimente adecuadamente con su dieta normal, nunca envejecerán y permanecerán perfectamente sanos. A discreción del Narrador, los conjuradores pueden incrementar la fuerza de un familiar como si fuera un Trasfondo mediante el gasto de puntos de Experiencia para mejorar las estadísticas de la criatura.
+    level: 3
+  - name: Vislumbrar el Corazón de Piedra
+    bookText: |-
+      Con este ritual, el conjurador o un objetivo sobre el que lo lance queda vinculado a un refugio de hasta el tamaño de un castillo. El objetivo puede detectar intrusos de todo tipo, incluso si están fuera de su vista o bajo el velo de Ofuscación o Poderes similares. Lleva toda una noche completar este ritual e implica ensalmos continuos junto con marcas en los límites cardinales del refugio con la Vitae del objetivo, seguido del gasto de un punto temporal de Fuerza de Voluntad por parte del conjurador para activar los efectos. Cuando se completa, el objetivo gana un sentido innato de todas las criaturas vivas o no-muertas dentro de la estructura. Para determinar la localización de un individuo, el jugador tira Percepción + Consciencia a dificultad 6; si el objetivo está tratando de esconderse, se enfrenta con una tirada de Astucia + Sigilo a dificultad 6 y quienquiera que tenga más éxitos gana. Sin importar los éxitos o el fallo del objetivo, sabe que hay alguien, incluso si no puede ver al individuo en cuestión. Para detectar intrusos que empleen habilidades de ocultación mágicas o sobrenaturales, como Ofuscación, el sujeto debe poseer alguna percepción sobrenatural (como Auspex) y tenerla activa en ese momento (ver el recuadro “Ver lo invisible”, pág. 195). Vislumbrar el Corazón de Piedra dura tantas semanas como éxitos obtenidos en la tirada de activación y sólo está vinculado con el lugar asociado con esa activación.
+
+      Éste es tanto un ritual de las Gárgolas como un ritual de refugio (ver Encantar Talismán, pág. 309, y Dedicar el Refugio, pág. 309).
+    level: 3
+  - name: Arma Animada
+    bookText: |-
+      Este ritual permite al conjurador animar un arma para futuros usos. El ritualista recoge la piel de un animal carroñero que se alimente de los muertos. El conjurador ata entonces esa piel en torno al arma con un cordel de belladona sellado con cera. Se requieren 12 horas para activar el ritual, menos 1 hora por cada éxito. Cuando el nudo se rompe, el arma salta viva, moviéndose por sí misma y atacando a quienquiera que su portador le ordene verbalmente durante ese mismo turno. Una Arma Animada tiene las siguientes cualidades:
+
+      - El arma tiene una vida efectiva de cinco turnos de combate por éxito obtenido en su creación.
+      - La reserva de dados de ataque del arma es igual a la Astucia + Ocultismo del conjurador, y su reserva de dados de daño es igual a la puntuación de Taumaturgia del conjurador. El arma siempre apunta al corazón (dificultad 9). Si el arma está hecha de madera, usa las reglas para estacar (pág. 347) para juzgar su éxito. Se requieren tres éxitos en una tirada de Destreza a dificultad 8 para eliminar las astillas de madera animadas del corazón de una víctima sin dejar ningún trozo.
+      - El movimiento máximo de esta arma es 30 metros (o yardas) por turno y sólo puede realizar acciones para atacar o moverse hacia su objetivo. El arma no puede esquivar o dividir su reserva de dados para realizar múltiples ataques.
+      - El arma tiene tres niveles de Salud y la dificultad de los ataques dirigidos contra ella aumenta en 3 debido a sus espásticos patrones de movimiento.
+    level: 4
+  - name: Caminante sobre Fuego
+    bookText: |-
+      Este ritual imbuye al conjurador o a un objetivo de su elección con una resistencia antinatural frente al tabú de todos los vampiros, el fuego. Para activar este ritual, el conjurador debe amputar la punta de uno de sus dedos o de los dedos del objetivo y quemarla en un círculo taumatúrgico que se tarda 10 minutos en consagrar. Para permitir la amputación, el objetivo debe hacer una tirada de Fuerza de Voluntad a dificultad 6 y ésta no causa ningún daño. El ritual dura una noche y garantiza al conjurador o al objetivo inmunidad ante el Rötschreck provocado por fuego; además, da cinco dados de absorción adicionales frente al fuego (aparte de cualquier Fortaleza que posea el objetivo).
+
+      Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
+    level: 4
+  - name: Corazón de Piedra
+    bookText: |-
+      El corazón del conjurador o del objetivo bajo los efectos de este ritual se transmuta en roca sólida, convirtiéndose, virtualmente, en imposible de estacar. Sin embargo, mientras este ritual esté activo, la capacidad emocional del conjurador o del objetivo y su habilidad para relacionarse con otros se vuelve casi inexistente. Mientras el ritual esté activo, se dan las siguientes condiciones:
+
+      - Las puntuaciones de Consciencia y Empatía caen a 0.
+      - Todas las reservas de dados para tiradas Sociales que no impliquen Intimidación se reducen a la mitad, incluyendo las de Disciplinas.
+      - El personaje pierde acceso a todos los Méritos que posea que impliquen interacción social positiva.
+      - La dificultad para usar cualquier influencia emocional sobrenatural (como Presencia) sobre él aumenta en 3.
+
+      Este ritual puede realizarse sobre uno mismo o sobre un objetivo voluntario y requiere 9 horas (menos una hora por cada éxito). El conjurador o el objetivo yace desnudo sobre una superficie de piedra lisa y coloca una vela sobre su corazón, la cual se consume durante el transcurso del ritual (provocándole un nivel de Salud de daño agravado). Al final del ritual, el corazón del conjurador o del objetivo se endurece hasta ser piedra, volviendo al personaje inmune a los efectos del estacamiento y concediéndole tantos dados adicionales para absorber cualquier ataque que apunte a su corazón como dos veces su puntuación de Resistencia. Corazón de Piedra dura tanto como desee el conjurador.
+
+      Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
+    level: 4
+  - name: Invisibles Cadenas de Vinculación
+    bookText: |-
+      Este ritual permite al conjurador crear una fuerza sobrenatural que mantiene inmóvil a un objetivo con cadenas invisibles e intangibles. El ritualista debe hacer evidentes gestos con las manos, pero no se requiere ningún componente material y el conjurador puede realizar el ritual de forma inmediata. El objetivo puede tratar de moverse, pero para romper las cadenas necesita obtener dos éxitos en una tirada de Fuerza (más Potencia, si tiene) a dificultad 8 en un único turno. Mediante el ritual se puede encadenar a tantos objetivos como la puntuación de Ocultismo del conjurador.
+    level: 4
+  - name: Predecir
+    bookText: |-
+      Este ritual provoca que un cuerpo de agua manchada con tinta negra, un espejo teñido de negro o una piedra oscura, redonda y muy pulida se convierta en un artilugio de adivinación, capaz de centrarse en un objeto que albergue su impresión psíquica o en una persona o lugar. El objeto usado para la adivinación no puede ser menor de 30 centímetros (un pie) de diámetro o mayor que un pozo. El conjurador es capaz de ver y oír como si estuviera personalmente allí, de forma similar al Poder de Auspex Sentido Lejano (ver pág. 198) con las siguientes excepciones:
+
+      - El conjurador no puede usar Poderes adicionales de Auspex mediante el ritual.
+      - Si se usa centrado en una persona, el conjurador debe tener en su posesión un objeto personal de ese individuo.
+      - Si Predecir se centra en un lugar, no puede cambiarse mientras dure el ritual.
+      - Este ritual dura tantas horas como éxitos obtenidos en la activación; el conjurador sólo tiene que concentrarse durante este tiempo para ver las escenas en el agua.
+    level: 4
+  - name: Vela de Embrujo
+    bookText: |-
+      En la noche de un viernes, el conjurador crea una vela negra que contenga el cerebro y los huesos de un hombre muerto junto con nueve pellizcos de tierra de cementerio. Al quemar la vela durante 20 minutos cada noche mientras aferra y se concentra en un objeto que antes perteneciese al objetivo, el conjurador acosa a la víctima con actividad similar a poltergeist como objetos que salen disparados o muebles que se mueven para hacerle tropezar. La vela es lo bastante grande para arder tantos períodos de 20 minutos como éxitos obtenidos en la tirada de activación. Cada incremento de 20 minutos cuesta al ritualista otro punto de Sangre. Un único éxito azuzará al *poltergeist* contra la víctima durante 24 horas. El *poltergeist* tiene una puntuación de Intimidación y de Asustar 4 (cada punto de Asustar añade un dado a los intentos de asustar), Fuerza 2 y una reserva de 4 dados para sus bromas y ataques. Para asustar al objetivo, el *poltergeist* debe hacer una tirada enfrentada usando su puntuación de Asustar + Intimidación contra el Autocontrol o Instinto + Coraje de la víctima. Con cinco o más éxitos, el pelo de la víctima se vuelve blanco y, si es mortal, bien puede sufrir un ataque al corazón. El *poltergeist* trata de causar daño serio al menos una vez por cada noche que atormenta al objetivo, usando cualquier herramienta que tenga a mano. Si la fuerza fantasmal empuja al objetivo mientras desciende por un empinado tramo de escaleras o le arroja algo mientras monta a caballo o conduce un carruaje, es probable que el objetivo termine seriamente herido.
+    level: 4
+  - name: Abandonar los Grilletes
+    bookText: |-
+      Este ritual elimina completamente el Juramento de Sangre de un objetivo. El conjurador debe tener acceso sin restricciones al objetivo, así como una muestra de Sangre del reinante (si el conjurador resulta ser el objetivo o el reinante, no se necesita ninguna Sangre adicional). El ritual requiere toda una noche, y durante el curso del ritual, la Sangre del reinante dentro del objetivo se evapora con siseo que lo escalda infligiéndole 5 niveles de Salud de daño agravado no absorbibles. Si el ritual tiene éxito, el objetivo pierde un punto permanente de Fuerza de Voluntad, pero el Juramento de Sangre se atrofia de inmediato. Sin embargo, esto no ofrece protección contra la formación de un nuevo Juramento de Sangre.
+    level: 5
+  - name: Dedicar el Refugio
+    bookText: |-
+      Los refugios de los taumaturgos suelen albergar documentos arcanos, recursos especiales y otros activos importantes. Para defenderlos, los taumaturgos a menudo conjuran Protecciones sobre un sitio. Dedicar el Refugio cimenta este proceso. El ritualista debe emplear no menos de una hora para andar en un círculo en el sentido contrario a las agujas del reloj en torno a todo el terreno de su refugio mientras porta un incensario humeante que contiene una mezcla en llamas de su Sangre, incienso y salvia. Una vez completo, el taumaturgo debe volver al centro aproximado de su refugio y embadurnarse con el resto de su Sangre. Una dedicación abarca un solo edificio, y un complejo de casas o una hacienda pueden requerir varios rituales para asegurar una protección adecuada. Una vez dedicado, un refugio está abierto a más defensas; cualquier ritual de refugio (especificado como tal en la descripción individual de cada ritual) conjurado sobre él se vuelve permanente y la dificultad para realizarlo disminuye en 3.
+    level: 5
+  - name: Encantar Talismán
+    bookText: |-
+      Este ritual permite al conjurador encantar un objeto mágico personal para que actúe como amplificador de su voluntad y su poder taumatúrgico. La apariencia física de un talismán varía, pero debe ser un objeto rígido. Un ritualista sólo puede tener un talismán a la vez y no puede transferir su propiedad sobre un talismán a ninguna otra persona. Para activar este ritual se requieren seis horas por noche durante todo un ciclo lunar, empezando y terminando en Luna nueva. El jugador gasta un punto de Sangre por noche y una vez a la semana hace una tirada extendida de Inteligencia + Ocultismo a dificultad 8, gastando un punto de Fuerza de Voluntad por tirada para obtener un éxito automático; si no se realiza el ritual una noche o si las cuatro tiradas extendidas no acumulan al menos 20 éxitos netos, el talismán falla. Una vez completado, un talismán proporciona al conjurador diversas ventajas:
+
+      - Cuando el personaje porta su talismán, la dificultad de todos los efectos mágicos que le tengan por objetivo aumenta en 1. Esto no afecta a los efectos beneficiosos o los rituales que el conjurador use sobre sí mismo.
+      - El jugador recibe dos dados adicionales cuando tira para usar la Senda de Taumaturgia primaria del personaje y añade un dado adicional cuando haga tiradas de activación de rituales.
+      - Si el talismán se usa como arma, proporciona al jugador un dado adicional para las tiradas de ataque y dos dados adicionales para las tiradas de daño.
+      - Si se separa al conjurador de su talismán, superar una tirada de Percepción + Ocultismo a dificultad 7 le proporciona su localización.
+      - El talismán le permite ignorar cualquier tiempo de activación para los rituales que conozca de nivel cuatro o menos.
+      - Si un talismán está en posesión de otro individuo, proporciona a ese individuo tres dados adicionales cuando use cualquier forma de efecto mágico contra el propietario del talismán.
+
+      RITUALES DE LAS GÁRGOLAS
+
+      Los taumaturgos Tremere pueden conjurar Encantar Talismán sobre una Gárgola para encantarla con un ritual específico que ésta conozca. Las Gárgolas encantadas mediante el uso de este ritual no poseen los rasgos adicionales de los talismanes normales. Los taumaturgos sólo pueden encantar Gárgolas con los rituales indicados como rituales de las Gárgolas en su descripción. Para lograr esta hazaña se necesitan 6 horas por noche y una semana por nivel de ritual; por lo demás, encantar a una Gárgola sigue las mismas reglas que Encantar Talismán. Una vez conjurado con éxito, un ritual que encante de forma permanente a una Gárgola se vuelve inherente a ella, como una Disciplina. El ritual de la Gárgola puede activarse, desactivarse y reactivarse de forma inmediata y a voluntad gastando un punto de Sangre si en la descripción del ritual no se requiere ningún otro Rasgo, como Fuerza de Voluntad, ni ningún gasto de Sangre por encima de un punto. Si el ritual está vinculado a un objeto, está vinculado a la propia Gárgola en lugar de al objeto. Por ejemplo, una Gárgola que active Espejo de la Segunda Visión no requiere un espejo; la Gárgola sólo necesita activar el ritual y mirar al objetivo para percibir su verdadera forma. Una Gárgola que invoque Vislumbrar el Corazón de Piedra puede utilizar los efectos del ritual en cualquier morada tocándola directamente y gastando un punto temporal de Fuerza de Voluntad.
+
+      Los rituales activados por una Gárgola no requieren tirada y pueden durar una escena o hasta que se den por acabados. Las Gárgolas pueden aprender encantamientos de otras Gárgolas a un coste igual al de una Disciplina fuera de Clan del mismo nivel que el ritual.
+    level: 5
+  - name: Escapar hacia un Verdadero Refugio
+    bookText: |-
+      Este ritual permite al conjurador teletransportarse de forma segura a un refugio personal a cualquier distancia. El ritual requiere la construcción de un círculo permanente de un metro (o yarda) de diámetro carbonizado en el suelo desnudo del refugio escogido, lo cual tarda en hacerse seis horas por noche durante seis noches, menos una noche por cada dos éxitos en la tirada de ritual. Cada noche requiere el sacrificio de tres puntos de la Sangre del conjurador, los cuales se usan para volver a dibujar el círculo. Las noches no necesitan ser consecutivas, pero la magia requiere tiempo para asentarse y no puede acelerarse gastando doce horas en una noche. Una vez que el círculo está completo, el conjurador puede intentar transportarse en cualquier momento y el círculo puede reutilizarse de forma indefinida, siempre que siga intacto. Para teletransportarse, el ritualista gasta un punto de Fuerza de Voluntad y pronuncia la orden para transportarse instantáneamente de su localización actual de vuelta al círculo. Si así lo quiere, el conjurador puede llevar una “carga” máxima hasta lo que permite su puntuación de Fuerza y un número de objetivos igual a su puntuación de Ocultismo. Para poder hacer el viaje, cualquier objetivo adicional que teletransporte con él debe tocarle.
+    level: 5
+  - name: Sueño de Piedra
+    bookText: |-
+      Este ritual protege al conjurador al convertirlo en piedra sólida. El ritualista debe comenzar este ritual exactamente una hora antes del amanecer y tragar 0,5 litros (una pinta) de rocas pequeñas mientras permanece totalmente quieto en un área abierta encarado al Este. Cuando los primeros rayos del Sol naciente le toquen, el cuerpo del conjurador se convierte en una piedra mágica irrompible. Si tiene éxito, el conjurador está completamente protegido de todo el daño físico, incluyendo el fuego y el calor. Mientras esté en esta forma, la mente del conjurador está adormecida; es completamente ajeno a su entorno y no puede despertarse. La Telepatía y otras Disciplinas mentales son completamente inútiles. El ritual dura hasta 10 minutos después del siguiente atardecer y despertarse la siguiente noche cuesta un punto de Sangre adicional.
+
+      Éste es un ritual de las Gárgolas, ver Encantar Talismán, pág. 309.
+    level: 5
+Taumaturgia (Assamitas):
+  - name: Retorno del Corazón
+    bookText: |-
+      Los Cainitas que son objetivo de este ritual recuperan la parte de su alma que había estado muriendo lentamente. Invocar este Poder requiere cinco minutos y cierta cantidad de Sangre del objetivo. Si se tiene éxito, el objetivo pasa temporalmente a estar gobernado por la Jerarquía de Pecados del Camino de la Humanidad como si tuviera una puntuación 9, forzando al Cainita a realizar tiradas de Degeneración y verse sobrepasado por la culpa por los actos más nimios. Esto no impone realmente una puntuación 9 en el Camino de la Humanidad sobre el objetivo; éste aún tiene la puntuación de Camino que tuviese de forma normal, pero ya no está acostumbrado a las crueldades del mundo. Este Poder dura una hora por éxito en la tirada de activación.
+    level: 4
+  - name: Rito de Marduk Muerto y Resucitado
+    bookText: |-
+      El Hechicero contacta con un Visir, que nombra a una víctima a la que un Guerrero pretenda Diabolizar. El Hechicero toma parte entonces en una ceremonia de una hora con otros tres participantes que conozcan el ritual. Todos visten túnicas y máscaras que recrean de forma ritual el mito de Marduk y toman los roles de Marduk, Ea, Sarpanitu y el dragón del caos, Tiamat. Si tienen éxito y el beneficiario Diaboliza al objetivo especificado antes del próximo amanecer, el Sire de la víctima, todos los Chiquillos de la víctima y de su Sire y cualquier vampiro que mantenga un Juramento de Sangre con la víctima, comparten sus últimas sensaciones según perece. Cada sujeto afectado pierde un punto de Sangre y tres puntos temporales de Fuerza de Voluntad, los cuales van al Diabolista (éste no puede exceder su máximo en dichos Rasgos). Si las reservas de Sangre y de Fuerza de Voluntad del Diabolista están llenas, el resto va al Visir y, después de eso, al Hechicero. Es más, todos estos objetivos colaterales pierden un punto temporal de Fuerza de Voluntad por cada diez minutos que pasen en presencia del Diabolista, el Visir o el Hechicero debido a que sufren *flashbacks* de la defunción de la víctima original. Este efecto dura 13 noches.
+    level: 5
+Taumaturgia (Seguidores de Set):
+  - name: Desplazamiento del Pneuma
+    bookText: |-
+      Realizar este ritual requiere 20 minutos y una víctima mortal sujeta de pie a una superficie plana, así como un animal (como una cabra o cerdo) atado cerca. La Bruja se corta la muñeca y “mata” ritualmente al prisionero al pasar una hoja roma por su garganta (sin hacerle ningún daño), mientras permite que la Sangre que mana de su muñeca descienda por el pecho de su víctima. El ritual sólo funciona si la víctima no es consciente del truco y momentáneamente cree que se le ha cortado la garganta. En ese momento la Bruja grita una palabra de poder tan fuerte como pueda en el oído de la víctima. Si tiene éxito, conmociona al alma de la víctima, la saca de su cuerpo y entra en el del animal. La víctima vive el resto de su vida atrapada en ese cuerpo; carente de los instintos de ese animal, está mal preparada para sobrevivir. Una apariencia del intelecto de la víctima, un resto de sus recuerdos, deseos y Fuerza de Voluntad permanecen en el cuerpo humano. La criatura sin alma es muy sugestionable y sigue las instrucciones de la Bruja siempre que no requieran ninguna interpretación. Sin voluntad, el esclavo no busca su propia supervivencia y perecerá de sed si no se le ordena beber.
+    level: 3
+  - name: Trucar la Balanza de Hades
+    bookText: |-
+      Este ritual permite a una Bruja extraer por completo el corazón (así como otros órganos vitales) de su cuerpo y envolver su carne en un capullo protector. Se tardan tres horas en completar este ritual y sólo puede realizarse sobre uno mismo en la oscuridad de la noche, cuando la Luna ya se ha puesto, antes de que salga o durante la Luna nueva. El jugador hace una tirada extendida de Destreza + Medicina a dificultad 7. Cada tirada representa una hora de actividad y el ritual termina en un fallo si la Luna o el Sol salen antes de que el jugador logre los éxitos necesarios (cinco para extraer el corazón, doce para lograr la forma momificada). Cualquier vampiro que presencie el proceso es objetivo del Rötschreck (dificultad 6). Una vez que la Bruja ha extraído su corazón, hígado y cerebro, cae en Letargo. Su Vitae y su carne no-muerta se combinan en una seca y escamosa mortaja que deja una estrecha abertura en torno a su boca, pero por lo demás es impenetrable. Una Bruja preservada de esta forma puede permanecer indefinidamente en estasis, y el vampiro amortajado es virtualmente inmune al daño como si estuviera bajo los efectos de Sueño de Piedra (ver pág. 310). Sin embargo, los órganos extraídos son extremadamente vulnerables, especialmente el corazón. Destruir un órgano provoca un nivel de daño agravado al vampiro, mientras que exponer el corazón a la luz del Sol o quemarlo mata instantáneamente al Cainita, inmolándolo de forma terrible. Sólo alimentar a la Bruja con los órganos que se ha extraído puede despertarla. Tras ingerir sus órganos, el capullo que la rodea tarda un minuto en deshacerse en polvo y el vampiro tarda una hora en despertar.
+
+      Es posible realizar este ritual sólo parcialmente, parando al extraer el corazón. De hecho, es posible realizar la primera parte del ritual sobre otros Cainitas. Un vampiro es perfectamente capaz de moverse sin corazón y, como beneficio añadido, se vuelve inmune al estacamiento o la Diablerie estándar. Dado que su corazón es el centro de sus emociones, la dificultad de todas las tiradas para resistir el Frenesí disminuye en 2. Sin embargo, si un enemigo se hace con la posesión de su corazón (o si su corazón es extraído por la Bruja) el vampiro está en graves apuros. No sólo proporciona una poderosa conexión ritual con el vampiro, sino que una simple llama o un destello de luz solar sobre su corazón destruye al Cainita por completo. Además, clavar una estaca en el corazón le empuja al Letargo y un Cainita que beba más de dos puntos de Sangre de él pasa directamente a la Sangre del corazón, reduciendo la dificultad para la Diablerie a 7.
+    level: 5
+Taumaturgia (Tremere):
+  - name: Rito de Introducción
+    bookText: |-
+      Los Tremere usan este ritual como el método formal de presentación para quienes llegan a una nueva ciudad, aunque también es posible usar este ritual para pedir ayuda. El ritualista hierve un puñado de raíz de tamarisco y una gota de aceite de jengibre azul en un cazo de agua de lluvia y entonces recita un corto ensalmo en los vapores que se forman sobre el plato. Después, pronuncia un breve mensaje de unos treinta segundos, el cual se comunica telepáticamente primero al Regente y después al resto de miembros del Clan en la ciudad, de acuerdo a su lugar en la jerarquía. Este ritual permite al Regente responder telepáticamente y mantener una conversación de cinco minutos con el conjurador, si así lo desea.
+    level: 1
+  - name: Alma del Homúnculo
+    bookText: |-
+      Un homúnculo es una pequeña criatura creada a partir de la Sangre y el tejido del conjurador que actúa como una extensión de su voluntad. Crear un homúnculo requiere cinco horas de trabajo ininterrumpido y que el Tremere se autoinflija dos niveles de daño agravado no absorbibles y supere una tirada de Fuerza de Voluntad a dificultad 6 para suavizar el daño. La desagradable entidad toma forma dentro de un caldero de burbujeante cieno que contiene una mezcla de aceite, sangre, huesos desnudos y trozos del cuerpo del conjurador. Si el ritual tiene éxito, el homúnculo se arrastra fuera de su grasienta placenta dentro del caldero. Los homúnculos tienen las siguientes cualidades:
+
+      - Un homúnculo tiene dos niveles de Salud y dos puntos en cada Atributo Físico. La luz del Sol y el fuego le dañan de la misma forma que a un Cainita y hay que alimentarlo con un punto de Sangre cada semana o se marchita y muere.
+      - Un homúnculo puede moverse libremente por su propio poder, pero funciona en gran medida como una extremidad de su creador y actúa de acuerdo a las órdenes de su amo, las cuales pueden dársele de forma no verbal siempre que esté en presencia de su creador.
+      - Un homúnculo es una entidad física separada y no cuenta como una conexión arcana separada ni sus fluidos corporales cuentan como Sangre de su creador. Establecer una conexión psíquica con un homúnculo proyecta en su lugar la consciencia a su controlador.
+      - Aunque totalmente leales, la personalidad de un homúnculo se origina de las peores cualidades de su creador. Más de un desconcertado Tremere ha descubierto a su homúnculo gastando maliciosas bromas a sus espaldas.
+
+      Un Tremere sólo puede tener un homúnculo a la vez, y existen muchos tipos de homúnculos. Los más comunes son: voladores (que parecen pequeños demonios alados), larvas (que parecen gusanos con la cara de su amo) y saltadores (pequeñas entidades calvas con aspecto de diablillos que poseen los rasgos de sus conjuradores en miniatura).
+    level: 4

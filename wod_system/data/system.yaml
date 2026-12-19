@@ -1,0 +1,79 @@
+# Prices of one more point. "first" goes from 0 to 1; after that, the current score times "factor".
+xp:
+  attribute: { first: 4, factor: 4 }
+  ability: { first: 2, factor: 2 }
+  clanDiscipline: { first: 10, factor: 5 }
+  discipline: { first: 10, factor: 7 }
+  virtue: { first: 2, factor: 2 }
+  willpower: { first: 1, factor: 1 }
+
+resolucion:
+  # What every player begins a session with, unless the campaign's settings say otherwise.
+  start: 1
+  # Mini-resoluciones that make one resolución.
+  mini: 3
+
+health:
+  # For whoever has no track of their own. The last level has no penalty: nobody acts at it.
+  track:
+    - Magullado: 0
+    - Lastimado: -1
+    - Lesionado: -1
+    - Herido: -2
+    - Malherido: -2
+    - Tullido: -5
+    - Incapacitado:
+  # Blood that a cainite spends to heal one wound.
+  healing: { contundente: 1, letal: 1, agravado: 5 }
+  # A garou whose track is full, as the book says. Incapacitado by lethal or aggravated damage, once a scene they may roll
+  # their permanent Rabia at `channel` to stay up: each success heals one level. Knocked out by bashing damage, they wake
+  # with a roll of `wake`, at its difficulty plus the levels marked.
+  garou:
+    channel: 8
+    wake: { traits: [Resistencia, Impulso Primario], difficulty: 4 }
+
+# Frenzy check that a cainite owes on reaching this much blood. At 0 they fall into letargo.
+frenzy:
+  "4": { difficulty: 7, successes: 1 }
+  "3": { difficulty: 8, successes: 2 }
+  "2": { difficulty: 9, successes: 3 }
+  "1": { difficulty: 10, successes: 4 }
+
+# What a new character has before anything is written on the sheet.
+newCharacter:
+  attributes: 1
+  virtues: 1
+  willpower: 1
+  generation: 9
+  # Attributes that a clan's new characters have instead of the usual free point.
+  clanAttributes:
+    Nosferatu: { Apariencia: 0 }
+
+# Generations 8 and higher use the last entry.
+traitMaximumByGeneration: { "3": 10, "4": 9, "5": 8, "6": 7, "7": 6, "8": 5 }
+
+# Most blood a cainite can hold, as in V20 Dark Ages. Lower generations use the first entry, higher ones the last.
+bloodByGeneration: { "4": 50, "5": 40, "6": 30, "7": 20, "8": 15, "9": 14, "10": 13, "11": 12, "12": 11, "13": 10 }
+
+# Fuerza de Voluntad does not depend on the generation.
+willpowerMaximum: 10
+
+# A discipline that adds its score to every pool with this trait, attack or damage, unless the pool already names it.
+boosts: { Destreza: Celeridad, Fuerza: Potencia }
+
+# The year changes on this day, not on 1 January. Dates before it belong to the year before.
+yearBegins: { month: 3, day: 25 }
+
+# The intro sent to the players overrides the V20 Dark Ages creation defaults.
+creation:
+  attributes: [7, 5, 3]
+  abilities: [11, 8, 5]
+  clanDisciplines: 4
+  virtues: 10
+  # Highest score of an ability before the freebies, when the campaign's settings ask for it.
+  abilityBeforeFreebies: 3
+  disciplineAfterFreebies: 4
+  virtueMaximum: 5
+  willpowerFrom: Coraje
+  freebies: 15
+  freebieCost: { attribute: 5, ability: 2, discipline: 7, virtue: 2, willpower: 1, path: 4 }

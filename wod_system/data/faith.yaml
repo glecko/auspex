@@ -1,0 +1,249 @@
+# Fe Verdadera of a mortal, from 1 to 5. Whoever has a level has its power and those of the levels below.
+# The same fields as the disciplines. {Fe Verdadera} shows the mortal's level.
+Fe Verdadera:
+  - name: Negar lo profano
+    level: 1
+    cost: { resolucion: 1 }
+    action: reflex
+    effect: Resta 1 + {Fe Verdadera} éxitos a una tirada de cualquier disciplina cainita
+    bookText: |-
+      - El Fiel es capaz de repeler con la fuerza de su luz interior a los vampiros, los muertos y a otras criaturas que viven en las sombras del mundo. Puede que sean sus plegarias, sus símbolos sagrados o la simple intensidad de su presencia la que los haga retirarse y huir. Gasta un punto de Fuerza de Voluntad y tira su Fe Verdadera contra una dificultad igual al número de puntos de Fuerza de Voluntad actuales de la criatura. Si no se obtienen éxitos, la criatura no es repelida, pero siente el peso de la Fe y no puede acercarse al personaje con hostilidad ni malas intenciones. Si supera la tirada, cada éxito se traduce en que la criatura debe huir un turno del Fiel presa de un terror existencial por haber comprobado el poder de la fe. Si el Fiel está en contacto físico con la criatura en el momento de la tirada, los éxitos se transforman en daño agravado automático contra el monstruo, lo que constituye un arma potencialmente mortal contra las fuerzas de la oscuridad.
+
+      ## Fe Verdadera
+
+      Hay cuatrocientos millones de humanos que viven y respiran, nacen y mueren, y de ellos, la mayor parte sólo dice creer en un poder superior. Así es la naturaleza humana: creer en algo mayor “por si acaso”.
+
+      Para unas pocas personas, la fe va más allá. Esas personas proceden de todos los ámbitos de la vida, pero en especial, de entre aquéllos que han sido expuestos a las verdaderas manifestaciones de la maldad y el terror que acechan en las sombras de esta era. Para estos pocos agraciados, la fe no es sólo una palabra para describir el tiempo que pasas en la iglesia o la cantidad de dinero que donas al sacerdote local. Para ellos, la fe es una manifestación cruda pero potente de voluntad y pensamiento positivo concentrada, mediante el acto de creer, en una forma especialmente adecuada para hacer retroceder la oscuridad. Puede adoptar muchas formas, como curación, compasión o esfuerzos conjuntos para construir civilizaciones o hacer temblar los cielos. Sin embargo, cuando esa manifestación se produce, está perfectamente adecuada para reaccionar frente al mal. Puede decirse que es una evolución natural de la humanidad en relación al creciente número de pérfidos monstruos que acechan en la noche. La Fe Verdadera es la devota creencia en la justicia, la belleza y la luz, y brilla más que el fuego.
+
+      Ser testigo de la Fe Verdadera es algo hermoso y fortalecedor, y es así como se extiende. Ser el objetivo de ésta es sufrir una agonía fría y poderosa que quema con la decisión con la que la luz del Sol calienta la tierra y consume el pecado. La Fe Verdadera (como suelen llamarla los Cainitas que la han contemplado y han sobrevivido) hace retroceder la oscuridad con luz y muy poca consideración por los tonos de gris.
+
+      En términos de juego, la Fe Verdadera se mide como un Rasgo que va de uno a cinco puntos. No es Atributo, Habilidad ni Trasfondo, sino un Rasgo único que se mide con independencia de todos los demás.
+
+      ### Recibir Fe Verdadera
+
+      Nadie nace con Fe Verdadera. Hay que ganársela. Para hacerlo, quien la esgrime debe primero ser probado, llevado al límite y, de alguna forma, sobrevivir. Al hacerlo, dirige su mirada hacia el Sol y el cielo azul y ve que su vida y todo lo demás tienen un propósito más amplio y mayor. La forma en que su Fe se manifiesta no depende de religión o tradición. Ni el fervor religioso ni la erudición son un requisito. Todo lo que se necesita es un terrible encuentro con el mal, una experiencia cercana a la muerte por causas sobrenaturales y encontrar un propósito más amplio y mayor para la segunda vida recibida.
+
+      Aunque se manifiesta casi en su totalidad entre los seres humanos, quizá un Condenado entre un millón posea Fe Verdadera. Por lo general, los que lo hacen proceden del Camino de la Humanidad, en especial de la Senda de la Iluminación, o del Camino del Cielo. Es posible que otros Caminos permitan manifestar Fe Verdadera, pero sólo con la aprobación del Narrador.
+
+      Ningún personaje jugador puede comenzar la crónica con más de un punto de Fe Verdadera. En términos de juego, este Rasgo no es un Mérito ni cuesta puntos de Experiencia; es una elección del jugador con la aprobación del Narrador.
+
+      ### Incrementar la Fe
+
+      Los incrementos en Fe Verdadera sólo deberían darse con la aprobación del Narrador como manifestación de la historia que se narra. No hay sistemas abstractos para reflejar la ganancia o pérdida de este tipo de Fe. En su lugar, los Narradores deben seguir el pulso de las historias de los personajes y ajustar este Rasgo tras períodos de intensa duda, enormes éxitos, experiencias cercanas a la muerte o la destrucción de un mal particularmente atroz. Por supuesto, para adaptarse a los demás personajes de la crónica, el Narrador puede abstraer más esas ideas. Quizá ser testigo del nacimiento de un potrillo en el momento adecuado puede aumentar la Fe Verdadera con la misma facilidad que matar a un Príncipe vampiro.
+
+      En términos más específicos del juego, un incremento en un Camino o una Virtud puede ser un buen momento para replantearse el nivel de Fe del personaje.
+
+      ### Perder la Fe
+
+      Al no ser la Fe Verdadera una manifestación de todos los aspectos de la fe humana, sino más bien una expresión específica de ira y belleza divinas, las prácticas y la ética de la religión pueden retorcerse y cambiar mientras sean personas las que actúen como recipientes de la misma. Aun así, romper algunos tabúes es imperdonable y, si los Fieles caen en un acto que extiende la oscuridad en vez de hacerla retroceder, el jugador debe hacer una tirada de Conciencia a dificultad 9. Un fallo debería reflejarse en la pérdida temporal de un nivel de Fe Verdadera. Que el punto regrese alguna vez depende del comportamiento del personaje y sus actos de devoción y sacrificio en nombre de sus creencias.
+
+      Un personaje cuya puntuación de Camino baje de siete puntos pierde su Fe Verdadera. Si vuelve a los siete puntos, puede recuperarla, pero comenzaría de nuevo con un único nivel.
+
+      ### Sistemas para la Fe Verdadera
+
+      La fe es un concepto abstracto y es difícil de comunicar mediante tiradas y Poderes. Esto es sólo un marco para describir algunas manifestaciones de la Fe Verdadera, un punto de partida, no la totalidad de las posibilidades.
+
+      Los Fieles obtienen los siguientes beneficios especiales:
+
+      - Cada nivel de Fe Verdadera concede al Fiel un punto permanente de Fuerza de Voluntad adicional.
+      - La Fe Verdadera es un escudo contra los Poderes sobrenaturales. Cada vez que un un Fiel fuera a verse directamente afectado por un Poder sobrenatural, Disciplina vampírica, manifestación fantasmal o brujería, puede gastar un punto de Fuerza de Voluntad para resistir el Poder. Se resta su nivel de Fe Verdadera de los éxitos obtenidos contra él. Esta capacidad afecta a todos los Poderes que pudieran causarle daño o coaccionarlo. Cuando esta tirada se usa para resistir Poderes de Daimonion, su puntuación cuenta doble.
+
+      #### Niveles de Fe Verdadera
+
+      Las limitaciones deberían aligerarse según el personaje manifieste en mayor medida sus creencias. Así, los personajes con cinco puntos en Fe Verdadera deberían mostrar Poderes no resumidos aquí, ya que deberían ser capaces no sólo de hacer retroceder la oscuridad, sino de crear luz. Quizá el poder superior en el que creían al principio no existía anteriormente, pero podría hacerlo ahora mediante devoción y fuerza de voluntad.
+  - name: Desasosiego
+    action: passive
+    level: 2
+    effect: Estar cerca de un vampiro le causa desasosiego y le hace sospechar de su presencia
+    bookText: |-
+      •• El Fiel sabe que la presencia de lo antinatural es diametralmente opuesta a su propia armoniosa existencia. Cada vez que se encuentre en las cercanías de un ser antinatural o malvado, el Narrador debería alertarlo mediante una sensación de intensa desazón. Dependiendo de la cantidad de monstruos o de la fuerza de su maldad, el Narrador podría expresar un desasosiego creciente. No es necesaria ninguna tirada; y en algunos casos de maldad especialmente retorcida, el Narrador podría identificar como monstruo a una persona específica en vez permanecer en la vaguedad. Aunque esto podría alertar al personaje de que hay un monstruo escondido de forma sobrenatural, por ejemplo mediante Ofuscación, sólo sabe que hay algo antinatural cerca; a este nivel de Fe no se revela inmediatamente la presencia exacta del mal o su identidad.
+
+      ## Fe Verdadera
+
+      Hay cuatrocientos millones de humanos que viven y respiran, nacen y mueren, y de ellos, la mayor parte sólo dice creer en un poder superior. Así es la naturaleza humana: creer en algo mayor “por si acaso”.
+
+      Para unas pocas personas, la fe va más allá. Esas personas proceden de todos los ámbitos de la vida, pero en especial, de entre aquéllos que han sido expuestos a las verdaderas manifestaciones de la maldad y el terror que acechan en las sombras de esta era. Para estos pocos agraciados, la fe no es sólo una palabra para describir el tiempo que pasas en la iglesia o la cantidad de dinero que donas al sacerdote local. Para ellos, la fe es una manifestación cruda pero potente de voluntad y pensamiento positivo concentrada, mediante el acto de creer, en una forma especialmente adecuada para hacer retroceder la oscuridad. Puede adoptar muchas formas, como curación, compasión o esfuerzos conjuntos para construir civilizaciones o hacer temblar los cielos. Sin embargo, cuando esa manifestación se produce, está perfectamente adecuada para reaccionar frente al mal. Puede decirse que es una evolución natural de la humanidad en relación al creciente número de pérfidos monstruos que acechan en la noche. La Fe Verdadera es la devota creencia en la justicia, la belleza y la luz, y brilla más que el fuego.
+
+      Ser testigo de la Fe Verdadera es algo hermoso y fortalecedor, y es así como se extiende. Ser el objetivo de ésta es sufrir una agonía fría y poderosa que quema con la decisión con la que la luz del Sol calienta la tierra y consume el pecado. La Fe Verdadera (como suelen llamarla los Cainitas que la han contemplado y han sobrevivido) hace retroceder la oscuridad con luz y muy poca consideración por los tonos de gris.
+
+      En términos de juego, la Fe Verdadera se mide como un Rasgo que va de uno a cinco puntos. No es Atributo, Habilidad ni Trasfondo, sino un Rasgo único que se mide con independencia de todos los demás.
+
+      ### Recibir Fe Verdadera
+
+      Nadie nace con Fe Verdadera. Hay que ganársela. Para hacerlo, quien la esgrime debe primero ser probado, llevado al límite y, de alguna forma, sobrevivir. Al hacerlo, dirige su mirada hacia el Sol y el cielo azul y ve que su vida y todo lo demás tienen un propósito más amplio y mayor. La forma en que su Fe se manifiesta no depende de religión o tradición. Ni el fervor religioso ni la erudición son un requisito. Todo lo que se necesita es un terrible encuentro con el mal, una experiencia cercana a la muerte por causas sobrenaturales y encontrar un propósito más amplio y mayor para la segunda vida recibida.
+
+      Aunque se manifiesta casi en su totalidad entre los seres humanos, quizá un Condenado entre un millón posea Fe Verdadera. Por lo general, los que lo hacen proceden del Camino de la Humanidad, en especial de la Senda de la Iluminación, o del Camino del Cielo. Es posible que otros Caminos permitan manifestar Fe Verdadera, pero sólo con la aprobación del Narrador.
+
+      Ningún personaje jugador puede comenzar la crónica con más de un punto de Fe Verdadera. En términos de juego, este Rasgo no es un Mérito ni cuesta puntos de Experiencia; es una elección del jugador con la aprobación del Narrador.
+
+      ### Incrementar la Fe
+
+      Los incrementos en Fe Verdadera sólo deberían darse con la aprobación del Narrador como manifestación de la historia que se narra. No hay sistemas abstractos para reflejar la ganancia o pérdida de este tipo de Fe. En su lugar, los Narradores deben seguir el pulso de las historias de los personajes y ajustar este Rasgo tras períodos de intensa duda, enormes éxitos, experiencias cercanas a la muerte o la destrucción de un mal particularmente atroz. Por supuesto, para adaptarse a los demás personajes de la crónica, el Narrador puede abstraer más esas ideas. Quizá ser testigo del nacimiento de un potrillo en el momento adecuado puede aumentar la Fe Verdadera con la misma facilidad que matar a un Príncipe vampiro.
+
+      En términos más específicos del juego, un incremento en un Camino o una Virtud puede ser un buen momento para replantearse el nivel de Fe del personaje.
+
+      ### Perder la Fe
+
+      Al no ser la Fe Verdadera una manifestación de todos los aspectos de la fe humana, sino más bien una expresión específica de ira y belleza divinas, las prácticas y la ética de la religión pueden retorcerse y cambiar mientras sean personas las que actúen como recipientes de la misma. Aun así, romper algunos tabúes es imperdonable y, si los Fieles caen en un acto que extiende la oscuridad en vez de hacerla retroceder, el jugador debe hacer una tirada de Conciencia a dificultad 9. Un fallo debería reflejarse en la pérdida temporal de un nivel de Fe Verdadera. Que el punto regrese alguna vez depende del comportamiento del personaje y sus actos de devoción y sacrificio en nombre de sus creencias.
+
+      Un personaje cuya puntuación de Camino baje de siete puntos pierde su Fe Verdadera. Si vuelve a los siete puntos, puede recuperarla, pero comenzaría de nuevo con un único nivel.
+
+      ### Sistemas para la Fe Verdadera
+
+      La fe es un concepto abstracto y es difícil de comunicar mediante tiradas y Poderes. Esto es sólo un marco para describir algunas manifestaciones de la Fe Verdadera, un punto de partida, no la totalidad de las posibilidades.
+
+      Los Fieles obtienen los siguientes beneficios especiales:
+
+      - Cada nivel de Fe Verdadera concede al Fiel un punto permanente de Fuerza de Voluntad adicional.
+      - La Fe Verdadera es un escudo contra los Poderes sobrenaturales. Cada vez que un un Fiel fuera a verse directamente afectado por un Poder sobrenatural, Disciplina vampírica, manifestación fantasmal o brujería, puede gastar un punto de Fuerza de Voluntad para resistir el Poder. Se resta su nivel de Fe Verdadera de los éxitos obtenidos contra él. Esta capacidad afecta a todos los Poderes que pudieran causarle daño o coaccionarlo. Cuando esta tirada se usa para resistir Poderes de Daimonion, su puntuación cuenta doble.
+
+      #### Niveles de Fe Verdadera
+
+      Las limitaciones deberían aligerarse según el personaje manifieste en mayor medida sus creencias. Así, los personajes con cinco puntos en Fe Verdadera deberían mostrar Poderes no resumidos aquí, ya que deberían ser capaces no sólo de hacer retroceder la oscuridad, sino de crear luz. Quizá el poder superior en el que creían al principio no existía anteriormente, pero podría hacerlo ahora mediante devoción y fuerza de voluntad.
+  - name: Mente inviolable
+    action: passive
+    level: 3
+    effect: Inmune a Dementación, Dominación, Ofuscación y Quimerismo
+    bookText: |-
+      ••• La mente del Fiel es firme. Es inmune a los efectos de Dementación, Dominación, Ofuscación, Quimerismo y cualquier otro Poder sobrenatural que confunda la mente o trate de cambiarla.
+
+      ## Fe Verdadera
+
+      Hay cuatrocientos millones de humanos que viven y respiran, nacen y mueren, y de ellos, la mayor parte sólo dice creer en un poder superior. Así es la naturaleza humana: creer en algo mayor “por si acaso”.
+
+      Para unas pocas personas, la fe va más allá. Esas personas proceden de todos los ámbitos de la vida, pero en especial, de entre aquéllos que han sido expuestos a las verdaderas manifestaciones de la maldad y el terror que acechan en las sombras de esta era. Para estos pocos agraciados, la fe no es sólo una palabra para describir el tiempo que pasas en la iglesia o la cantidad de dinero que donas al sacerdote local. Para ellos, la fe es una manifestación cruda pero potente de voluntad y pensamiento positivo concentrada, mediante el acto de creer, en una forma especialmente adecuada para hacer retroceder la oscuridad. Puede adoptar muchas formas, como curación, compasión o esfuerzos conjuntos para construir civilizaciones o hacer temblar los cielos. Sin embargo, cuando esa manifestación se produce, está perfectamente adecuada para reaccionar frente al mal. Puede decirse que es una evolución natural de la humanidad en relación al creciente número de pérfidos monstruos que acechan en la noche. La Fe Verdadera es la devota creencia en la justicia, la belleza y la luz, y brilla más que el fuego.
+
+      Ser testigo de la Fe Verdadera es algo hermoso y fortalecedor, y es así como se extiende. Ser el objetivo de ésta es sufrir una agonía fría y poderosa que quema con la decisión con la que la luz del Sol calienta la tierra y consume el pecado. La Fe Verdadera (como suelen llamarla los Cainitas que la han contemplado y han sobrevivido) hace retroceder la oscuridad con luz y muy poca consideración por los tonos de gris.
+
+      En términos de juego, la Fe Verdadera se mide como un Rasgo que va de uno a cinco puntos. No es Atributo, Habilidad ni Trasfondo, sino un Rasgo único que se mide con independencia de todos los demás.
+
+      ### Recibir Fe Verdadera
+
+      Nadie nace con Fe Verdadera. Hay que ganársela. Para hacerlo, quien la esgrime debe primero ser probado, llevado al límite y, de alguna forma, sobrevivir. Al hacerlo, dirige su mirada hacia el Sol y el cielo azul y ve que su vida y todo lo demás tienen un propósito más amplio y mayor. La forma en que su Fe se manifiesta no depende de religión o tradición. Ni el fervor religioso ni la erudición son un requisito. Todo lo que se necesita es un terrible encuentro con el mal, una experiencia cercana a la muerte por causas sobrenaturales y encontrar un propósito más amplio y mayor para la segunda vida recibida.
+
+      Aunque se manifiesta casi en su totalidad entre los seres humanos, quizá un Condenado entre un millón posea Fe Verdadera. Por lo general, los que lo hacen proceden del Camino de la Humanidad, en especial de la Senda de la Iluminación, o del Camino del Cielo. Es posible que otros Caminos permitan manifestar Fe Verdadera, pero sólo con la aprobación del Narrador.
+
+      Ningún personaje jugador puede comenzar la crónica con más de un punto de Fe Verdadera. En términos de juego, este Rasgo no es un Mérito ni cuesta puntos de Experiencia; es una elección del jugador con la aprobación del Narrador.
+
+      ### Incrementar la Fe
+
+      Los incrementos en Fe Verdadera sólo deberían darse con la aprobación del Narrador como manifestación de la historia que se narra. No hay sistemas abstractos para reflejar la ganancia o pérdida de este tipo de Fe. En su lugar, los Narradores deben seguir el pulso de las historias de los personajes y ajustar este Rasgo tras períodos de intensa duda, enormes éxitos, experiencias cercanas a la muerte o la destrucción de un mal particularmente atroz. Por supuesto, para adaptarse a los demás personajes de la crónica, el Narrador puede abstraer más esas ideas. Quizá ser testigo del nacimiento de un potrillo en el momento adecuado puede aumentar la Fe Verdadera con la misma facilidad que matar a un Príncipe vampiro.
+
+      En términos más específicos del juego, un incremento en un Camino o una Virtud puede ser un buen momento para replantearse el nivel de Fe del personaje.
+
+      ### Perder la Fe
+
+      Al no ser la Fe Verdadera una manifestación de todos los aspectos de la fe humana, sino más bien una expresión específica de ira y belleza divinas, las prácticas y la ética de la religión pueden retorcerse y cambiar mientras sean personas las que actúen como recipientes de la misma. Aun así, romper algunos tabúes es imperdonable y, si los Fieles caen en un acto que extiende la oscuridad en vez de hacerla retroceder, el jugador debe hacer una tirada de Conciencia a dificultad 9. Un fallo debería reflejarse en la pérdida temporal de un nivel de Fe Verdadera. Que el punto regrese alguna vez depende del comportamiento del personaje y sus actos de devoción y sacrificio en nombre de sus creencias.
+
+      Un personaje cuya puntuación de Camino baje de siete puntos pierde su Fe Verdadera. Si vuelve a los siete puntos, puede recuperarla, pero comenzaría de nuevo con un único nivel.
+
+      ### Sistemas para la Fe Verdadera
+
+      La fe es un concepto abstracto y es difícil de comunicar mediante tiradas y Poderes. Esto es sólo un marco para describir algunas manifestaciones de la Fe Verdadera, un punto de partida, no la totalidad de las posibilidades.
+
+      Los Fieles obtienen los siguientes beneficios especiales:
+
+      - Cada nivel de Fe Verdadera concede al Fiel un punto permanente de Fuerza de Voluntad adicional.
+      - La Fe Verdadera es un escudo contra los Poderes sobrenaturales. Cada vez que un un Fiel fuera a verse directamente afectado por un Poder sobrenatural, Disciplina vampírica, manifestación fantasmal o brujería, puede gastar un punto de Fuerza de Voluntad para resistir el Poder. Se resta su nivel de Fe Verdadera de los éxitos obtenidos contra él. Esta capacidad afecta a todos los Poderes que pudieran causarle daño o coaccionarlo. Cuando esta tirada se usa para resistir Poderes de Daimonion, su puntuación cuenta doble.
+
+      #### Niveles de Fe Verdadera
+
+      Las limitaciones deberían aligerarse según el personaje manifieste en mayor medida sus creencias. Así, los personajes con cinco puntos en Fe Verdadera deberían mostrar Poderes no resumidos aquí, ya que deberían ser capaces no sólo de hacer retroceder la oscuridad, sino de crear luz. Quizá el poder superior en el que creían al principio no existía anteriormente, pero podría hacerlo ahora mediante devoción y fuerza de voluntad.
+  - name: Alma inviolable
+    action: passive
+    level: 4
+    effect: Inmune a Presencia. No puede convertirse en ghoul
+    bookText: |-
+      •••• El corazón del Fiel es firme. Es inmune al Juramento de Sangre y no puede convertirse en Ghoul ni volver como fantasma o como muerto que camina tras su muerte. Es inmune a Presencia y a cualquier otro Poder sobrenatural que manipule las emociones.
+
+      ## Fe Verdadera
+
+      Hay cuatrocientos millones de humanos que viven y respiran, nacen y mueren, y de ellos, la mayor parte sólo dice creer en un poder superior. Así es la naturaleza humana: creer en algo mayor “por si acaso”.
+
+      Para unas pocas personas, la fe va más allá. Esas personas proceden de todos los ámbitos de la vida, pero en especial, de entre aquéllos que han sido expuestos a las verdaderas manifestaciones de la maldad y el terror que acechan en las sombras de esta era. Para estos pocos agraciados, la fe no es sólo una palabra para describir el tiempo que pasas en la iglesia o la cantidad de dinero que donas al sacerdote local. Para ellos, la fe es una manifestación cruda pero potente de voluntad y pensamiento positivo concentrada, mediante el acto de creer, en una forma especialmente adecuada para hacer retroceder la oscuridad. Puede adoptar muchas formas, como curación, compasión o esfuerzos conjuntos para construir civilizaciones o hacer temblar los cielos. Sin embargo, cuando esa manifestación se produce, está perfectamente adecuada para reaccionar frente al mal. Puede decirse que es una evolución natural de la humanidad en relación al creciente número de pérfidos monstruos que acechan en la noche. La Fe Verdadera es la devota creencia en la justicia, la belleza y la luz, y brilla más que el fuego.
+
+      Ser testigo de la Fe Verdadera es algo hermoso y fortalecedor, y es así como se extiende. Ser el objetivo de ésta es sufrir una agonía fría y poderosa que quema con la decisión con la que la luz del Sol calienta la tierra y consume el pecado. La Fe Verdadera (como suelen llamarla los Cainitas que la han contemplado y han sobrevivido) hace retroceder la oscuridad con luz y muy poca consideración por los tonos de gris.
+
+      En términos de juego, la Fe Verdadera se mide como un Rasgo que va de uno a cinco puntos. No es Atributo, Habilidad ni Trasfondo, sino un Rasgo único que se mide con independencia de todos los demás.
+
+      ### Recibir Fe Verdadera
+
+      Nadie nace con Fe Verdadera. Hay que ganársela. Para hacerlo, quien la esgrime debe primero ser probado, llevado al límite y, de alguna forma, sobrevivir. Al hacerlo, dirige su mirada hacia el Sol y el cielo azul y ve que su vida y todo lo demás tienen un propósito más amplio y mayor. La forma en que su Fe se manifiesta no depende de religión o tradición. Ni el fervor religioso ni la erudición son un requisito. Todo lo que se necesita es un terrible encuentro con el mal, una experiencia cercana a la muerte por causas sobrenaturales y encontrar un propósito más amplio y mayor para la segunda vida recibida.
+
+      Aunque se manifiesta casi en su totalidad entre los seres humanos, quizá un Condenado entre un millón posea Fe Verdadera. Por lo general, los que lo hacen proceden del Camino de la Humanidad, en especial de la Senda de la Iluminación, o del Camino del Cielo. Es posible que otros Caminos permitan manifestar Fe Verdadera, pero sólo con la aprobación del Narrador.
+
+      Ningún personaje jugador puede comenzar la crónica con más de un punto de Fe Verdadera. En términos de juego, este Rasgo no es un Mérito ni cuesta puntos de Experiencia; es una elección del jugador con la aprobación del Narrador.
+
+      ### Incrementar la Fe
+
+      Los incrementos en Fe Verdadera sólo deberían darse con la aprobación del Narrador como manifestación de la historia que se narra. No hay sistemas abstractos para reflejar la ganancia o pérdida de este tipo de Fe. En su lugar, los Narradores deben seguir el pulso de las historias de los personajes y ajustar este Rasgo tras períodos de intensa duda, enormes éxitos, experiencias cercanas a la muerte o la destrucción de un mal particularmente atroz. Por supuesto, para adaptarse a los demás personajes de la crónica, el Narrador puede abstraer más esas ideas. Quizá ser testigo del nacimiento de un potrillo en el momento adecuado puede aumentar la Fe Verdadera con la misma facilidad que matar a un Príncipe vampiro.
+
+      En términos más específicos del juego, un incremento en un Camino o una Virtud puede ser un buen momento para replantearse el nivel de Fe del personaje.
+
+      ### Perder la Fe
+
+      Al no ser la Fe Verdadera una manifestación de todos los aspectos de la fe humana, sino más bien una expresión específica de ira y belleza divinas, las prácticas y la ética de la religión pueden retorcerse y cambiar mientras sean personas las que actúen como recipientes de la misma. Aun así, romper algunos tabúes es imperdonable y, si los Fieles caen en un acto que extiende la oscuridad en vez de hacerla retroceder, el jugador debe hacer una tirada de Conciencia a dificultad 9. Un fallo debería reflejarse en la pérdida temporal de un nivel de Fe Verdadera. Que el punto regrese alguna vez depende del comportamiento del personaje y sus actos de devoción y sacrificio en nombre de sus creencias.
+
+      Un personaje cuya puntuación de Camino baje de siete puntos pierde su Fe Verdadera. Si vuelve a los siete puntos, puede recuperarla, pero comenzaría de nuevo con un único nivel.
+
+      ### Sistemas para la Fe Verdadera
+
+      La fe es un concepto abstracto y es difícil de comunicar mediante tiradas y Poderes. Esto es sólo un marco para describir algunas manifestaciones de la Fe Verdadera, un punto de partida, no la totalidad de las posibilidades.
+
+      Los Fieles obtienen los siguientes beneficios especiales:
+
+      - Cada nivel de Fe Verdadera concede al Fiel un punto permanente de Fuerza de Voluntad adicional.
+      - La Fe Verdadera es un escudo contra los Poderes sobrenaturales. Cada vez que un un Fiel fuera a verse directamente afectado por un Poder sobrenatural, Disciplina vampírica, manifestación fantasmal o brujería, puede gastar un punto de Fuerza de Voluntad para resistir el Poder. Se resta su nivel de Fe Verdadera de los éxitos obtenidos contra él. Esta capacidad afecta a todos los Poderes que pudieran causarle daño o coaccionarlo. Cuando esta tirada se usa para resistir Poderes de Daimonion, su puntuación cuenta doble.
+
+      #### Niveles de Fe Verdadera
+
+      Las limitaciones deberían aligerarse según el personaje manifieste en mayor medida sus creencias. Así, los personajes con cinco puntos en Fe Verdadera deberían mostrar Poderes no resumidos aquí, ya que deberían ser capaces no sólo de hacer retroceder la oscuridad, sino de crear luz. Quizá el poder superior en el que creían al principio no existía anteriormente, pero podría hacerlo ahora mediante devoción y fuerza de voluntad.
+  - name: Plegaria
+    action: main
+    level: 5
+    effect: Oírle rezar obliga a los cainitas a tirar Rötschreck a D9
+    bookText: |-
+      ••••• El Fiel es una brillante manifestación de luz interior, un faro viviente de lo que cree que es justo y bueno. Escucharlo orar o predicar, susurrar poemas o sencillamente hablar amablemente llena a cualquier criatura antinatural de un profundo asco por todos y cada uno de los pecados que haya cometido. En esos momentos, la criatura no tiene duda alguna de que su naturaleza es detestable. Los vampiros deben tirar para resistir el Rötschreck a dificultad 9; si no lo logran, deberán huir durante el resto de la escena. Si no pueden huir, se encogerán en un rincón y se causarán daño físico para tratar de poner fin a su agonía interior. Otros tipos de criaturas de las sombras reaccionan de forma similar. Más tarde, el monstruo puede aprovechar la oportunidad para redimirse; subir la puntuación de Camino cuesta la mitad de lo normal. Si no lo hace durante la historia siguiente, pierde automáticamente un punto de Camino y otro en su Virtud más alta, ya que goza de la monstruosidad y huye de la luz.
+
+      ## Fe Verdadera
+
+      Hay cuatrocientos millones de humanos que viven y respiran, nacen y mueren, y de ellos, la mayor parte sólo dice creer en un poder superior. Así es la naturaleza humana: creer en algo mayor “por si acaso”.
+
+      Para unas pocas personas, la fe va más allá. Esas personas proceden de todos los ámbitos de la vida, pero en especial, de entre aquéllos que han sido expuestos a las verdaderas manifestaciones de la maldad y el terror que acechan en las sombras de esta era. Para estos pocos agraciados, la fe no es sólo una palabra para describir el tiempo que pasas en la iglesia o la cantidad de dinero que donas al sacerdote local. Para ellos, la fe es una manifestación cruda pero potente de voluntad y pensamiento positivo concentrada, mediante el acto de creer, en una forma especialmente adecuada para hacer retroceder la oscuridad. Puede adoptar muchas formas, como curación, compasión o esfuerzos conjuntos para construir civilizaciones o hacer temblar los cielos. Sin embargo, cuando esa manifestación se produce, está perfectamente adecuada para reaccionar frente al mal. Puede decirse que es una evolución natural de la humanidad en relación al creciente número de pérfidos monstruos que acechan en la noche. La Fe Verdadera es la devota creencia en la justicia, la belleza y la luz, y brilla más que el fuego.
+
+      Ser testigo de la Fe Verdadera es algo hermoso y fortalecedor, y es así como se extiende. Ser el objetivo de ésta es sufrir una agonía fría y poderosa que quema con la decisión con la que la luz del Sol calienta la tierra y consume el pecado. La Fe Verdadera (como suelen llamarla los Cainitas que la han contemplado y han sobrevivido) hace retroceder la oscuridad con luz y muy poca consideración por los tonos de gris.
+
+      En términos de juego, la Fe Verdadera se mide como un Rasgo que va de uno a cinco puntos. No es Atributo, Habilidad ni Trasfondo, sino un Rasgo único que se mide con independencia de todos los demás.
+
+      ### Recibir Fe Verdadera
+
+      Nadie nace con Fe Verdadera. Hay que ganársela. Para hacerlo, quien la esgrime debe primero ser probado, llevado al límite y, de alguna forma, sobrevivir. Al hacerlo, dirige su mirada hacia el Sol y el cielo azul y ve que su vida y todo lo demás tienen un propósito más amplio y mayor. La forma en que su Fe se manifiesta no depende de religión o tradición. Ni el fervor religioso ni la erudición son un requisito. Todo lo que se necesita es un terrible encuentro con el mal, una experiencia cercana a la muerte por causas sobrenaturales y encontrar un propósito más amplio y mayor para la segunda vida recibida.
+
+      Aunque se manifiesta casi en su totalidad entre los seres humanos, quizá un Condenado entre un millón posea Fe Verdadera. Por lo general, los que lo hacen proceden del Camino de la Humanidad, en especial de la Senda de la Iluminación, o del Camino del Cielo. Es posible que otros Caminos permitan manifestar Fe Verdadera, pero sólo con la aprobación del Narrador.
+
+      Ningún personaje jugador puede comenzar la crónica con más de un punto de Fe Verdadera. En términos de juego, este Rasgo no es un Mérito ni cuesta puntos de Experiencia; es una elección del jugador con la aprobación del Narrador.
+
+      ### Incrementar la Fe
+
+      Los incrementos en Fe Verdadera sólo deberían darse con la aprobación del Narrador como manifestación de la historia que se narra. No hay sistemas abstractos para reflejar la ganancia o pérdida de este tipo de Fe. En su lugar, los Narradores deben seguir el pulso de las historias de los personajes y ajustar este Rasgo tras períodos de intensa duda, enormes éxitos, experiencias cercanas a la muerte o la destrucción de un mal particularmente atroz. Por supuesto, para adaptarse a los demás personajes de la crónica, el Narrador puede abstraer más esas ideas. Quizá ser testigo del nacimiento de un potrillo en el momento adecuado puede aumentar la Fe Verdadera con la misma facilidad que matar a un Príncipe vampiro.
+
+      En términos más específicos del juego, un incremento en un Camino o una Virtud puede ser un buen momento para replantearse el nivel de Fe del personaje.
+
+      ### Perder la Fe
+
+      Al no ser la Fe Verdadera una manifestación de todos los aspectos de la fe humana, sino más bien una expresión específica de ira y belleza divinas, las prácticas y la ética de la religión pueden retorcerse y cambiar mientras sean personas las que actúen como recipientes de la misma. Aun así, romper algunos tabúes es imperdonable y, si los Fieles caen en un acto que extiende la oscuridad en vez de hacerla retroceder, el jugador debe hacer una tirada de Conciencia a dificultad 9. Un fallo debería reflejarse en la pérdida temporal de un nivel de Fe Verdadera. Que el punto regrese alguna vez depende del comportamiento del personaje y sus actos de devoción y sacrificio en nombre de sus creencias.
+
+      Un personaje cuya puntuación de Camino baje de siete puntos pierde su Fe Verdadera. Si vuelve a los siete puntos, puede recuperarla, pero comenzaría de nuevo con un único nivel.
+
+      ### Sistemas para la Fe Verdadera
+
+      La fe es un concepto abstracto y es difícil de comunicar mediante tiradas y Poderes. Esto es sólo un marco para describir algunas manifestaciones de la Fe Verdadera, un punto de partida, no la totalidad de las posibilidades.
+
+      Los Fieles obtienen los siguientes beneficios especiales:
+
+      - Cada nivel de Fe Verdadera concede al Fiel un punto permanente de Fuerza de Voluntad adicional.
+      - La Fe Verdadera es un escudo contra los Poderes sobrenaturales. Cada vez que un un Fiel fuera a verse directamente afectado por un Poder sobrenatural, Disciplina vampírica, manifestación fantasmal o brujería, puede gastar un punto de Fuerza de Voluntad para resistir el Poder. Se resta su nivel de Fe Verdadera de los éxitos obtenidos contra él. Esta capacidad afecta a todos los Poderes que pudieran causarle daño o coaccionarlo. Cuando esta tirada se usa para resistir Poderes de Daimonion, su puntuación cuenta doble.
+
+      #### Niveles de Fe Verdadera
+
+      Las limitaciones deberían aligerarse según el personaje manifieste en mayor medida sus creencias. Así, los personajes con cinco puntos en Fe Verdadera deberían mostrar Poderes no resumidos aquí, ya que deberían ser capaces no sólo de hacer retroceder la oscuridad, sino de crear luz. Quizá el poder superior en el que creían al principio no existía anteriormente, pero podría hacerlo ahora mediante devoción y fuerza de voluntad.

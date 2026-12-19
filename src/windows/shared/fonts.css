@@ -1,0 +1,49 @@
+@import '@fontsource/alegreya-sans/latin-400.css';
+@import '@fontsource/alegreya-sans/latin-ext-400.css';
+@import '@fontsource/alegreya-sans/latin-400-italic.css';
+@import '@fontsource/alegreya-sans/latin-ext-400-italic.css';
+@import '@fontsource/alegreya-sans/latin-500.css';
+@import '@fontsource/alegreya-sans/latin-ext-500.css';
+@import '@fontsource/alegreya-sans/latin-700.css';
+@import '@fontsource/alegreya-sans/latin-ext-700.css';
+@import '@fontsource/grenze/latin-500.css';
+@import '@fontsource/grenze/latin-ext-500.css';
+@import '@fontsource-variable/alegreya/wght.css';
+@import '@fontsource-variable/alegreya/wght-italic.css';
+
+:root {
+  --notes: 'Alegreya Sans', 'Alegreya Variable', sans-serif;
+  --voice-face: 'Alegreya Variable', serif;
+  --title: 'Grenze', 'Alegreya Variable', serif;
+
+  --leaf: #141b18;
+  --desk: #19221f;
+  --raised: #222d29;
+  --raised-2: #2b3833;
+  --line: #2c3934;
+  --ink: #c9cbbd;
+  --bright: #f1ecdc;
+  --dim: #929b8f;
+  /* Anything that can be followed or touched. */
+  --link: #93c9b3;
+  /* Live right now: on the TV, sounding, acting. */
+  --live: #f2684a;
+  /* Words to say aloud. */
+  --voice: #a3b3ea;
+  --moon: #e9e1bd;
+  --star: #f3c63f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  color: var(--ink);
+  font-family: var(--notes);
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+}

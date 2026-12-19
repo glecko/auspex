@@ -1,0 +1,245 @@
+/* What is sent to the print shop, in real units. The preview shows the same at another scale. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.paper {
+  position: relative;
+  overflow: hidden;
+  width: var(--width);
+  height: var(--height);
+  background: #fff;
+  color: #20150c;
+  font-size: 12pt;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  letter-spacing: normal;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.paper[data-mono='true'] {
+  color: #000;
+}
+
+.paper-page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--width);
+  height: var(--height);
+}
+
+.paper-background,
+.paper-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.paper-image[data-bleed='false'] {
+  object-fit: contain;
+}
+
+.paper-box {
+  position: absolute;
+  overflow: hidden;
+}
+
+.paper-trim {
+  display: none;
+}
+
+.paper-columns {
+  width: 100%;
+  height: 100%;
+  column-count: 1;
+  column-gap: 0;
+  column-fill: auto;
+}
+
+.paper-fitted {
+  display: flex;
+  flex-direction: column;
+}
+
+.paper[data-type='poster'] .paper-fitted {
+  justify-content: center;
+  text-align: center;
+}
+
+/* --- Text --- */
+
+.paper-text > * {
+  margin: 0;
+}
+
+.paper-text > * + * {
+  margin-top: 0.7em;
+}
+
+.paper-text p,
+.paper-text li {
+  text-wrap: pretty;
+  orphans: 2;
+  widows: 2;
+}
+
+.paper-text :is(h1, h2, h3, h4, h5, h6) {
+  break-after: avoid;
+  color: #7c1d12;
+  font-size: 1.15em;
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.paper[data-mono='true'] :is(h1, h2, h3, h4, h5, h6) {
+  color: inherit;
+}
+
+.paper-text h1 {
+  font-size: 1.9em;
+}
+
+.paper-text h2 {
+  font-size: 1.45em;
+}
+
+.paper-text blockquote {
+  font-style: italic;
+}
+
+.paper-text blockquote p {
+  margin: 0;
+}
+
+.paper-text blockquote p + p {
+  margin-top: 0.35em;
+}
+
+.paper-text :is(ul, ol) {
+  padding-left: 1.2em;
+}
+
+.paper-text li + li {
+  margin-top: 0.25em;
+}
+
+.paper-text pre {
+  font: inherit;
+  white-space: pre-wrap;
+}
+
+.paper-text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.paper-text :is(td, th) {
+  padding: 0.25em 0.5em;
+  border-bottom: 0.2mm solid currentColor;
+  text-align: left;
+  vertical-align: top;
+}
+
+.paper-text img {
+  display: block;
+  max-width: 100%;
+  max-height: 60mm;
+  margin-inline: auto;
+  break-inside: avoid;
+}
+
+.paper[data-type='card'] .paper-text {
+  line-height: 1.25;
+}
+
+.paper[data-type='card'] :is(h1, h2) {
+  padding-bottom: 0.3em;
+  border-bottom: 0.25mm solid currentColor;
+  font-size: 1.4em;
+  text-align: center;
+}
+
+.paper[data-type='card'] img:not(.paper-image, .paper-background) {
+  max-height: 32mm;
+}
+
+.paper[data-type='poster'] :is(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.paper[data-type='poster'] img:not(.paper-image, .paper-background) {
+  max-height: 120mm;
+}
+
+/* --- Sheets of cards --- */
+
+.card-sheet {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.card-place {
+  position: absolute;
+}
+
+.cut {
+  position: absolute;
+  width: 5mm;
+  height: 0.1mm;
+  background: #000;
+  print-color-adjust: exact;
+}
+
+.cut[data-down] {
+  width: 0.1mm;
+  height: 5mm;
+}
+
+/* --- Preview --- */
+
+.preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.preview .paper {
+  container-type: inline-size;
+  width: auto;
+  height: auto;
+  aspect-ratio: calc(var(--width) / 1mm) / calc(var(--height) / 1mm);
+  box-shadow: 0 4px 18px #0008;
+}
+
+.preview .paper-page {
+  scale: calc(100cqw / var(--width));
+  transform-origin: 0 0;
+}
+
+.preview [data-mono='true'] img {
+  filter: grayscale(1);
+}
+
+.preview .paper-trim {
+  position: absolute;
+  inset: calc(var(--bleed) * (100cqw / var(--width)));
+  display: block;
+  outline: 1px dashed #b3261e;
+}
+
+.preview .paper[data-overflow='true'] {
+  outline: 2px solid #d0432f;
+}

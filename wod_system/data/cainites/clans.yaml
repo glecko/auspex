@@ -1,0 +1,27 @@
+# Disciplines of each clan. They are cheaper for its members.
+disciplines:
+  Ahrimanes: [Animalismo, Potencia, Spiritus]
+  Assamita: [Celeridad, Extinción (Cruscitus), Extinción (Hematus), Ofuscación]
+  Baali: [Daemonium, Ofuscación, Presencia]
+  Brujah: [Celeridad, Potencia, Presencia]
+  Capadocio: [Auspex, Fortaleza, Necromancia (Osario), Necromancia (Podredumbre), Necromancia (Cadáver)]
+  Gangrel: [Animalismo, Fortaleza, Protean]
+  Gárgola: [Fortaleza, Potencia, Vuelo]
+  Lasombra: [Dominación, Obtenebración, Potencia]
+  Malkavian: [Auspex, Dementación, Ofuscación]
+  Nosferatu: [Animalismo, Ofuscación, Potencia]
+  Ravnos: [Animalismo, Fortaleza, Quimerismo]
+  Setita: [Ofuscación, Presencia, Serpentis]
+  Toreador: [Auspex, Celeridad, Presencia]
+  Tremere: [Auspex, Dominación, Potestas Vitae]
+  Tzimisce: [Animalismo, Auspex, Vicisitud]
+  Ventrue: [Dominación, Fortaleza, Presencia]
+
+# Abilities on the sheets of a clan's members only, at the end of the column named. Anybody else who learns one has it too.
+abilities:
+  Tzimisce:
+    Técnicas: [Artesanía Corporal]
+
+# Whoever has none of an ability rolls this trait instead, at this much more difficulty.
+fallbacks:
+  Artesanía Corporal: { trait: Medicina, difficulty: 2 }

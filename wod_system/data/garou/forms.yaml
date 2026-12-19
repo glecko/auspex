@@ -1,0 +1,159 @@
+# The forms of every garou, from Hombre Lobo: El Apocalipsis, edición 20º aniversario. Their claws and bites follow the house rules.
+# Each power changes into its form; the garou's own form is the one in their file.
+name: Formas garou
+# The shape the sheet describes, which is no form of its own. `shift`, here and in each form, is the difficulty of changing from it.
+natural: { name: Homínido, shift: 6 }
+# Each breed with the form it is born in, where changing needs no roll. Homínidos and Lupus heal there as humans do.
+breeds:
+  Homínido: { form: Homínido }
+  Metis: { form: Crinos, regenerates: true }
+  Lupus: { form: Lupus }
+# A change passes through every form between, in this order after the natural shape: one success for each.
+forms:
+  - name: Cambiar a Glabro
+    action: additional
+    bookText: |-
+      **Glabro:** Cambios en Atributos: Fuerza +2, Resistencia +2, Manipulación –2, Apariencia –1. Dificultad para cambiar desde esta forma: 7.
+
+      La forma Glabro es bípeda y no muestra garras ni colmillos evidentes, pero su parecido con un ser humano acaba aquí: un Garou que cambia a Glabro gana entre un 100% y un 200% de masa corporal (todo músculo) y unos 15 cm de altura. El vello corporal se hace más abundante, los dientes y uñas se alargan (aunque no lo suficiente como para infligir un daño especial), la frente se echa hacia atrás, modificando su inclinación y el personaje adopta un aspecto inmenso y amenazador.
+
+      Los hombres lobo en Glabro pueden hablar la lengua Garou y manejarse con el lenguaje humano sin demasiados problemas. Sin embargo, cuando utilizan el lenguaje humano emiten sonidos ásperos y guturales. Aunque los Garou pueden usar esta forma para interactuar con la sociedad humana, no suelen hacerlo, pues resulta demasiado tosca y es fácil de recordar.
+
+      **Cambiar de forma:** Cambiar de forma requiere una tirada de Resistencia + Impulso Primario. La dificultad variará dependiendo de la forma inicial del personaje; además, el número de éxitos necesarios también variará dependiendo de la forma que desee adoptar el personaje, pues deberá pasar por todas las formas intermedias antes de alcanzar la deseada. Por lo tanto, el jugador deberá conseguir un éxito para empezar a cambiar y a continuación, otro más por cada forma por la que deba “pasar” antes de llegar a la deseada.
+
+      Si el personaje desea cambiar a su forma de raza, el cambio será automático e instantáneo, independientemente del número de formas por las que se tenga que pasar. Esto mismo sucede si el jugador gasta un punto de Rabia para activar el cambio. La ropa que lleve el personaje cuando cambie quedará destrozada, a no ser que esté dedicada (véase el Rito del Talismán Dedicado); en este caso, se mezclarán con el cuerpo del personaje y reaparecerán cuando vuelva a asumir la forma Homínida.
+
+      **Garras:** Al desgarrar a su objetivo con sus afiladas garras, un hombre lobo inflige daño agravado a su oponente cuando está en Forma Crinos e Hispo, y daño contundente en Forma Glabro o Lupus.
+      Disponible para: Crinos o Hispo (agravado), Glabro o Lupus (contundente).
+      Tirada: Destreza + Pelea. Dificultad: 6. Daño: Fuerza + 2.
+
+      **Mordisco:** El ataque más básico utilizado por criaturas con dientes, morder, implica... bueno, morder. Los Garou y los vampiros infligen daño agravado con sus mordiscos, mientras que muchas otras criaturas hacen daño letal. A discreción del Narrador, los Garou en Forma Glabro pueden morder a un objetivo a dificultad 8, infligiendo Fuerza –1 de daño letal.
+      Disponible para: Crinos, Hispo, Lupus.
+      Tirada: Destreza + Pelea. Dificultad: 5. Daño: Fuerza + 1.
+    traits: [Resistencia, Impulso Primario]
+    effect: Un éxito por cada forma hasta llegar, a la dificultad de la forma de partida. Con 1 Rabia, o a su forma de raza, al instante
+    form:
+      name: Glabro
+      shift: 7
+      bonus: { Fuerza: 2, Resistencia: 2, Manipulación: -2, Apariencia: -1 }
+      powers:
+        - name: Mordisco
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 8
+          damage: { type: l, traits: [Fuerza], bonus: -1 }
+        - name: Garras
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 6
+          damage: { type: a, traits: [Fuerza], bonus: 2 }
+  - name: Cambiar a Crinos
+    action: additional
+    bookText: |-
+      **Crinos:** Cambios en Atributos: Fuerza +4, Destreza +1, Resistencia +3, Manipulación 0, Apariencia 0. Dificultad para cambiar desde esta forma: 6.
+
+      Esta forma se conoce cariñosamente como “la gruñidora bestia mortal de casi tres metros”. Un hombre lobo en Crinos sólo quiere hacer una cosa: matar. Crinos es la forma natural de todos los Garou de raza metis y ni siquiera otros hombres lobo osan enfrentarse a un Garou en esta forma. Al cambiar de Glabro a Crinos, el Garou multiplica su altura y gana entre un 100% y un 200% de peso. Su cabeza se convierte en la de un lobo y sus dientes y garras están totalmente desarrollados. Los brazos se alargan y son simiescos, permitiendo que el hombre lobo pueda moverse sobre dos o cuatro patas. La aparición de un rabo le ayuda a mantener el equilibrio. Un hombre lobo que adopte la forma de guerra puede hablar perfectamente en la lengua Garou y conversará toscamente con otros lobos. Su lenguaje humano se reducirá a una o dos palabras seguidas (sus frases favoritas son: “¡Wyrm!” y “¡Matar!”). Expresar cualquier cosa más compleja requerirá el gasto de un punto de Gnosis. Ten en cuenta que las penalizaciones en Manipulación y Apariencia no se aplicarán sobre otros Garou, que hablan ese idioma y están acostumbrados a la forma de guerra.
+
+      **Cambiar de forma:** Cambiar de forma requiere una tirada de Resistencia + Impulso Primario. La dificultad variará dependiendo de la forma inicial del personaje; además, el número de éxitos necesarios también variará dependiendo de la forma que desee adoptar el personaje, pues deberá pasar por todas las formas intermedias antes de alcanzar la deseada. Por lo tanto, el jugador deberá conseguir un éxito para empezar a cambiar y a continuación, otro más por cada forma por la que deba “pasar” antes de llegar a la deseada.
+
+      Si el personaje desea cambiar a su forma de raza, el cambio será automático e instantáneo, independientemente del número de formas por las que se tenga que pasar. Esto mismo sucede si el jugador gasta un punto de Rabia para activar el cambio. La ropa que lleve el personaje cuando cambie quedará destrozada, a no ser que esté dedicada (véase el Rito del Talismán Dedicado); en este caso, se mezclarán con el cuerpo del personaje y reaparecerán cuando vuelva a asumir la forma Homínida.
+
+      **Garras:** Al desgarrar a su objetivo con sus afiladas garras, un hombre lobo inflige daño agravado a su oponente cuando está en Forma Crinos e Hispo, y daño contundente en Forma Glabro o Lupus.
+      Disponible para: Crinos o Hispo (agravado), Glabro o Lupus (contundente).
+      Tirada: Destreza + Pelea. Dificultad: 6. Daño: Fuerza + 2.
+
+      **Mordisco:** El ataque más básico utilizado por criaturas con dientes, morder, implica... bueno, morder. Los Garou y los vampiros infligen daño agravado con sus mordiscos, mientras que muchas otras criaturas hacen daño letal. A discreción del Narrador, los Garou en Forma Glabro pueden morder a un objetivo a dificultad 8, infligiendo Fuerza –1 de daño letal.
+      Disponible para: Crinos, Hispo, Lupus.
+      Tirada: Destreza + Pelea. Dificultad: 5. Daño: Fuerza + 1.
+    traits: [Resistencia, Impulso Primario]
+    effect: Un éxito por cada forma hasta llegar, a la dificultad de la forma de partida. Con 1 Rabia, o a su forma de raza, al instante
+    form:
+      name: Crinos
+      shift: 6
+      # Garou start every fight in Crinos, unless the fight says otherwise.
+      start: true
+      bonus: { Fuerza: 4, Destreza: 1, Resistencia: 3 }
+      set: { Manipulación: 0, Apariencia: 0 }
+      powers:
+        - name: Mordisco
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 5
+          damage: { type: l, traits: [Fuerza], bonus: 1 }
+        - name: Garras
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 6
+          damage: { type: a, traits: [Fuerza], bonus: 2 }
+  - name: Cambiar a Hispo
+    action: additional
+    bookText: |-
+      **Hispo:** Cambios en Atributos: Fuerza +3, Destreza +2, Resistencia +3, Manipulación 0. Dificultad para cambiar desde esta forma: 7.
+
+      La forma Hispo se parece a la de un lobo normal, del mismo modo que la Glabro se parece a la de un humano normal. Un hombre lobo en Hispo parece un temible lobo prehistórico. Su cabeza y mandíbulas son imponentes, incluso más que en Crinos, y su mordisco inflige un dado adicional de daño. El Hispo puede alzarse sobre sus patas traseras si es necesario, pero se siente mucho más cómodo sobre sus cuatro patas. La forma Hispo tiene un peso similar a la Crinos, pero su posición sobre las cuatro patas le permite correr a mayor velocidad. La dificultad de Percepción se reduce un punto. Sus sentidos están aguzados, aunque no son tan agudos como los de la forma Lupus. Un hombre lobo en Hispo carece de manos, así que sólo podrá coger objetos con la boca. Un Garou en Hispo puede hablar con los Garou y los lobos con relativa facilidad, pero cualquier idioma humano requerirá un punto de Fuerza de Voluntad e incluso así, quedará limitado a un par de sílabas.
+
+      **Cambiar de forma:** Cambiar de forma requiere una tirada de Resistencia + Impulso Primario. La dificultad variará dependiendo de la forma inicial del personaje; además, el número de éxitos necesarios también variará dependiendo de la forma que desee adoptar el personaje, pues deberá pasar por todas las formas intermedias antes de alcanzar la deseada. Por lo tanto, el jugador deberá conseguir un éxito para empezar a cambiar y a continuación, otro más por cada forma por la que deba “pasar” antes de llegar a la deseada.
+
+      Si el personaje desea cambiar a su forma de raza, el cambio será automático e instantáneo, independientemente del número de formas por las que se tenga que pasar. Esto mismo sucede si el jugador gasta un punto de Rabia para activar el cambio. La ropa que lleve el personaje cuando cambie quedará destrozada, a no ser que esté dedicada (véase el Rito del Talismán Dedicado); en este caso, se mezclarán con el cuerpo del personaje y reaparecerán cuando vuelva a asumir la forma Homínida.
+
+      **Garras:** Al desgarrar a su objetivo con sus afiladas garras, un hombre lobo inflige daño agravado a su oponente cuando está en Forma Crinos e Hispo, y daño contundente en Forma Glabro o Lupus.
+      Disponible para: Crinos o Hispo (agravado), Glabro o Lupus (contundente).
+      Tirada: Destreza + Pelea. Dificultad: 6. Daño: Fuerza + 2.
+
+      **Mordisco:** El ataque más básico utilizado por criaturas con dientes, morder, implica... bueno, morder. Los Garou y los vampiros infligen daño agravado con sus mordiscos, mientras que muchas otras criaturas hacen daño letal. A discreción del Narrador, los Garou en Forma Glabro pueden morder a un objetivo a dificultad 8, infligiendo Fuerza –1 de daño letal.
+      Disponible para: Crinos, Hispo, Lupus.
+      Tirada: Destreza + Pelea. Dificultad: 5. Daño: Fuerza + 1.
+    traits: [Resistencia, Impulso Primario]
+    effect: Un éxito por cada forma hasta llegar, a la dificultad de la forma de partida. Con 1 Rabia, o a su forma de raza, al instante
+    form:
+      name: Hispo
+      shift: 7
+      bonus: { Fuerza: 3, Destreza: 2, Resistencia: 3 }
+      set: { Manipulación: 0 }
+      powers:
+        - name: Mordisco
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 5
+          damage: { type: l, traits: [Fuerza], bonus: 2 }
+        - name: Garras
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 6
+          damage: { type: a, traits: [Fuerza], bonus: 2 }
+  - name: Cambiar a Lupus
+    action: additional
+    bookText: |-
+      **Lupus:** Cambios en Atributos: Fuerza +1, Destreza +2, Resistencia +2, Manipulación 0. Dificultad para cambiar desde esta forma: 6.
+
+      Es el estado natural de los Garou lupus. La forma pura de lobo es feroz y se mueve por instinto. Utilizada principalmente para rastrear y viajar, el cambio de Hispo a Lupus provoca que el Garou pierda una gran cantidad de músculo y masa corporal. Su mandíbula y sus garras se reducen considerablemente (un homínido o metis en Lupus puede provocar daño agravado con sólo un mordisco, y un lupus en su forma de raza puede provocar daño letal). La forma Lupus permite correr al doble de la velocidad humana (véase Movimiento) y es mucho más perceptiva. Todas las dificultades de Percepción de un Garou en Lupus se reducirán en dos puntos. El Lupus parece un lobo normal en todos los aspectos y propósitos. La apariencia exacta de la forma Lupus de un Garou dependerá de su tribu.
+
+      **Cambiar de forma:** Cambiar de forma requiere una tirada de Resistencia + Impulso Primario. La dificultad variará dependiendo de la forma inicial del personaje; además, el número de éxitos necesarios también variará dependiendo de la forma que desee adoptar el personaje, pues deberá pasar por todas las formas intermedias antes de alcanzar la deseada. Por lo tanto, el jugador deberá conseguir un éxito para empezar a cambiar y a continuación, otro más por cada forma por la que deba “pasar” antes de llegar a la deseada.
+
+      Si el personaje desea cambiar a su forma de raza, el cambio será automático e instantáneo, independientemente del número de formas por las que se tenga que pasar. Esto mismo sucede si el jugador gasta un punto de Rabia para activar el cambio. La ropa que lleve el personaje cuando cambie quedará destrozada, a no ser que esté dedicada (véase el Rito del Talismán Dedicado); en este caso, se mezclarán con el cuerpo del personaje y reaparecerán cuando vuelva a asumir la forma Homínida.
+
+      **Garras:** Al desgarrar a su objetivo con sus afiladas garras, un hombre lobo inflige daño agravado a su oponente cuando está en Forma Crinos e Hispo, y daño contundente en Forma Glabro o Lupus.
+      Disponible para: Crinos o Hispo (agravado), Glabro o Lupus (contundente).
+      Tirada: Destreza + Pelea. Dificultad: 6. Daño: Fuerza + 2.
+
+      **Mordisco:** El ataque más básico utilizado por criaturas con dientes, morder, implica... bueno, morder. Los Garou y los vampiros infligen daño agravado con sus mordiscos, mientras que muchas otras criaturas hacen daño letal. A discreción del Narrador, los Garou en Forma Glabro pueden morder a un objetivo a dificultad 8, infligiendo Fuerza –1 de daño letal.
+      Disponible para: Crinos, Hispo, Lupus.
+      Tirada: Destreza + Pelea. Dificultad: 5. Daño: Fuerza + 1.
+    traits: [Resistencia, Impulso Primario]
+    effect: Un éxito por cada forma hasta llegar, a la dificultad de la forma de partida. Con 1 Rabia, o a su forma de raza, al instante
+    form:
+      name: Lupus
+      shift: 6
+      bonus: { Fuerza: 1, Destreza: 2, Resistencia: 2 }
+      set: { Manipulación: 0 }
+      powers:
+        - name: Mordisco
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 5
+          damage: { type: l, traits: [Fuerza], bonus: 1 }
+        - name: Garras
+          action: main
+          traits: [Destreza, Pelea]
+          difficulty: 6
+          damage: { type: a, traits: [Fuerza], bonus: 2 }

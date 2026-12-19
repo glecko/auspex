@@ -1,0 +1,16 @@
+# The sheet of a garou: that of traits.yaml with these changes.
+
+# Added at the end of each column.
+abilities:
+  Talentos: [Impulso Primario]
+  Conocimientos: [Rituales]
+
+# Garou have neither disciplines nor virtues.
+disciplines: false
+virtues: false
+
+# Each has a permanent score, up to 10, and a temporary one that starts there and is spent,
+# like Fuerza de Voluntad and resolución. A power's cost names them by the key on the left.
+pools:
+  rage: Rabia
+  gnosis: Gnosis

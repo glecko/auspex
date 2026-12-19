@@ -1,0 +1,8 @@
+# Every cainite with at least one point in "needs" has this attack, with the pool and damage of its kind in ../weapons.yaml.
+# Its card adds the rules of that kind after its own.
+name: Morder
+kind: brawl
+type: l
+needs: Pelea
+customRules: |-
+  Hace daño letal, no agravado. Sin el +1 a la reserva ni al daño del manual.

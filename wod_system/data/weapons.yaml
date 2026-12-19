@@ -1,0 +1,77 @@
+# How each kind of weapon attacks. Celeridad and Potencia are added by the boosts of system.yaml.
+# A weapon only says its kind, and whatever it has that is not that of its kind.
+kinds:
+  brawl: { pool: [Destreza, Pelea], damage: [Fuerza], bonus: 0, type: c, rules: Combate cuerpo a cuerpo }
+  melee: { pool: [Destreza, Armas C.C.], damage: [Fuerza], bonus: 2, type: l, rules: Combate cuerpo a cuerpo }
+  distance: { pool: [Destreza, Tiro con Arco], damage: [Fuerza], bonus: 2, type: l, rules: Combate a distancia }
+  thrown: { pool: [Destreza, Atletismo], damage: [Fuerza], bonus: 2, type: l, rules: Combate a distancia }
+
+# To hit, unless the weapon says otherwise.
+difficulty: 6
+
+# Dice of defence of a shield: usually this many, and never more than the bearer's score in "limit".
+shield: { usual: 3, limit: Armas C.C. }
+
+# The rules of each kind of attack, shown for every weapon of that kind.
+rules:
+  - name: Combate cuerpo a cuerpo
+    bookText: |-
+      **Combate cuerpo a cuerpo:** Incluye el combate sin armas y con armas de combate cuerpo a cuerpo. El combate sin armas usa Destreza + Pelea y el combate con armas Destreza + Pelea con Armas. El combate sin armas suele producirse en un radio de un metro o yarda, mientras que el combate con armas suele hacerlo en uno de dos metros o yardas.
+
+      **Daño:** El número de dados usado para determinar el daño. Añade este número a los éxitos netos en la tirada inicial de ataque y tira luego el total.
+
+      **Agravado:** El daño agravado es un tipo de daño específico de los Cainitas y otras criaturas sobrenaturales. Los mortales tratan las heridas agravadas como si se tratara de heridas letales. El daño agravado es un reflejo de las debilidades de los vampiros como el fuego, la luz solar y los dientes y garras de los vampiros y los hombres lobo. Este daño sólo puede absorberse con Fortaleza.
+
+      **Penetrar armadura:** Algunas armas atraviesan la armadura. Si un arma tiene Penetrar Armadura: X, le niega a la víctima X dados de armadura para la absorción.
+
+      **Absorción:** Después de tirar el daño, las víctimas pueden absorberlo. Tira la reserva de dados de absorción (normalmente Resistencia + Fortaleza + Armadura) a dificultad 6. Cada éxito elimina un nivel de Salud de la herida sufrida. Siempre se permite tirar la absorción, pues un personaje no necesita usar una acción para absorber ni tampoco ser consciente del ataque.
+
+      **Mordisco:** Una vez que un vampiro (o Lupino) ha usado una maniobra de forcejeo, agarre o placaje con éxito, puede morder a su víctima en el siguiente turno para hacerle daño o alimentarse. Un mordisco como ataque causa daño agravado, pero no el Beso. Si muerde para alimentarse no causa daño pero sí el Beso y puede drenar hasta 3 puntos de Sangre por turno.
+      Reserva de dados: Destreza + Pelea + 1. Dificultad: Normal. Daño: Fuerza +1 (agravado).
+
+      **Agarre:** El atacante aferra y sujeta al adversario hasta la próxima acción de este último. En ese momento ambos combatientes se enfrentan mediante una tirada de Fuerza + Pelea; el sujeto permanece agarrado (incapaz de realizar acción alguna) hasta que obtenga más éxitos que el atacante.
+      Reserva de dados: Fuerza + Pelea. Dificultad: +1. Daño: Ninguno.
+
+      **Forcejeo:** El atacante forcejea con el objetivo. En el primer turno puede tirar un daño igual a su Fuerza. En los siguientes turnos ambos combatientes actúan según su orden de Iniciativa. Un combatiente puede infligir un daño igual a su Fuerza automáticamente o intentar escapar del forcejeo. No se permite ninguna otra acción hasta que uno de los oponentes logre soltarse. Para liberarse en lugar de causar daño, hay que hacer una tirada enfrentada de Fuerza + Pelea. Si el personaje que quiere escapar obtiene más éxitos, se libera; si no, el forcejeo continúa.
+      Reserva de dados: Fuerza + Pelea. Dificultad: Normal. Daño: Fuerza.
+
+      **Placaje:** El atacante se lanza sobre su oponente y lo derriba. Si tiene éxito, ambos contendientes deben tirar Destreza + Atletismo (dificultad 7) o quedar derribados. Aunque el personaje tenga éxito en la tirada, queda desequilibrado y tiene un +1 a la dificultad de todas sus acciones en el turno siguiente.
+      Reserva de dados: Destreza + Pelea. Dificultad: +1. Daño: Fuerza +1, derribo.
+
+      **Ataques por el flanco y por la espalda:** Los personajes que realizan ataques por el flanco del objetivo obtienen un dado adicional. Los que lo hacen por la espalda obtienen dos dados.
+
+      **Múltiples oponentes:** Un personaje que se enfrente a múltiples adversarios en combate cuerpo a cuerpo sufre una penalización acumulativa de +1 a la dificultad a todas las acciones por cada oponente después del primero (hasta un máximo de +4).
+
+      **Escudos y armas de parada:** Los personajes pueden portar escudos o armas diseñadas para defenderse de los ataques. Éstas aumentan la dificultad de los ataques que se realicen contra ellos. Además, también influyen en la dificultad de las maniobras de parada que emprenda el personaje.
+
+      **Defensa total:** Puedes renunciar al resto de acciones en un turno y dedicarte sólo a la defensa de tu personaje. En vez de usar las reglas normales para el combate con acciones múltiples, debes tirar la reserva completa para defenderte del primer ataque. Con cada ataque subsiguiente debe restarse de forma acumulativa un dado a la reserva. Si no te quedan dados, no puedes tirar. No hay penalizaciones a la dificultad cuando se usa una defensa total.
+  - name: Combate a distancia
+    bookText: |-
+      **Combate a distancia:** Tira Destreza + Tiro con Arco para arcos o Destreza + Atletismo para armas arrojadizas.
+
+      **Alcance:** Para las armas a distancia, esto señala cuántos metros (o yardas) puede usarse un arma sin penalizaciones. Puede usarse al doble de esa distancia con un +1 a la dificultad, o al triple con un +2. No pueden realizarse disparos a distancias mayores.
+
+      **Penetrar armadura:** Algunas armas atraviesan la armadura. Si un arma tiene Penetrar Armadura: X, le niega a la víctima X dados de armadura para la absorción.
+
+      **Apuntar:** El atacante suma un dado a su reserva de ataque para un único disparo por cada turno que pase apuntando. El número máximo de dados que se pueden obtener de esta manera es igual a la Percepción del personaje, y éste tiene que tener al menos un punto en Tiro con Arco (o Atletismo para las armas arrojadizas) para poder usar esta maniobra. Durante este tiempo el atacante no puede realizar ninguna acción aparte de apuntar. Además, no es posible apuntar a un objetivo que se esté moviendo más rápido que caminando.
+
+      **Cobertura:** Buscar cobertura aumenta la dificultad de un atacante para alcanzar a tu personaje. Los ataques a distancia realizados desde cobertura ven su dificultad incrementada en un punto menos que la dificultad para alcanzar los objetivos a cubierto.
+
+      | Cobertura | Dificultad para impactar | Dificultad para atacar |
+      | --- | --- | --- |
+      | Ligera (cuerpo a tierra) | +1 | Ninguna |
+      | Buena (tras un muro) | +2 | +1 |
+      | Excelente (sólo queda expuesta la cabeza) | +3 | +2 |
+
+      **Disparo de supresión:** Un arquero habilidoso puede contener el avance de un enemigo con el uso rápido y ágil de un arco. Realizar esta maniobra requiere poseer tres o más puntos en Tiro con Arco. Un arquero sólo puede usar esta maniobra a medio y largo alcance, y nunca como parte de una acción múltiple. Dispara un puñado de flechas frente a un oponente que está avanzando. Si el oponente se detiene, no está en peligro directo. Si éste sigue adelante, todas las maniobras defensivas que realice serán a una dificultad +2, y el ataque del arquero se realiza con –2 a la dificultad.
+      Reserva de dados: Destreza + Tiro con Arco. Dificultad: –2. Daño: Según el arma.
+
+      **Empalar:** Al igual que con estacar, un arquero puede atravesar el corazón de un oponente con un asta de madera causando efectos devastadores.
+      Reserva de dados: Destreza + Tiro con Arco. Dificultad: +3. Daño: Según el arma.
+
+      **Lluvia de flechas:** Un arquero con el entrenamiento adecuado puede disparar varias flechas en una rápida sucesión. Esto anula la prohibición de realizar múltiples ataques en un mismo turno. De esta manera, mediante el uso de acciones múltiples, pueden lanzarse tantas flechas como puntos en Tiro con Arco tenga un personaje. Recuerda que un ataque no puede realizarse a una dificultad 10 o superior. Sin embargo, sólo podrá beneficiarse de la maniobra de apuntar en el primer ataque.
+      Reserva de dados: Destreza + Tiro con Arco. Dificultad: Normal. Daño: Según el arma.
+
+      **Recargar:** Recargar armas mecánicas, como las ballestas, requiere cinco turnos menos un turno por punto en Tiro con Arco.
+
+      **Absorción:** Después de tirar el daño, las víctimas pueden absorberlo. Tira la reserva de dados de absorción (normalmente Resistencia + Fortaleza + Armadura) a dificultad 6. Cada éxito elimina un nivel de Salud de la herida sufrida. Siempre se permite tirar la absorción, pues un personaje no necesita usar una acción para absorber ni tampoco ser consciente del ataque.

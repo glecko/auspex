@@ -1,0 +1,43 @@
+.book-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1lh;
+}
+
+.book-text :is(.book-text-paragraph, .book-text-heading, .book-text-list) {
+  margin: 0;
+}
+
+.book-text .book-text-list {
+  padding-inline-start: 1.4em;
+}
+
+.book-text .book-text-list li + li {
+  margin-block-start: 0.35em;
+}
+
+.book-text .book-text-heading {
+  font-size: 1.05em;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.book-text :is(h1, h2).book-text-heading {
+  font-size: 1.25em;
+}
+
+.book-text table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.book-text :is(th, td) {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  padding: 0.2em 0.5em;
+  text-align: start;
+  vertical-align: top;
+}
+
+.book-text thead {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}

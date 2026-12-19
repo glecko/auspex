@@ -1,0 +1,46 @@
+body {
+  overflow: visible;
+  background: #fff;
+  color: #000;
+}
+
+#pages > * {
+  break-after: page;
+  break-inside: avoid;
+}
+
+#pages > :last-child {
+  break-after: auto;
+}
+
+.order {
+  box-sizing: border-box;
+  width: 210mm;
+  padding: 18mm 16mm;
+  font-family: 'Alegreya Sans', sans-serif;
+  line-height: 1.3;
+}
+
+.order h1 {
+  margin: 0 0 0.8em;
+  font-family: Grenze, serif;
+  font-size: 22pt;
+  font-weight: 500;
+}
+
+.order table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.order :is(td, th) {
+  padding: 0.4em 0.8em 0.4em 0;
+  border-bottom: 0.2mm solid #999;
+  text-align: left;
+  vertical-align: top;
+}
+
+.order td:first-child {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

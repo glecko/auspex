@@ -1,0 +1,33 @@
+# Traits of the character sheet, in the order and columns in which they are printed.
+attributes:
+  Físicos: [Fuerza, Destreza, Resistencia]
+  Sociales: [Carisma, Manipulación, Apariencia]
+  Mentales: [Percepción, Inteligencia, Astucia]
+
+abilities:
+  Talentos: [Alerta, Atletismo, Empatía, Intimidación, Liderazgo, Pelea, Prestidigitación, Subterfugio]
+  Técnicas: [Armas C.C., Comercio, Equitación, Expresión, Sigilo, Supervivencia, Tiro con Arco, Trato con Animales]
+  Conocimientos: [Academicismo, Investigación, Marcial, Medicina, Ocultismo, Política, Sabiduría Popular, Senescal, Teología]
+
+# With a slash, a character has only one of the two. The first is the usual one.
+virtues:
+  - Conciencia
+  - Autocontrol / Instinto
+  - Coraje
+
+willpower: Fuerza de Voluntad
+
+# Added to the D10.
+initiative: [Destreza, Astucia]
+
+# Other ways to write a trait that are recognised in the texts. Accents and capitals never matter.
+alsoWritten:
+  Armas C.C.: [Armas CC, Armas C.C, Armas cuerpo a cuerpo]
+  Trato con Animales: [Trato animales]
+  Fuerza de Voluntad: [Voluntad, FDV]
+
+# Only in the search box, where the first three letters of any trait are also enough.
+shortcuts:
+  cc: Armas C.C.
+  arco: Tiro con Arco
+  vol: Fuerza de Voluntad
