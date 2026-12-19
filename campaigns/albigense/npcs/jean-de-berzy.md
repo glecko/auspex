@@ -25,6 +25,9 @@ traits:
   Celeridad: 4
   Auspex: 3
   Presencia: 3
+  Conciencia: 3
+  Autocontrol: 2
+  Coraje: 5
   Fuerza de Voluntad: 6
 weapons:
   - name: Espada

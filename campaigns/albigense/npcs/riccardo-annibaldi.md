@@ -25,6 +25,9 @@ traits:
   Celeridad: 4
   Auspex: 3
   Presencia: 3
+  Conciencia: 4
+  Autocontrol: 3
+  Coraje: 3
   Fuerza de Voluntad: 6
 weapons:
   - name: Ballesta pesada

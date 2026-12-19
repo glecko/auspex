@@ -27,6 +27,9 @@ traits:
   Auspex: 2
   Dementación: 4
   Ofuscación: 3
+  Conciencia: 5
+  Autocontrol: 4
+  Coraje: 2
   Fuerza de Voluntad: 7
 weapons:
   - name: Ballesta ligera

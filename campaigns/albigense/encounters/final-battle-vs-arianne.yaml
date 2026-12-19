@@ -1,6 +1,17 @@
 id: final-battle-vs-arianne
-title: Final battle vs Arianne
+title: Batalla final en Minerve
 enemies:
   - npc: arianne-de-montpellier
+    reinforcement: true
   - npc: jean-de-berzy
   - npc: foucaud-de-berzy
+  - npc: caterina-di-pavia
+    reinforcement: true
+  - npc: amaury-vi-de-montfort
+  - npc: robert-ode-of-harbury
+  - npc: peire-rogier-de-cabaret
+    reinforcement: true
+  - npc: caballero
+  - npc: caballero
+  - npc: caballero
+  - npc: caballero

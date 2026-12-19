@@ -3,7 +3,27 @@ id: amaury-vi-de-montfort
 name: Amaury VI de Montfort
 aliases: [Amaury de Montfort]
 kind: mortal
+faith: 3
 portrait: img-amaury-de-montfort
+resolucion: 3
+traits:
+  Fuerza: 2
+  Destreza: 2
+  Resistencia: 5
+  Carisma: 1
+  Manipulación: 1
+  Apariencia: 1
+  Percepción: 1
+  Inteligencia: 1
+  Astucia: 3
+  Alerta: 2
+  Armas C.C.: 3
+  Equitación: 2
+  Fuerza de Voluntad: 4
+shield: 3
+weapons:
+  - name: Espada
+    kind: melee
 ---
 
 [Wikipedia](https://es.wikipedia.org/wiki/Amalarico_VI_de_Montfort)

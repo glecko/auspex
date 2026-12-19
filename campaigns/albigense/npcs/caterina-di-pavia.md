@@ -7,21 +7,33 @@ clan: Capadocio
 generation: 7
 city: Tolosa
 portrait: img-caterina-de-pavia
-blood: 20
 resolucion: 4
 traits:
   Fuerza: 4
   Destreza: 4
   Resistencia: 5
+  Carisma: 5
+  Manipulación: 3
+  Apariencia: 2
+  Percepción: 4
   Inteligencia: 6
   Astucia: 6
+  Alerta: 4
+  Atletismo: 3
+  Empatía: 5
+  Liderazgo: 4
+  Pelea: 3
   Subterfugio: 4
   Armas C.C.: 5
+  Sigilo: 4
+  Supervivencia: 3
   Ocultismo: 6
+  Política: 6
   Fortaleza: 4
   Auspex: 5
   Necromancia (Osario): 5
   Conciencia: 5
+  Autocontrol: 4
   Coraje: 5
   Fuerza de Voluntad: 8
 shield: 3
@@ -29,10 +41,15 @@ weapons:
   - name: Falcione (bracamante, espada de 1 filo)
     kind: melee
     bonus: 3
-powers:
-  - name: Atr. / Hab cadaveres
-    dice: 3
-    effect: Puede gastar 1S por cadaver para repartir 3 Atributos fisicos
+hiddenCombatPowers:
+  - Despertar al Sirviente Homuncular
+  - Leer el alma
+  - Morder
+  - Posesión Demoníaca
+  - Sello de Abamixtra
+  - Sentidos Agudizados
+  - Toque del Espíritu
+  - Vuelo del alma
 companions: [cadaver-alzado]
 ---
 

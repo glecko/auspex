@@ -1,6 +1,7 @@
 ---
 id: pakr
 name: Pakr
+fullName: Pakr
 playedBy: Jaume
 clan: Ahrimanes
 generation: 8

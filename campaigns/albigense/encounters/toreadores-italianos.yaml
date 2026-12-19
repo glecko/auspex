@@ -1,0 +1,7 @@
+id: toreadores-italianos
+title: Toreadores italianos
+enemies:
+  - npc: ugolino
+  - npc: cunizza-da-romano
+  - npc: riccardo-annibaldi
+  - npc: dante-alighieri

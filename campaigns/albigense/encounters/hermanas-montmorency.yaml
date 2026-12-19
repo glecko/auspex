@@ -1,0 +1,5 @@
+id: hermanas-montmorency
+title: Hermanas Montmorency
+enemies:
+  - npc: alic-de-montmorency
+  - npc: peronella-de-montmorency
