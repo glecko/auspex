@@ -1,0 +1,540 @@
+img-bestia-salvaje:
+  file: images/bestia-salvaje.png
+  title: Bestia Salvaje
+  tags: [retrato]
+img-beatriz-de-beziers:
+  file: images/beatriz-de-beziers.jpg
+  title: Beatriz de Beziers
+  tags: [retrato, Beziers]
+img-riquer-rocaberti:
+  file: images/riquer-rocaberti.jpg
+  title: Riquer Rocabertí
+  tags: [retrato, Toulouse]
+img-alexandra-de-estiala:
+  file: images/alexandra-de-estiala.png
+  title: Alexandra de Estiala
+  tags: [retrato, Beziers]
+img-amalric-vendemier:
+  file: images/amalric-vendemier.png
+  title: Amalric Vendémier
+  tags: [retrato, Toulouse]
+img-amaury-de-montfort:
+  file: images/amaury-de-montfort.png
+  title: Amaury VI de Montfort
+  tags: [retrato, Cruzados]
+img-amelia-ruisseau:
+  file: images/amelia-ruisseau.png
+  title: Amelia Ruisseau
+  tags: [retrato, Cruzados]
+img-anfos-de-peiteus:
+  file: images/anfos-de-peiteus.jpg
+  title: Anfós de Peitieus
+  tags: [retrato, Carcassonne]
+img-arianne-de-montpellier:
+  file: images/arianne-de-montpellier.png
+  title: Arianne de Montpellier
+  tags: [retrato, Cruzados]
+img-arnaud-amalric:
+  file: images/arnaud-amalric.png
+  title: Arnaud Amaury
+  tags: [retrato, Cruzados]
+img-arroser-caylar:
+  file: images/arroser-caylar.png
+  title: Arroser Caylar
+  tags: [retrato, Carcassonne]
+img-bertrand-de-tolosa:
+  file: images/bertrand-de-tolosa.png
+  title: Bertrand de Toulouse
+  tags: [retrato, Toulouse]
+img-brunetto-latini:
+  file: images/brunetto-latini.png
+  title: Brunetto Latini
+  tags: [retrato, Cruzados]
+img-caterina-de-pavia:
+  file: images/caterina-de-pavia.png
+  title: Caterina di Pavia
+  tags: [retrato, Toulouse]
+img-perfectos-cataros-a-medianoche:
+  file: images/perfectos-cataros-a-medianoche.png
+  title: Perfectos cátaros a medianoche
+  tags: [Carcassonne]
+img-cecile-acart:
+  file: images/cecile-acart.jpg
+  title: Cecile Acart
+  tags: [retrato, Toulouse]
+img-dante-alighieri:
+  file: images/dante-alighieri.png
+  title: Dante Alighieri
+  tags: [retrato, Cruzados]
+img-elazar-ben-samuel:
+  file: images/elazar-ben-samuel.jpg
+  title: Elazar ben Samuel
+  tags: [retrato, Carcassonne]
+img-ermengol-de-cabrera-tropa-catalana:
+  file: images/ermengol-de-cabrera-tropa-catalana.png
+  title: Ermengol de Cabrera
+  tags: [retrato, Cruzados]
+img-eumilio-de-narbona:
+  file: images/eumilio-de-narbona.png
+  title: Eumiliò de Narbona
+  tags: []
+img-genoese-crossbowmen:
+  file: images/genoese-crossbowmen.png
+  title: Ballesteros genoveses
+  tags: [retrato, Cruzados]
+img-guilhem-de-tudela:
+  file: images/guilhem-de-tudela.jpg
+  title: Guilhem de Tudela
+  tags: [retrato, Cruzados]
+img-guillielmus-de-carnoto:
+  file: images/guillielmus-de-carnoto.png
+  title: Guillielmus de Carnoto
+  tags: [retrato, Toulouse]
+img-guy-de-thouars:
+  file: images/guy-de-thouars.jpg
+  title: Guy de Thouars
+  tags: [retrato, Cruzados]
+img-haakon-the-crazy:
+  file: images/haakon-the-crazy.png
+  title: Haákon Galinn
+  tags: [retrato, Muret]
+img-hagne-faw:
+  file: images/hagne-faw.jpg
+  title: Hagne Faw
+  tags: [retrato, Beziers]
+img-herve-de-donzy-nevers:
+  file: images/herve-de-donzy-nevers.png
+  title: Hervé IV de Donzy
+  tags: [retrato, Cruzados]
+img-helene-dubois:
+  file: images/helene-dubois.png
+  title: Hélène Dubois
+  tags: [retrato, Toulouse]
+img-ihor-de-halych:
+  file: images/ihor-de-halych.png
+  title: Ihor de Halych
+  tags: [retrato, Muret]
+img-inquisitor:
+  file: images/inquisitor.jpg
+  title: Inquisidor
+  tags: [retrato, Cruzados]
+img-knight:
+  file: images/knight.jpg
+  title: Caballero
+  tags: [retrato, Cruzados]
+img-louis-nevelet:
+  file: images/louis-nevelet.png
+  title: Louis Nevelet
+  tags: [retrato, Beziers]
+img-odo-dannoy:
+  file: images/odo-dannoy.jpg
+  title: Odo Dannoy
+  tags: [retrato, Toulouse]
+img-odo-of-burgundy:
+  file: images/odo-of-burgundy.webp
+  title: Odo III de Borgoña
+  tags: [retrato, Cruzados]
+img-peire-roger-de-cabaret:
+  file: images/peire-roger-de-cabaret.jpg
+  title: Pèire-Rogièr de Cabaret
+  tags: [retrato, The Black Mountains]
+img-raimundo-roger-trencavel:
+  file: images/raimundo-roger-trencavel.png
+  title: Raimundo Roger Trencavel
+  tags: [retrato, Carcassonne]
+img-raymond-de-tolosa:
+  file: images/raymond-de-tolosa.png
+  title: Raymond VI de Tolosa
+  tags: [retrato, Toulouse]
+img-renaud-de-montpeyroux:
+  file: images/renaud-de-montpeyroux.png
+  title: Renaud de Montpeyroux
+  tags: [retrato, Beziers]
+img-robert-ode-of-harbury:
+  file: images/robert-ode-of-harbury.png
+  title: Robert Ode of Harbury
+  tags: [retrato, Cruzados]
+img-ruy-sangreal:
+  file: images/ruy-sangreal.png
+  title: Ruy Sangreal
+  tags: [retrato, Montpellier]
+img-sigrid-de-milan:
+  file: images/sigrid-de-milan.png
+  title: Sigrid de Milan
+  tags: [retrato, Muret]
+img-simon-de-montfort:
+  file: images/simon-de-montfort.png
+  title: Simón IV de Montfort
+  tags: [retrato, Cruzados]
+img-sluagh:
+  file: images/sluagh.png
+  title: Sluagh
+  tags: [retrato]
+img-toreador-hermanos-bercy:
+  file: images/toreador-hermanos-bercy.png
+  title: Hit-squads Toreador
+  tags: [retrato, Cruzados]
+img-toreador-peronella-alic-montmorency:
+  file: images/toreador-peronella-alic-montmorency.jpg
+  title: Peronella y Aliç de Montmorency
+  tags: [retrato, Muret]
+img-pulcelina-y-gormond:
+  file: images/pulcelina-y-gormond.png
+  title: Pulcelina y Gormond
+  tags: []
+img-ugolino-cunizza-y-riccardo:
+  file: images/ugolino-cunizza-y-riccardo.png
+  title: Ugolino, Cunizza y Riccardo
+  tags: []
+img-trio-assamita:
+  file: images/trio-assamita.png
+  title: Trio Assamita, Ibrāhīm ibn Yaḥyā, Ibn al-Qāsim, Fatima al-Sayf Ṭalḥa
+  tags: [retrato, Carcassonne]
+img-mapa-de-carcassonne:
+  file: images/mapa-de-carcassonne.jpg
+  title: Mapa de Carcassonne
+  tags: [mapa, Carcassonne]
+img-minerve:
+  file: images/minerve.png
+  title: Minerve
+  tags: [Asedio de un castillo]
+img-termes:
+  file: images/termes.jpg
+  title: Termes
+  tags: [Asedio de un castillo]
+img-termes-desde-el-aire:
+  file: images/termes-desde-el-aire.png
+  title: Termes desde el aire
+  tags: [Asedio de un castillo]
+img-sala-del-ritual-baali:
+  file: images/sala-del-ritual-baali.png
+  title: Sala del ritual Baali
+  tags: [El ritual Baali]
+img-carga-de-los-cruzados-en-muret:
+  file: images/carga-de-los-cruzados-en-muret.jpg
+  title: Carga de los cruzados en Muret
+  tags: [Batalla de Muret]
+img-mapa-de-beziers:
+  file: images/mapa-de-beziers.png
+  title: Mapa de Béziers
+  tags: [mapa, Beziers]
+img-calles-de-beziers-en-llamas:
+  file: images/calles-de-beziers-en-llamas.jpeg
+  title: Calles de Béziers en llamas
+  tags: [battlemap, Beziers]
+img-plaza-de-beziers-con-la-pira:
+  file: images/plaza-de-beziers-con-la-pira.png
+  title: Plaza de Béziers con la pira
+  tags: [battlemap, La masacre de Béziers]
+img-beziers-asediada:
+  file: images/beziers-asediada.png
+  title: Béziers asediada
+  tags: [mapa, Beziers]
+img-campamento-junto-al-rio:
+  file: images/campamento-junto-al-rio.gif
+  title: Campamento junto al río
+  tags: [On the road]
+img-guarida-de-carman:
+  file: images/guarida-de-carman.jpg
+  title: Guarida de Carman
+  tags: [battlemap, La Bruja de Béziers]
+img-cueva-de-la-emboscada:
+  file: images/cueva-de-la-emboscada.png
+  title: Cueva de la emboscada
+  tags: [battlemap, Emboscada de los Cuervos de Navarra]
+img-comedor-de-la-mansion-de-amalric:
+  file: images/comedor-de-la-mansion-de-amalric.gif
+  title: Comedor de la mansión de Amalric
+  tags: [Audiencia con Caterina]
+img-concilio-de-tolosa:
+  file: images/concilio-de-tolosa.png
+  title: Concilio de Tolosa
+  tags: [Concilio de Tolosa]
+img-invitacion-al-concilio-de-tolosa:
+  file: images/invitacion-al-concilio-de-tolosa.png
+  title: Invitación al Concilio de Tolosa
+  tags: [Concilio de Tolosa]
+img-estatua-de-conrad-de-montferrat:
+  file: images/estatua-de-conrad-de-montferrat.png
+  title: Estatua de Conrad de Montferrat
+  tags: [Carcassonne]
+img-laberinto-del-golem:
+  file: images/laberinto-del-golem.png
+  title: Laberinto del golem
+  tags: [battlemap, Los restos de Lázaro]
+img-muret:
+  file: images/muret.png
+  title: Muret
+  tags: [Muret]
+img-mapa-de-muret:
+  file: images/mapa-de-muret.jpg
+  title: Mapa de Muret
+  tags: [mapa, Muret]
+img-vado-donde-murio-pierre-de-castelnau:
+  file: images/vado-donde-murio-pierre-de-castelnau.jpg
+  title: Vado donde murió Pierre de Castelnau
+  tags: [battlemap]
+img-plaza-de-conrad-de-montferrat:
+  file: images/plaza-de-conrad-de-montferrat.png
+  title: Plaza de Conrad de Montferrat
+  tags: [Carcassonne]
+img-pueblo-con-castillo:
+  file: images/pueblo-con-castillo.jpg
+  title: Pueblo con castillo
+  tags: [Ciudad / pueblo random]
+img-puerta-de-los-aposentos-de-bertrand:
+  file: images/puerta-de-los-aposentos-de-bertrand.png
+  title: Puerta de los aposentos de Bertrand
+  tags: [La puerta de Bertrand]
+img-puerta-del-ritual-baali:
+  file: images/puerta-del-ritual-baali.jpg
+  title: Puerta del ritual Baali
+  tags: [El ritual Baali]
+img-ruinas-celtas-de-beziers:
+  file: images/ruinas-celtas-de-beziers.jpg
+  title: Ruinas celtas de Béziers
+  tags: [La Bruja de Béziers]
+img-camino-a-las-minas-de-sougraigne:
+  file: images/camino-a-las-minas-de-sougraigne.png
+  title: Camino a las minas de Sougraigne
+  tags: [battlemap, Las minas de Sougraigne]
+img-minas-de-sougraigne:
+  file: images/minas-de-sougraigne.jpg
+  title: Minas de Sougraigne
+  tags: [battlemap, Las minas de Sougraigne]
+img-tolosa:
+  file: images/tolosa.jpeg
+  title: Tolosa
+  tags: [Toulouse]
+img-mapa-de-tolosa:
+  file: images/mapa-de-tolosa.jpeg
+  title: Mapa de Tolosa
+  tags: [mapa, Toulouse]
+img-escudo-de-beziers:
+  file: images/escudo-de-beziers.png
+  title: Escudo de Béziers
+  tags: [heráldica, Beziers]
+img-escudo-de-borgona:
+  file: images/escudo-de-borgona.jpg
+  title: Escudo de Borgoña
+  tags: [heráldica, Cruzados]
+img-escudo-de-la-corona-francesa:
+  file: images/escudo-de-la-corona-francesa.png
+  title: Escudo de la corona francesa
+  tags: [heráldica, Cruzados]
+img-estandarte-de-los-estados-pontificios:
+  file: images/estandarte-de-los-estados-pontificios.png
+  title: Estandarte de los Estados Pontificios
+  tags: [heráldica, Cruzados]
+img-escudo-de-minerve:
+  file: images/escudo-de-minerve.png
+  title: Escudo de Minerve
+  tags: [heráldica, Asedio de un castillo]
+img-escudo-de-montfort:
+  file: images/escudo-de-montfort.png
+  title: Escudo de Montfort
+  tags: [heráldica, Cruzados]
+img-escudo-de-la-orden-de-los-predicadores:
+  file: images/escudo-de-la-orden-de-los-predicadores.png
+  title: Escudo de la Orden de los Predicadores
+  tags: [heráldica, Muret]
+img-sello-de-pierre-de-castelnau:
+  file: images/sello-de-pierre-de-castelnau.jpg
+  title: Sello de Pierre de Castelnau
+  tags: [heráldica, Carta cifrada de Pierre de Castelnau]
+img-escudo-de-tolosa:
+  file: images/escudo-de-tolosa.png
+  title: Escudo de Tolosa
+  tags: [heráldica, Toulouse]
+img-escudo-de-trencavel:
+  file: images/escudo-de-trencavel.png
+  title: Escudo de Trencavel
+  tags: [heráldica, Carcassonne]
+img-la-acusacion-de-bela:
+  file: images/la-acusacion-de-bela.png
+  title: La acusación de Bela
+  tags: [sesión 4]
+img-arnau-muerde-a-pere-ii:
+  file: images/arnau-muerde-a-pere-ii.png
+  title: Arnau muerde a Pere II
+  tags: [sesión 11]
+img-combate-en-la-puerta-del-aude:
+  file: images/combate-en-la-puerta-del-aude.png
+  title: Combate en la puerta del Aude
+  tags: [sesión 8]
+img-bela-tira-al-baali-a-la-grieta:
+  file: images/bela-tira-al-baali-a-la-grieta.png
+  title: Bela tira al Baali a la grieta
+  tags: [sesión 11]
+img-la-venganza-de-bela:
+  file: images/la-venganza-de-bela.png
+  title: La venganza de Bela
+  tags: [sesión 9]
+img-los-hermanos-berzy-se-llevan-a-jordi:
+  file: images/los-hermanos-berzy-se-llevan-a-jordi.png
+  title: Los hermanos Berzy se llevan a Jordi
+  tags: [sesión 9]
+img-el-rastro-de-los-assamitas:
+  file: images/el-rastro-de-los-assamitas.png
+  title: El rastro de los Assamitas
+  tags: [sesión 10]
+img-el-sacrificio-de-gulloptr:
+  file: images/el-sacrificio-de-gulloptr.png
+  title: El sacrificio de Gulloptr
+  tags: [sesión 10]
+img-bahram-se-hace-pasar-por-pere-ii:
+  file: images/bahram-se-hace-pasar-por-pere-ii.png
+  title: Bahram se hace pasar por Pere II
+  tags: [sesión 11]
+img-montfort-celebra-la-muerte-de-alexandra:
+  file: images/montfort-celebra-la-muerte-de-alexandra.png
+  title: Montfort celebra la muerte de Alexandra
+  tags: [sesión 5]
+img-ante-peire-roger-en-cabaret:
+  file: images/ante-peire-roger-en-cabaret.png
+  title: Ante Peire-Roger en Cabaret
+  tags: [sesión 9]
+img-se-busca-a-roland:
+  file: images/se-busca-a-roland.png
+  title: Se busca a Roland
+  tags: [sesión 3]
+img-se-buscan-en-tolosa:
+  file: images/se-buscan-en-tolosa.png
+  title: Se buscan en Tolosa
+  tags: [sesión 1]
+img-las-setas-de-roland:
+  file: images/las-setas-de-roland.png
+  title: Las setas de Roland
+  tags: [sesión 8]
+img-el-final-de-carman:
+  file: images/el-final-de-carman.png
+  title: El final de Carman
+  tags: [sesión 3]
+img-las-visiones-ante-carcassonne:
+  file: images/las-visiones-ante-carcassonne.png
+  title: Las visiones ante Carcassonne
+  tags: [sesión 10]
+song-cantar-de-castelnaudary:
+  file: music/cantar-de-castelnaudary.mp3
+  title: Cantar de Castelnaudary
+  tags: [Castelnaudary, Cantar de Castelnaudary]
+song-la-traicion-de-arnau:
+  file: music/la-traicion-de-arnau.mp3
+  title: La traición de Arnau
+  tags: [Castelnaudary]
+img-bela:
+  file: images/bela.jpeg
+  title: Bela
+  tags: [retrato, jugadores]
+img-arnau:
+  file: images/arnau.png
+  title: Arnau
+  tags: [retrato, jugadores]
+img-depue:
+  file: images/depue.png
+  title: Depué
+  tags: [jugadores, Otros personajes de los jugadores]
+img-bahram:
+  file: images/bahram.jpg
+  title: Bahram
+  tags: [jugadores, Trasfondo de Jordi]
+img-brenna:
+  file: images/brenna.jpeg
+  title: Brenna
+  tags: [jugadores, Trasfondo de Jordi]
+img-brid:
+  file: images/brid.jpeg
+  title: Brid
+  tags: [jugadores, Trasfondo de Jordi]
+img-dominic:
+  file: images/dominic.jpeg
+  title: Dominic
+  tags: [jugadores, Trasfondo de Jordi]
+img-jordi:
+  file: images/jordi.jpeg
+  title: Jordi
+  tags: [retrato, jugadores]
+img-pakr:
+  file: images/pakr.jpg
+  title: Pakr
+  tags: [retrato, jugadores]
+img-roland:
+  file: images/roland.png
+  title: Roland
+  tags: [retrato, jugadores]
+img-zafira:
+  file: images/zafira.jpg
+  title: Zafira
+  tags: [jugadores]
+img-mapa-politico-de-europa-en-1200:
+  file: images/mapa-politico-de-europa-en-1200.jpg
+  title: Mapa político de Europa en 1200
+  tags: [mapa]
+img-ficha-de-personaje:
+  file: images/ficha-de-personaje.png
+  title: Ficha de personaje
+  tags: [imprimible, Ficha de personaje]
+img-beziers-pintura:
+  file: images/beziers-pintura.jpg
+  title: Béziers, pintura
+  tags: [Beziers]
+img-vado-donde-murio-pierre-de-castelnau-con-las-pistas-marcadas:
+  file: images/vado-donde-murio-pierre-de-castelnau-con-las-pistas-marcadas.png
+  title: Vado donde murió Pierre de Castelnau, con las pistas marcadas
+  tags: [Carta cifrada de Pierre de Castelnau]
+img-costes-de-los-puntos-gratuitos:
+  file: images/costes-de-los-puntos-gratuitos.png
+  title: Costes de los puntos gratuitos
+  tags: ["Correo a los jugadores: introducción"]
+img-el-sueno-de-la-catedral:
+  file: images/el-sueno-de-la-catedral.png
+  title: El sueño de la catedral
+  tags: ["Correo a los jugadores: de camino a Tolosa"]
+img-musica-que-propone-el-manual:
+  file: images/musica-que-propone-el-manual.png
+  title: Música que propone el manual
+  tags: [Música]
+song-tallis-scholars:
+  url: https://www.youtube.com/watch?v=o-Upw6IT2ks
+  title: Tallis Scholars
+  tags: [ambiente, Música]
+song-te-deum-arvo-part:
+  url: https://www.youtube.com/watch?v=3DtJs2t84AE
+  title: Te Deum (Arvo Pärt)
+  tags: [Toulouse, Música]
+song-farai-un-vers-pos-mi-sonelh:
+  url: https://www.youtube.com/watch?v=KhlCtF7JJ6Q
+  title: Farai un vers pos mi sonelh
+  tags: [Toulouse, taberna, Música]
+song-concurso-de-trovadores:
+  url: https://www.youtube.com/watch?v=CogOs2jMnGI&list=PLpPTdbBQklujHMmYxEHGKWjVMFPxwAVkr&index=1
+  title: Concurso de trovadores
+  tags: [Toulouse, taberna, Música]
+song-media-vita:
+  url: https://www.youtube.com/watch?v=BytxBjXRfS8
+  title: Media Vita
+  tags: [Beziers, Música]
+song-trovadores:
+  url: https://www.youtube.com/watch?v=H7dQgzlQTJQ&list=PLpPTdbBQklujHMmYxEHGKWjVMFPxwAVkr
+  title: Trovadores
+  tags: [sesión 12]
+song-no-time-for-caution:
+  url: https://www.youtube.com/watch?v=m3zvVGJrTP8
+  title: No Time for Caution
+  tags: [sesión 12]
+song-neodammerung:
+  url: https://www.youtube.com/watch?v=IUzJ3cBGJU0
+  title: Neodammerung
+  tags: [sesión 12]
+song-arthas-my-son:
+  url: https://www.youtube.com/watch?v=3m51oKG3BKA
+  title: Arthas my son
+  tags: [sesión 12]
+song-s-t-a-y:
+  url: https://www.youtube.com/watch?v=Ia3eQ7QD9Z0
+  title: S.T.A.Y
+  tags: [sesión 12]
+song-in-the-house-in-a-heartbeat:
+  url: https://www.youtube.com/watch?v=ST2H8FWDvEA
+  title: In the House in a Heartbeat
+  tags: [sesión 12]

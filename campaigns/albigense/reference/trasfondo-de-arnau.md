@@ -1,0 +1,20 @@
+---
+id: trasfondo-de-arnau
+title: Trasfondo de Arnau
+---
+
+Arnau és un noi d'uns 25 - 30 anys, atlètic sense estar fornit; cabell fosc com la nit i ulls castanys clars. Es vesteix amb roba útil i cómoda, tot i que també una mica vella. Valora les coses per la seva practicitat i té un gran problema amb el món en general, culpant sovint als altres dels seus propis mals.
+
+Era fill d'un noble menor (Jaume d'Entença), del comtat del Pallars. La separació del comtat en dues parts (Sobirà i Jussà) va agafar a la seva familia a destemps, ja que es van trovar amb les seves terres entremig dels dos hereus. El seu pare escollí el fill equivocat del comte del Pallars, i en uns pocs anys, la familia fou expulsada de les seves terres, que foren otorgades a una altra familia que, aquesta si, va saber escollir millor les seves amistats.
+
+El pare d'Arnau morí en la trifulca, i la mare es desentengué de la familia, marxant a un convent. Sent ell el germà gran, va lluitar per col·locar les seves dues germanes en famílies que se'n poguessin ocupar, i al seu germà petit el va facturar pràcticament "regalar" a l'església de Sort, on va creure que tindria una vida millor de la que li esperaba a ell. Amb tot, Arnau havia aconseguit que la seva familia tingués un futur pero... I ell?
+
+Doncs ell s'havia quedat sense terres, sense diners… I amb una panxa buida que havia d'omplir. Sense el lligam de la familia per això, i creguent que el món li havia anat a la contra des de feia temps, Arnau es dedicà a una cosa que se li donava prou be: Robar i extorsionar. Fent això descobrí que disfrutava prenent als altres allò que consideraba que mai li havien donat a ell. No ho feia per maldat, sinó per un sentiment de justicia per una banda, mesclada amb l'excitació de fer quelcom que saps que està malament.
+
+Durant uns anys tingué bona sort; o potser es que se li donava be el fet de ser un bandoler… Tan be se li donava que acabà en una Petita colla de delinqüents, protobandolers de l'època; que es dedicaven a enriquir-se a costa del Treball dels altres. La colla anava augmentant les seves preses, i més i més proscrits s'enrolaven a la mateixa… Pero, ai las! Tant d'èxit va fer pujar la mosca al nas del comte del Pallars Jussà, que fart de les seves aventures, montà una "partida de caça" i els van encalçar, matant-ne la majoria. Se'n salvaren uns pocs de la colla, entre ells el mateix Arnau, amagant-se del comte i els seus cavallers. Poc s'ho esperaba Arnau que entre la colla, un dels supervivents seria algú que li canviaria la vida; aquella mateixa nit es dormí com a mortal... Pero es despertà com a ser inmortal que mai més veuria la llum del sòl.
+
+El seu sire l'havia canviat per sempre, pero se n'ocupà durant un breu temps, dues setmanes, en que li mostrà com viu un Gangrel, a camí entre dos mons, el natural i el dels homes. Arnau sentí que per fi se li obria un mon sense fi, en que no s'hauria de preocupar per coses mundanes com el menjar o el pas del temps.
+
+Pero resulta que en aquell nou mon si que hi ha coses de que preocupar-se, i es que un dia, mentre deambulaven amb en Bernat (El seu sire) van descubrir a una bruixa. L'encalçaren i en Bernat la matà, mentre rebuscava menjar i coses de valor entre les partinències (a qui se li acudeix resistir-se?). La mala sort pero va fer que aquella bruixa tingués poders reals, i els llances una maledicció abans de morir. Es troben tots dos condemnats a no poder engendrar fills fins que no arribin a poder tastar sang blava d'algun noble
+
+En Roger rai, que tant se li en refot; pero a Arnau, que li posin limits, no li agrada així que investigà quines opcions tenia de poder deslliurar-se de la maledicció. La cerca no va ser gaire fructuosa fins que descobrí a un Nosferatu vivint al poble que l'informà de que a la regió del Regnum francorum s'oferia un comtat com a recompensa a una missió específica. Creuar els Pirineus? Perque no? Ab un sarró i amb l'alegria de descubrir Nous horitzons, Arnau posà els peus al camí i... camina caminaràs, algún dia arribarem al destí

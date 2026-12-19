@@ -1,0 +1,215 @@
+"1":
+  general: 11
+  adjustments:
+    bela:
+      amount: -11
+      reason: Aun no jugaba
+    arnau:
+      amount: 4
+      reason: "Diablerie Helene: / -6 Autocontrol 4 -> 3 / +10 Necromancia 0 -> 1"
+    rubea:
+      amount: 0
+      reason: " "
+"2": { general: 8 }
+"3":
+  general: 7
+  adjustments:
+    roland:
+      amount: -2
+      reason: Saltarse parte de la campaña (mazmorra de Carman)
+    arnau:
+      amount: 1
+      reason: musica
+"4": { general: 4 }
+"5":
+  general: 6
+  adjustments:
+    bela:
+      amount: -1
+      reason: prestamo
+    arnau:
+      amount: 1
+      reason: musica
+    rubea:
+      amount: 1
+      reason: prestamo de alejandro
+    pakr:
+      amount: -6
+      reason: no ha jugado
+"6":
+  general: 10
+  adjustments:
+    bela:
+      amount: 2
+      reason: "+1: retorno prestamo / +1: musica"
+    roland:
+      amount: 7
+      reason: "Diablerie de los 2 Toreadores: / +10 de Presencia 1 / +14 de Celeridad 2->3 / -9 de FDV 10->9 / -8 de Coraje 5->4"
+    arnau:
+      amount: -10
+      reason: no ha jugado
+    rubea:
+      amount: -3
+      reason: -1 retorno prestamo alejandro / -2 aprender defensa del refugio sagrado
+    pakr:
+      amount: 1
+      reason: regalo por el hijo
+"7":
+  general: 9
+  adjustments:
+    bela:
+      amount: 0
+      reason: +1 prestamo jordi / -1 prestamo jaume
+    roland:
+      amount: 1
+      reason: invitar a paella
+    arnau:
+      amount: 1
+      reason: quitarse la maldicion
+    rubea:
+      amount: -1
+      reason: prestamo alejandro
+    pakr:
+      amount: 2
+      reason: +1 musica / +1 prestamo alejandro
+"8":
+  general: 8
+  adjustments:
+    bela:
+      amount: -2
+      reason: +1 prestamo jaume / -3 irse antes
+    roland:
+      amount: 3
+      reason: +1 musica / +2 prestamo jaume
+    arnau:
+      amount: -8
+      reason: no estaba
+    pakr:
+      amount: -2
+      reason: +1 cumple / -1 retorno prestamo alejandro / -2 prestamo victor
+"9":
+  general: 8
+  adjustments:
+    roland:
+      amount: -3
+      reason: devolucion prestamo
+    arnau:
+      amount: -8
+      reason: "Diablerie Brunetto: / -12 Fuerza / +10 Auspex / -6 FDV"
+    rubea:
+      amount: -4
+      reason: -5 por morir / (-25 de base, le descuento 15 por bajar de generacion, le descuento 5 por morir honorablemente) / +1 casa y musica
+    pakr:
+      amount: 3
+      reason: +3 devolucion prestamo victor
+"10":
+  general: 8
+  adjustments:
+    bela:
+      amount: -8
+      reason: no ha venido
+    roland:
+      amount: 2
+      reason: +1 musica / +1 prestamo jordi
+    arnau:
+      amount: -8
+      reason: no ha venido
+    rubea:
+      amount: -1
+      reason: -1 prestamo victor
+    pakr:
+      amount: 2
+      reason: +2 liberar el espiritu ahriman
+"11":
+  general: 5
+  adjustments:
+    bela:
+      amount: 2
+      reason: +2 prestamo alejandro
+    roland:
+      amount: -2
+      reason: -2 prestamo jordi
+    arnau:
+      amount: -4
+      reason: -10 Necromancia 1 / +6 Conciencia 3 -> 4
+    rubea:
+      amount: 2
+      reason: +2 prestamo victor
+    pakr:
+      amount: 23
+      reason: -2 prestamo alejandro / +25 Spiritus 6
+"12":
+  general: 4
+  adjustments:
+    bela:
+      amount: -3
+      reason: -3 devolucion prestamo
+    roland:
+      amount: 3
+      reason: +3 prestamo suau
+    arnau:
+      amount: -3
+      reason: -3 prestamo suau
+    pakr:
+      amount: 3
+      reason: +3 devolucion prestamo
+"13":
+  general: 6
+  adjustments:
+    bela:
+      amount: 0
+      reason: +1 encontrar bula dorada / -1 prestamo Jaume
+    roland:
+      amount: -3
+      reason: -3 devolucion prestamo
+    arnau:
+      amount: 3
+      reason: +3 devolucion prestamo
+    rubea:
+      amount: 2
+      reason: +1 historia brid / +1 historia dominic
+    pakr:
+      amount: 1
+      reason: +1 prestamo alejandro
+"14":
+  general: 6
+  adjustments:
+    bela:
+      amount: 1
+      reason: +1 devolucion prestamo / -1 prestamo a jordi
+    rubea:
+      amount: 1
+      reason: +1 prestamo de alejandro
+    pakr:
+      amount: -1
+      reason: -1 devolucion prestamo
+"15":
+  general: 7
+  adjustments:
+    bela:
+      amount: 1
+      reason: +1 prestamo jordi
+    arnau:
+      amount: 30
+      reason: +16 Fuerza 4 -> 5 / +14 Autocontrol 3 -> 5
+    rubea:
+      amount: 0
+      reason: -1 prestamo alejanddro / +1 historia bahram
+    pakr:
+      amount: 1
+      reason: +1 poner casa palamos
+"16":
+  general: 0
+  adjustments:
+    bela:
+      amount: -2
+      reason: "devolucion prestamos jordi / jaume "
+    roland:
+      amount: 2
+      reason: +2 hacer libro
+    rubea:
+      amount: 1
+      reason: devolucion prestamo jordi
+    pakr:
+      amount: 1
+      reason: devolucion prestamo jordi

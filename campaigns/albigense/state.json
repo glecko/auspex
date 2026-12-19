@@ -1,0 +1,35 @@
+{
+  "session": "sesion-final",
+  "today": "1209-04-06",
+  "party": {
+    "bela": {
+      "wounds": "",
+      "blood": 14,
+      "resolucion": 1
+    },
+    "roland": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    },
+    "arnau": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1,
+      "aggravatedHealed": "1209-04-06"
+    },
+    "rubea": {
+      "wounds": "",
+      "blood": 13,
+      "resolucion": 1
+    },
+    "pakr": {
+      "wounds": "",
+      "blood": 15,
+      "resolucion": 1
+    }
+  },
+  "image": null,
+  "song": "song-cantar-de-castelnaudary",
+  "combat": null
+}

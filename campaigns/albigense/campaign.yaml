@@ -1,0 +1,9 @@
+name: Cruzada Albigense
+players: [bela, roland, arnau, rubea, pakr]
+tv:
+  health: true
+  penalty: true
+  blood: true
+  resolucion: true
+  always: false
+limitStartingAbilities: false
