@@ -42,6 +42,31 @@ Misticismo del Abismo:
 
       Sin embargo, una vez que el místico lanza este ritual, el Abismo consume toda la Sangre obtenida por alimentarse hasta que recibe una cantidad de puntos de Sangre igual a la Sangre gastada para sanar. Un místico no puede usar este ritual más de una vez por noche, y no puede usarlo hasta que se haya saldado completamente su deuda con el Abismo. Además, usar este ritual marca el alma del místico. Tras usarlo, la Sangre del místico se vuelve negra y absorbe toda luz. Este efecto marca al místico como algo claramente ajeno. Cualquier mortal que vea al místico sangrar (o llorar) debe superar una tirada de Coraje a dificultad 6 o pierde un dado en todas las tiradas durante el resto de la escena.
     level: 2
+  - name: Garras del Abismo
+    bookText: |-
+      Con este ritual, el místico del Abismo invoca diminutos habitantes del Abismo para que actúen como sirvientes, usándolos principalmente como espías.
+
+      **Sistema:** El vampiro apaga una pequeña llama (por ejemplo, la de una vela) con su mano desnuda, sufriendo un nivel de daño agravado. Entonces hace una tirada de Rötschreck a dificultad 4. Si lo supera, tira Inteligencia + Ocultismo a dificultad 6. Un fracaso provoca un nivel de daño agravado adicional. Con un éxito, se invoca a un diminuto elemental del Abismo que consume la llama extinguida.
+
+      La criatura permanece tantas noches como éxitos se hayan obtenido. El elemental responderá y obedecerá todas las órdenes dadas por su invocador. No puede afectar al mundo material, aunque puede comunicarse mentalmente entrando en la sombra de una persona. Cualquier no-místico que se comunique con un elemental del Abismo de esta forma debe hacer una tirada de Coraje a dificultad 6. Un fallo provoca un Trastorno temporal que dura el resto de la noche. Con un fracaso el Trastorno es permanente y sólo puede curarse mediante el uso repetido de Fuerza de Voluntad.
+
+      El elemental está siempre en forma de sombra (como en Avatar Tenebroso, ver pág. 230), puede volar 30 metros (o yardas) por turno y queda destruido instantáneamente por el fuego o la luz del Sol. Una versión de nivel 2 de este ritual: Garras del Abismo, puede invocar elementales que son corpóreos y hasta pueden atacar a enemigos.
+
+      ## GARRA DEL ABISMO
+
+      El elemental del Abismo parece parte de una masa amorfa de negra oscuridad, Puede tomar temporalmente la forma que desee, hasta el tamaño de un niño humano.
+
+      **Atributos:** Fuerza 2, Destreza 5, Resistencia 1, Carisma 1, Manipulación 3, Apariencia 0, Percepción 3, Inteligencia 2, Astucia 3.
+
+      **Habilidades:** Alerta 3, Atletismo 3, Intimidación 2, Pelea 3, Sigilo 5 (+1 mientras esté entre sombras).
+
+      **Disciplinas:** Obtenebración 3.
+
+      **Fuerza de Voluntad:** 5.
+
+      **Salud:** OK x 3, Atenuado (-2) x2, Destruido.
+    effect: Invoca un elemental corpóreo del Abismo capaz de atacar
+    level: 2
   - name: Invocar a la Sombra Hambrienta
     bookText: |-
       Con este ritual, el místico invoca a una Sombra Hambrienta, un soldado del Abismo de tamaño humano. Eternamente hambrientos y fieramente independientes, tratarán de destrozar a cualquier vampiro lo bastante estúpido para invocarlos.
@@ -118,6 +143,17 @@ Misticismo del Abismo:
 
       Existe una versión de 8 puntos de este ritual, conocida como Invocación del Abismo. Con dicho ritual, el místico pronuncia el nombre de una persona que desee llevar a él. Esa persona es arrastrada al Abismo, igual que antes, y es inmediatamente expulsada en el lugar donde está el místico, al tiempo que sufre todos los efectos anteriores por atravesar el Abismo.
     level: 7
+  - name: Invocación del Abismo
+    bookText: |-
+      Con esta habilidad, el místico provoca que las sombras cercanas estallen y devoren a una víctima, mandándola al Abismo.
+
+      **Sistema:** El místico pasa todo un turno concentrándose antes de gastar tres puntos de Sangre y tirar Percepción + Ocultismo a dificultad 6 contra un objetivo que debe estar en su campo visual. Este ataque no puede pararse, pero puede esquivarse. Un ataque con éxito da como resultado que la víctima sea arrastrada al Abismo, donde permanece durante un número de noches igual a la puntuación de Obtenebración del conjurador, aunque el místico puede gastar un punto de Sangre para invocarlo de vuelta antes.
+
+      El Abismo es una aterradora experiencia para quien no está iniciado en sus misterios. Cualquier personaje sin ningún nivel de Misticismo del Abismo adquiere un Trastorno tras su experiencia que sólo puede curarse mediante el repetido uso de Fuerza de Voluntad. Fracasar al conjurar este ritual provoca que éste se vuelva contra el vampiro y lo arrastre al Abismo durante un número de horas igual a su puntuación de Obtenebración. Si la Fuerza de Voluntad del conjurador es menor que su puntuación de Obtenebración, adquiere un Trastorno como si fuera un no místico que ha sido objetivo de este Poder.
+
+      Existe una versión de 8 puntos de este ritual, conocida como Invocación del Abismo. Con dicho ritual, el místico pronuncia el nombre de una persona que desee llevar a él. Esa persona es arrastrada al Abismo, igual que antes, y es inmediatamente expulsada en el lugar donde está el místico, al tiempo que sufre todos los efectos anteriores por atravesar el Abismo.
+    effect: Lleva al Abismo a la persona nombrada y la hace emerger junto al conjurador, con los riesgos del viaje
+    level: 8
   - name: Llanto que Mata la Luz
     bookText: |-
       Esta habilidad permite al vampiro abrir un agujero en el propio tejido de la realidad, provocando que el Abismo cubra el cielo bloqueando la Luna, las estrellas y hasta la luz del Sol. El conjurador realiza este ritual a riesgo de su propia existencia. Este ritual es raro, incluso entre los místicos del Abismo, ya que sólo se ha realizado una vez que se tenga memoria.
