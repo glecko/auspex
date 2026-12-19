@@ -7,7 +7,7 @@ import { addWound, healWound, type Wound } from '../../wod_system/src/health'
 import type { FormKey, PowerCost, Vitals } from '../../wod_system/src/model'
 import { powerReference, rules, type GarouPool } from '../../wod_system/src/rules'
 import { yearlyKey } from './calendar'
-import { getActor, membersOf, npcStats, playerStats } from './creatures'
+import { getActor, npcStats, playerStats } from './creatures'
 import { reconcile } from './files/campaign'
 import type {
   Alert, AppState, Campaign, Combat, Combatant, Fight, Id, Live, Media, Npc, Page, PageKind, Player, TvPlayerItem, Visibility, XpAward,
@@ -253,19 +253,15 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
     }
     case 'combat/add': {
       if (!campaign.npcs[action.npc]) return state
-      let joined = combat ?? emptyCombat(state)
-      for (const npc of membersOf(campaign.npcs, action.npc)) {
-        // Anyone who joins mid-fight stays off the TV until revealed.
-        const { combat: next, id } = enrol(state, joined, npc, joined.phase === 'running' ? 1 : 3)
-        joined = next
-        if (joined.phase !== 'running') continue
-        const initiative = initiativeFor(withLive({ combat: joined }), id, undefined, d10)
-        const order = [...joined.order]
-        const at = order.findIndex((t) => t.initiative < initiative)
-        order.splice(at < 0 ? order.length : at, 0, { id: `t-${id}`, combatant: id, initiative })
-        joined = { ...joined, order }
-      }
-      return withLive({ combat: joined })
+      const current = combat ?? emptyCombat(state)
+      // Anyone who joins mid-fight stays off the TV until revealed.
+      const { combat: joined, id } = enrol(state, current, action.npc, current.phase === 'running' ? 1 : 3)
+      if (joined.phase !== 'running') return withLive({ combat: joined })
+      const initiative = initiativeFor(withLive({ combat: joined }), id, undefined, d10)
+      const order = [...joined.order]
+      const at = order.findIndex((t) => t.initiative < initiative)
+      order.splice(at < 0 ? order.length : at, 0, { id: `t-${id}`, combatant: id, initiative })
+      return withLive({ combat: { ...joined, order } })
     }
     case 'combat/startForm':
       if (combat?.phase !== 'initiative') return state

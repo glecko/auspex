@@ -1,4 +1,4 @@
-import { membersOf, npcStats, playerStats } from '../../core/creatures'
+import { npcStats, playerStats } from '../../core/creatures'
 import type { Fight, Id } from '../../core/model'
 import { NATURAL, characterState, formsOf, ownedPowers, startingForm } from '../../../wod_system/src/creatures'
 import { estimateFight, hardnessOf, type Fighter } from '../../../wod_system/src/estimate'
@@ -139,9 +139,8 @@ function Roster({ fight }: { fight: Fight }) {
 /** Beside the roster: everybody who could join it. */
 export function FightRecruit() {
   const { state, dispatch, fight: id } = useApp()
-  const { fights, npcs } = state.campaign
-  const fight = fights[id]
+  const fight = state.campaign.fights[id]
   if (!fight) return null
-  const add = (npc: Id) => dispatch({ type: 'fight/change', fight: fight.id, patch: { enemies: [...fight.enemies, ...membersOf(npcs, npc).map((member) => ({ npc: member }))] } })
-  return <NpcPicker key={fight.id} title={es.plan.addEnemy} count={(npc) => fight.enemies.filter((e) => membersOf(npcs, npc).includes(e.npc)).length} onAdd={add} />
+  const add = (npc: Id) => dispatch({ type: 'fight/change', fight: fight.id, patch: { enemies: [...fight.enemies, { npc }] } })
+  return <NpcPicker key={fight.id} title={es.plan.addEnemy} count={(npc) => fight.enemies.filter((e) => e.npc === npc).length} onAdd={add} />
 }

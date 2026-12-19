@@ -1,19 +1,9 @@
 import { cainitePlayerStats, characterState, creatureStats, freshStats, type CharacterState, type FormChoice } from '../../wod_system/src/creatures'
 import type { CreatureKind, Stats } from '../../wod_system/src/model'
-import type { AppState, Campaign, CampaignForm, Combatant, Id, Npc, Player, Settings } from './model'
+import type { AppState, CampaignForm, Combatant, Id, Npc, Player, Settings } from './model'
 
 export const playerStats = (player: Player, settings: Pick<Settings, 'startingResolucion'>): Stats =>
   cainitePlayerStats(player.stats, player.generation, settings.startingResolucion)
-
-/** Everybody who turns up in a fight when this NPC does: one, or the members of a group. */
-export function membersOf(npcs: Campaign['npcs'], id: Id): Id[] {
-  const members = npcs[id]?.members
-  if (Array.isArray(members)) {
-    const known = members.filter((member) => npcs[member])
-    return known.length > 0 ? known : [id]
-  }
-  return Array<Id>(members ?? 1).fill(id)
-}
 
 export const npcStats = (npc: Npc): Stats => creatureStats(npc.kind, npc.stats, npc.generation, npc.faith)
 

@@ -119,7 +119,7 @@ function NpcCard({ id }: { id: Id }) {
   const facts = [
     npc.clan ?? npc.tribe ?? es.npc.creature[npc.kind], npc.kind === 'cainita' && npc.generation && es.npc.generation(npc.generation), npc.breed, npc.auspice, npc.rank,
     npc.sire && es.npc.sire(npc.sire), npc.city && es.npc.city(npc.city), stats.faith && es.npc.faith(stats.faith),
-    shieldOf(stats) > 0 && es.npc.shield(shieldOf(stats)), typeof npc.members === 'number' && es.npc.members(npc.members),
+    shieldOf(stats) > 0 && es.npc.shield(shieldOf(stats)),
   ].filter(Boolean)
   const all = state.campaign.npcs
   const links = (label: string, ids: Id[]) => {
@@ -133,7 +133,6 @@ function NpcCard({ id }: { id: Id }) {
       </p>
     )
   }
-  const groups = Object.values(all).filter((other) => Array.isArray(other.members) && other.members.includes(id)).map((other) => other.id)
   const mentions = fighting ? [] : mentionsOf(id, state.campaign, findNames)
   const leaders = Object.values(all).filter((other) => other.companions?.includes(id)).map((other) => other.id)
 
@@ -165,8 +164,6 @@ function NpcCard({ id }: { id: Id }) {
           <p className="person-facts">
             {facts.length > 0 && <span>{facts.join(', ')}</span>}
           </p>
-          {Array.isArray(npc.members) && links(es.npc.members(npc.members.length), npc.members)}
-          {links(es.npc.memberOf, groups)}
           {links(es.npc.companions, npc.companions ?? [])}
           {links(es.npc.companionOf, leaders)}
           {forms.length > 0 && (

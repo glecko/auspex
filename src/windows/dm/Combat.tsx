@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { activeConditions, getActor, membersOf, type Actor } from '../../core/creatures'
+import { activeConditions, getActor, type Actor } from '../../core/creatures'
 import type { Combat, Combatant, Fight, Id, Turn, Visibility } from '../../core/model'
 import {
   powerEffect, NATURAL, absorption, canPay, hasCost, initiative, isInitiativeDie, poolMaximum, powersOf, shieldOf, startingForm, trackOf, type FormChoice,
@@ -94,7 +94,7 @@ function Recruit({ autoFocus }: { autoFocus?: boolean }) {
   return (
     <NpcPicker
       {...(!combat && { title: es.combat.improvise, hint: es.combat.improviseHint })} autoFocus={autoFocus}
-      first={{ ids: planned, note: es.combat.reinforcement }} count={(npc) => fighting.filter((c) => !c.player && membersOf(state.campaign.npcs, npc).includes(c.ref)).length}
+      first={{ ids: planned, note: es.combat.reinforcement }} count={(npc) => fighting.filter((c) => !c.player && c.ref === npc).length}
       onAdd={(npc) => dispatch({ type: 'combat/add', npc })}
     />
   )

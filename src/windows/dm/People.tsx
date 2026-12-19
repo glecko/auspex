@@ -252,20 +252,6 @@ export function NpcEditor({ npc }: { npc: Npc }) {
           <Field label={es.plan.aliases} wide>
             <Chips values={npc.aliases} add={es.edit.addAlias} free options={[]} onChange={(aliases) => change({ aliases })} />
           </Field>
-          <Field label={es.edit.group} wide>
-            <Segments<'one' | 'same' | 'own'>
-              label={es.edit.group} value={npc.members === undefined ? 'one' : Array.isArray(npc.members) ? 'own' : 'same'} options={es.edit.groups}
-              onChange={(to) => change({ members: to === 'one' ? undefined : to === 'same' ? 3 : [] })}
-            />
-          </Field>
-          {typeof npc.members === 'number' && (
-            <Field label={es.edit.memberCount}>
-              <Stepper label={es.edit.memberCount} value={npc.members} min={2} max={30} onChange={(n) => change({ members: n ?? 2 })} />
-            </Field>
-          )}
-          {Array.isArray(npc.members) && (
-            <Field label={es.edit.members} wide>{people(npc.members, es.edit.addMember, (members) => change({ members }))}</Field>
-          )}
           <Field label={es.edit.companions} wide>
             {people(npc.companions ?? [], es.edit.addCompanion, (companions) => change({ companions: companions.length ? companions : undefined }))}
           </Field>

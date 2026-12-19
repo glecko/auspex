@@ -48,8 +48,6 @@ export interface Npc {
   hiddenCombatPowers?: string[]
   /** Those who fight at their side or whom they summon, such as a ghoul or a raised corpse. */
   companions?: Id[]
-  /** A group: how many share these stats, or who they are when each has their own. */
-  members?: number | Id[]
 }
 
 export interface Player {
