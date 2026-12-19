@@ -3175,6 +3175,8 @@ Potestas Vitae:
 Presencia:
   - name: Fascinación
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Fascinación permite que un vampiro capte la atención de los que le rodean. Las víctimas se sienten atraídas por el vampiro y no pueden evitar reír con sus bromas. El vampiro dirige su atención y la moldea para que se adecúe a sus necesidades.
 
       Aunque Fascinación es más efectiva para primeras impresiones, también afecta a quienes ya tienen una opinión sobre el vampiro. Si alguien piensa que es un mentiroso traicionero, entonces sólo Fascinación no es suficiente para hacerle cambiar de idea, pero puede ser bastante para que considere que, quizás, sólo por esta vez, el vampiro esté diciendo la verdad.
@@ -3201,6 +3203,8 @@ Presencia:
   - name: Mirada aterradora
     action: main
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Igual que una chispa puede prender un incendio forestal, Mirada Aterradora permite que un vampiro tome una chispa de miedo y la convierta en un terror paralizante. Al revelar su naturaleza predatoria, como descubriendo sus colmillos, gruñendo, mostrando sus garras o clamando sangre a gritos, Mirada Aterradora inflama esa reacción natural de terror descerebrado. Las víctimas huyen de forma precipitada, quedan congeladas de terror o se acobardan y ruegan piedad.
 
       **Sistema:** El jugador tira Carisma + Intimidación (dificultad igual a la Astucia + Coraje de la víctima). Superar la tirada indica que la víctima se acobarda, mientras que un fallo significa que la víctima está sorprendida pero no aterrorizada por lo que ve. Tres o más éxitos indican que huye presa de un miedo abyecto; las víctimas que no tienen a dónde huir arañan las paredes, esperando escarbar una escapatoria en lugar de enfrentarse al vampiro. Es más, cada éxito resta uno de las reservas de dados de acción del objetivo el siguiente turno. El personaje puede intentar Mirada Aterradora una vez por turno contra un solo objetivo, aunque también puede realizarlo como una acción extendida, sumando sus éxitos para subyugar al objetivo por completo. Una vez que el objetivo ha perdido tantos dados que no puede realizar ninguna acción, está tan alterado y aterrorizado que se acurruca en el suelo y solloza. Un fallo durante la acción extendida significa que el intento falla. El personaje pierde todos los éxitos acumulados y puede comenzar de nuevo el siguiente turno, mientras que la víctima puede actuar de forma normal.
@@ -3210,6 +3214,8 @@ Presencia:
     effect: 1 éxito = −1 dado mientras le mire. Se acumula por turnos; con 0 éxitos se rompe. A −6, llora en el suelo
   - name: Encantamiento
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Con Encantamiento, un vampiro ata a una víctima a su servicio. Los individuos encantados ven retorcidos sus sentimientos para que así deseen servir al vampiro. Desean atender cada uno de sus deseos, necesidades o caprichos, creyendo que lo hacen por pura devoción.
 
       Dado que sólo se engañan las emociones de los objetivos y no sus mentes, éstos son libres de usar sus habilidades al servicio del vampiro, pero eso los hace impredecibles.
@@ -3233,8 +3239,12 @@ Presencia:
     cost: { blood: 1 }
     action: main
     effect: 1 éxito = 1 turno de control. Resistir con Autocontrol D8
+    customRules: |-
+      En combate contra otros Cainitas, cada éxito concede 1T de control sobre la víctima. La víctima puede interpretar las órdenes del lanzador con algo de creatividad. La dificultad se calcula usando la FDV total de la víctima, no la temporal.
   - name: Invocación
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Este impresionante Poder permite al vampiro invocar a su presencia a cualquier persona con la que se haya encontrado. Puede llamar a cualquiera, mortal o sobrenatural, a cualquier distancia dentro del mundo físico. El objetivo de la Invocación acude tan rápido como sea capaz, posiblemente sin siquiera saber por qué. Sabe intuitivamente cómo encontrar a su invocador. Incluso si el vampiro se mueve a una nueva localización, el objetivo redirige sus pasos tan pronto como puede. Después de todo, él está acudiendo al vampiro no a un lugar predeterminado. Aunque este Poder permite al vampiro invocar a alguien a una asombrosa distancia, los viajes son lentos en la Oscura Edad Media, así que es más útil cuando se usa de forma local. Incluso si la persona deseada se embarca en el navío más rápido o es un experto cabalgando, los viajes pueden llevar días, semanas o meses. Obviamente, los recursos financieros del individuo son un factor; si no tiene dinero para viajar deprisa, le llevará mucho más tiempo llegar allí.
 
       El objetivo piensa principalmente en alcanzar al vampiro, pero no a costa de su bienestar. Esto no es de gran consideración si sólo tiene que cruzar la habitación, a menos que deba cruzar entre una banda de salvajes preparados para hacerle puré si lo hace. El individuo retiene su instinto de supervivencia y, aunque no eludirá la violencia física para llegar al lado del vampiro, no se expondrá a situaciones suicidas.
@@ -3261,6 +3271,8 @@ Presencia:
     effect: Convoca a alguien conocido. D7 si apenas se conocen; ajusta por usos previos de Presencia
   - name: Majestad
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       En este estadio, el vampiro puede aumentar su semblante sobrenatural un millar de veces. Los atractivos se vuelven paralizantemente hermosos, los feúchos se tornan horrorosamente deformes. Majestad inspira respeto, devoción o miedo universales (o todas esas emociones a la vez) en quienes están alrededor del vampiro. Los débiles se pelean por obedecer cada uno de sus caprichos e incluso los más valientes encuentran casi imposible negarse a ellos. Los individuos afectados encuentran al vampiro tan formidable que no se atreven a arriesgarse a desagradarlo. Levantarle la voz es difícil, levantarle la mano es impensable. Los pocos que logran deshacerse de la potente mística del vampiro lo suficiente para oponerse a él son acallados por sus muchos siervos antes de que el Cainita necesite responder siquiera.
 
       Bajo la influencia de Majestad, los corazones se rompen, el poder se tambalea y los fuertes tiemblan. Los Cainitas inteligentes usan este Poder con cuidado contra mortales e inmortales por igual. Aunque Majestad puede acobardar a políticos influyentes y venerables Primogénitos, el vampiro debe ser cuidadoso para que hacer algo así no se vuelva luego en su contra. Después de todo, si se daña la reputación de un dignatario éste pierde rápidamente su utilidad, mientras que un Cainita humillado tiene siglos para planear su venganza.
@@ -3274,17 +3286,27 @@ Presencia:
     effect: Éxito automático, 3 turnos. Cada acción en su contra exige Coraje D8
   - name: Amor
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       El Juramento de Sangre es una de las herramientas más poderosas en el inventario de un Antiguo. Sin embargo, muchos vampiros jóvenes han sido advertidos de los peligros de ser Vinculados con Sangre y se necesitan alternativas. El Poder de Presencia llamado Amor es una de éstas, ya que simula los efectos del Vínculo sin ninguno de sus conflictivos efectos secundarios. Aunque no es un método de control tan seguro ni tan duradero como un verdadero Vínculo de Sangre, Amor es un medio muy potente de mantener la autoridad.
 
       **Sistema:** El jugador gasta un punto de Sangre y tira Carisma + Subterfugio (la dificultad es igual a la cantidad de puntos de Fuerza de Voluntad temporal del blanco). Si la tirada tiene éxito, la víctima se siente atada al personaje como si tuviera un Vínculo de Sangre con él. Además, cada éxito reduce en uno la reserva de dados de la víctima para las tiradas Sociales que haga en contra del personaje. El Poder dura una escena y se puede aplicar a la misma víctima en varias escenas durante la misma noche.
+
+      **Reglas Juramento de Sangre**: El reinante es la figura más importante en la vida del esclavo, y la obsesión y la pasión centran todo lo que hace.
+
+      Ahora el reinante puede usar la Disciplina de Dominación en su esclavo sin necesidad de contacto visual. La dificultad de todas las tiradas Sociales contra el esclavo se reducen en dos. Basta su voz para controlarlo. La dificultad de cualquier tirada que haga el esclavo para resistirse a cualquier control mental o emocional por parte del reinante aumenta en dos. Los vampiros de Generación alta siguen sin poder usar Dominación en vampiros de menor Generación.
     level: 6
     traits: [Carisma, Subterfugio]
     difficulty: FDV
     cost: { blood: 1 }
     action: main
     effect: 1 éxito = 1 turno de vínculo de sangre. Resistir gastando resolución, FDV D8
+    customRules: |-
+      En combate contra otros Cainitas, cada éxito concede 1T de control sobre la víctima, como el de un Vínculo de Sangre. La dificultad se calcula usando la FDV total de la víctima, no la temporal.
   - name: Chispa de Ira
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       El vampiro que posea este Poder puede remover los temperamentos y hacer estallar los viejos rencores y enfados con un esfuerzo mínimo. Chispa de Ira causa desacuerdos y peleas, e incluso puede hacer que otros vampiros caigan en Frenesí.
 
       **Sistema:** El jugador gasta un punto de Sangre y tira Manipulación + Subterfugio (dificultad 8). La cantidad de éxitos obtenidos determina el número de individuos afectados. Si este Poder se usa en medio de una multitud, la gente más cerca al personaje es la que se ve afectada. Un vampiro que se vea afectado por este Poder debe gastar un punto de Fuerza de Voluntad o tirar Autocontrol o Instinto (la dificultad es igual a la Manipulación + Subterfugio del personaje); si falla, el objetivo cae en Frenesí. Si el vampiro que usa Chispa de Ira obtiene un fracaso en la tirada de activación, entra inmediatamente en Frenesí.
@@ -3305,6 +3327,8 @@ Presencia:
     effect: Enciende la hostilidad en una multitud
   - name: Hacedor de Reyes
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       El Poder llamado Hacedor de Reyes permite al vampiro extender su Presencia a otro individuo y concederle las gracias sociales que normalmente estarían fuera de su alcance. El salvaje más inútil puede obtener comprensión de la naturaleza humana, la más ofensiva mocosa puede transformarse en un perfecto ejemplo de gracia y virtud y el más tímido marginado puede convertirse en el carismático corazón y alma de la fiesta. Aun así, Hacedor de Reyes es incluso más poderoso cuando se usa sobre un individuo que ya es competente. Éste, con la bendición de Hacedor de Reyes, puede dar un discurso que se recordará durante milenios. Un cantante hábil será capaz de cantar con la voz de un ángel. Una sonrisa encantadora puede hacerse tan radiante que derrita el más negro de los corazones.
 
       Para usar este Poder, el vampiro debe estar en el campo visual y auditivo del objetivo, y debe permanecer en presencia de éste todo el tiempo.
@@ -3320,6 +3344,8 @@ Presencia:
   - name: Mirada Paralizante
     action: main
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Algunos Antiguos han pulido su dominio de Mirada Aterradora hasta tal punto que de ellos se dice que son capaces de paralizar con la mirada. El nombre del Poder es poco apropiado desde cierto punto de vista, ya que las víctimas del mismo no quedan paralizadas en sentido físico, sino más bien heladas de puro terror.
 
       **Sistema:** El personaje debe establecer contacto visual con la víctima prevista. Entonces, el jugador tira Manipulación + Intimidación (la dificultad es igual a la cantidad de puntos de Fuerza de Voluntad temporal del objetivo). El éxito deja a la víctima tan aterrorizada que cae en un estado catatónico, gimoteando e incapaz de emprender ninguna acción salvo encogerse en posición fetal y farfullar incoherencias.
@@ -3340,6 +3366,8 @@ Presencia:
     effect: Paraliza al objetivo mediante contacto visual
   - name: Cooperación
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       La coexistencia pacífica no es una doctrina muy popular en la sociedad vampírica. Teniendo eso en cuenta, este Poder se puede usar para animar a los que resulten afectados a desarrollar un frágil espíritu de camaradería.
 
       Algunos Ventrue cínicos (o realistas) afirman que la única razón por la que alguna vez se logra algo importante es el dominio de este efecto de Presencia por parte de su Clan. Otros replican que ésa es la única forma en la que los Ventrue arrogantes y pomposos consiguen hacer algo alguna vez. Pocos discuten que Cooperación puede lograr aterradores y efectivos resultados.
@@ -3365,6 +3393,8 @@ Presencia:
   - name: Orden Irresistible
     action: main
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Cualquier individuo puede resistir los Poderes de Presencia durante un corto tiempo mediante un esfuerzo de voluntad. Algunos Antiguos Toreador y Ventrue han desarrollado una personalidad tan fuerte que sus Poderes de Presencia no pueden ser resistidos sin esfuerzos verdaderamente heroicos.
 
       **Sistema:** Una vez un personaje aprende este Poder siempre está activo. Los mortales no pueden gastar Fuerza de Voluntad para resistir la Presencia del personaje (a efectos de este Poder, la definición de “mortal” no incluye a los humanos con actividad sobrenatural como los Ghouls o los que poseen Fe Verdadera). Los seres sobrenaturales deben tirar Fuerza de Voluntad (la dificultad es la Fuerza de Voluntad del personaje +2; si la dificultad es superior a 10, significa que ni siquiera puede intentarse la tirada) la primera vez que intenten gastar un punto de Fuerza de Voluntad para superar la Presencia del personaje. Durante el resto de la noche, el máximo número de puntos de Fuerza de Voluntad que se puede gastar para resistir los Poderes de Presencia del vampiro es igual al número de éxitos obtenidos en la tirada. Un fracaso en la misma hace que se doblen las reservas de dados de Presencia del personaje contra la desgraciada víctima durante lo que quede de noche.
@@ -3374,6 +3404,8 @@ Presencia:
   - name: Pulso de la Gente
     action: main
     bookText: |-
+      **Resistir Presencia**: Cualquiera puede resistir Presencia durante una escena gastando un punto temporal de Fuerza de Voluntad y superando una tirada de Fuerza de Voluntad a dificultad 8. El individuo afectado debe seguir gastando puntos temporales de  Fuerza de Voluntad hasta que ya no esté en presencia del vampiro (o, en caso de Invocación, hasta que el efecto se desvanezca). Los vampiros de tres o más Generaciones por debajo del usuario sólo necesitan gastar un único punto de Fuerza de Voluntad para ignorar Presencia durante toda una noche. En este caso no se necesita ninguna tirada de Fuerza de Voluntad.
+
       Un vampiro que haya desarrollado su Presencia hasta este terrorífico grado puede controlar el clima emocional de toda la región que lo rodea, hasta el tamaño de una gran ciudad o, en las zonas menos pobladas, regiones enteras que abarcan varios pueblos o villas pequeñas. Este Poder siempre tiene una actividad mínima permanente, contagiando el estado de ánimo del Vástago a quienes residen en el área, pero también se puede usar para inducir una emoción específica en las mentes de todos los seres que estén en la zona. Pulso de la Gente afecta a los residentes mucho más fuertemente que a los viajeros, y también tiene una influencia significativa sobre quienes, a pesar de estar en otro sitio en ese momento, sigan teniendo vínculos fuertes con el lugar afectado.
 
       **Sistema:** El personaje debe estar presente en el lugar elegido y ha de tener como mínimo un conocimiento informal y personal sobre su gente y costumbres. El jugador gasta un punto de Fuerza de Voluntad y tira Carisma + Liderazgo (dificultad 9, aunque gracias a las Especialidades o al consentimiento del Narrador se podría reducir la dificultad si el personaje está íntimamente familiarizado con una ciudad en particular). El número de éxitos indica durante cuánto tiempo quedan afectados los mortales por la emoción que el personaje transmite; los visitantes sin vínculos con la zona y los seres sobrenaturales se ven afectados durante una duración de un grado menor. El personaje puede interrumpir el efecto en cualquier momento antes de que expire. Un personaje en Letargo puede usar Pulso de la Gente.
