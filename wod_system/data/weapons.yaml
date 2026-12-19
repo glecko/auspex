@@ -46,6 +46,10 @@ rules:
       **Escudos y armas de parada:** Los personajes pueden portar escudos o armas diseñadas para defenderse de los ataques. Éstas aumentan la dificultad de los ataques que se realicen contra ellos. Además, también influyen en la dificultad de las maniobras de parada que emprenda el personaje.
 
       **Defensa total:** Puedes renunciar al resto de acciones en un turno y dedicarte sólo a la defensa de tu personaje. En vez de usar las reglas normales para el combate con acciones múltiples, debes tirar la reserva completa para defenderte del primer ataque. Con cada ataque subsiguiente debe restarse de forma acumulativa un dado a la reserva. Si no te quedan dados, no puedes tirar. No hay penalizaciones a la dificultad cuando se usa una defensa total.
+    customRules: |-
+      El daño contundente no se reduce a la mitad contra cainitas.
+      
+      Los escudos no aumentan la dificultad, proporcionan una cantidad fija de dados de parada (sus impactos restan impactos a la tirada de impacto) contra ataques fisicos que vengan de frente.
   - name: Combate a distancia
     bookText: |-
       **Combate a distancia:** Tira Destreza + Tiro con Arco para arcos o Destreza + Atletismo para armas arrojadizas.
