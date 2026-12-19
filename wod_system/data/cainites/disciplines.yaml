@@ -1652,6 +1652,191 @@ Fortaleza:
     action: main
     effect: Protección reforzada durante la escena
 
+Hechicería Koldúnica (Transilvania):
+  - name: Trono de Burebista
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+
+      La leyenda dice que el rey Burebista, que aterrorizó a los griegos durante siglos primero como rey mortal de Dacia y después como un poderoso Koldun, construyó un gran trono en lo alto de una montaña desde la que podía contemplar todas sus tierras y ver los movimientos de sus enemigos. La leyenda es cierta, aunque en su momento Burebista ya no necesitó más el trono para supervisar su reino. Traspasó el secreto a sus Chiquillos y hoy en día casi todos los Koldun de Transilvania pueden sentarse en su trono.
+
+      Sistema: El Koldun gasta un punto de Sangre y hace una tirada de activación (Atributo: Percepción). Si está en lo alto de cualquier montaña de los Cárpatos, no hay necesidad de gastar Sangre. Si supera la tirada, el Koldun puede hacer que sus sentidos se eleven en lo alto o se extiendan más allá de su cuerpo; cómo de lejos depende de cuántos éxitos obtenga. Este efecto dura hasta que el Koldun los retira o hasta el fin de la escena, lo que ocurra antes.
+    level: 1
+    chosen: true
+    traits: [Percepción, Ocultismo]
+    difficulty: 3 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Extiende los sentidos según los éxitos (50 m, 100 m, 500 m, 1,5 km, 10 km). En una cumbre de los Cárpatos no cuesta Sangre
+  - name: Hospitalidad de Pietrosu
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+
+      El monte Pietrosu es el más alto y peligroso pico de los Cárpatos, donde los cortantes vientos y las gélidas temperaturas matarían a un hombre desprotegido en cuestión de segundos. Un lugar perfecto para destruir a los enemigos. Sin embargo, llevar a un enemigo desprevenido a lo alto de Pietrosu es bastante difícil; es mucho más fácil, opinan los Koldun, llevar la montaña con ellos. 
+      
+      **Sistema**: El Koldun debe lanzar la Sangre necesaria al aire (a menos que tenga a la vista los Cárpatos, en cuyo caso no es necesario gastar Sangre) y hacer la tirada de activación (Atributo: Destreza). Si la supera, se levanta un poderoso y gélido viento en torno al Koldun durante tantos turnos como éxitos obtenidos. Este viento provoca un nivel de daño contundente cada turno y entumece los cuerpos de todo el mundo excepto del Koldun atrapado en su interior, reduciendo su movimiento a la mitad y reduciendo sus reservas de Destreza en 2 dados. En el turno después de que expire este Poder, la penalización de Destreza se reduce a 1 y el movimiento a tres cuartas partes, y el siguiente turno la víctima recupera su Destreza y movilidad completas. Un efecto secundario útil de este Poder es que el Koldun es inmune al frío y la fuerza del viento mientras está activo; cuando camina por las montañas u otros entornos donde el viento podría ser un peligro, sólo necesita activar Hospitalidad de Pietrosu para evitar el riesgo.
+
+      - 1 éxito: Un radio de 50 metros o yardas.
+      - 2 éxitos: Un radio de 100 metros o yardas.
+      - 3 éxitos: Un radio de 500 metros o yardas
+      - 4 éxitos: Un radio de 1,5 kilómetros o 1 milla.
+      - 5 éxitos: Un radio de 10 kilómetros o 3 millas.
+    level: 2
+    chosen: true
+    traits: [Destreza, Ocultismo]
+    difficulty: 4 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Viento gélido por tantos turnos como éxitos; daña y ralentiza a los demás, pero protege al Koldun del frío. Sin coste junto a los Cárpatos
+  - name: Bancos del Bâsca
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+
+      Cuando las lluvias llegan a los Cárpatos, el Bâsca [N.d.T.: Río de la actual Rumanía] salta los bancos de las orillas y barre villas enteras, junto con cualquier persona, viva o muerta, lo bastante estúpida para no buscar terrenos más altos. Los Koldun que esgrimen este Poder portan con ellos el arrebatador poder del Bâsca allá donde van.
+
+      **Sistema**: El Koldun arroja su Sangre a una corriente de agua: un río o un arroyo es lo más común, aunque un riachuelo o incluso un flujo de nieve derretida es suficiente, y hace la tirada de activación de este Poder (Atributo: Fuerza). Si la supera, la Sangre fortalece el flujo, provocando que aumente y crezca más adelante, dando lugar a una riada a la que se le da vida mágica. Cualquier persona, así como cualquier cosa que no esté asegurada al suelo, atrapada en su camino, será arrastrada al punto de menor elevación a un ritmo de 100 metros (o yardas) por turno. Cualquier objetivo que de alguna forma previniera ser arrastrado corriente abajo (asegurado contra un muro o algún otro objeto inmóvil, por ejemplo) sufre el doble del daño normal. Además, los mortales deben hacer una tirada de natación a dificultad 8 cada turno para evitar tragar grandes cantidades de agua; un fallo inflige un nivel adicional de daño letal que no puede absorberse. Este torrente de agua dura tantos turnos como éxitos se obtuvieron al activar el Poder, o el doble si la fuente de la inundación es un río de los Cárpatos.
+    level: 3
+    chosen: true
+    traits: [Fuerza, Ocultismo]
+    difficulty: 5 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Desata una riada que arrastra lo que no esté anclado unos 100 m por turno; dura tantos turnos como éxitos, el doble en un río de los Cárpatos
+  - name: Exhalación de Kupala
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+
+      En la cuenca del Berca, cerca del monasterio ortodoxo oriental de Ratesti, la vegetación deja de crecer y los extraños gases del inframundo borbotean hasta nuestro mundo formando pequeños conos de fango que se endurecen rápidamente mientras exhalan sus gélidos alientos. Algunos Koldun han aprendido a invocar estos mortales gases por sí mismos. Aseguran que es el aliento del propio Kupala. Podrían estar en lo cierto.
+
+      **Sistema**: El Koldun gasta Sangre, al menos un punto, pero tanta como quiera, y tira para activar el Poder (Atributo: Resistencia). Una vez por turno durante tantos turnos como éxitos haya obtenido, hasta un límite de tanta Sangre como haya gastado, puede causar que los gases bajo el suelo erupcionen formando diminutos cráteres volcánicos. Estos gases son terriblemente fríos. Cualquiera atrapado en un radio de 3 metros (10 pies) en torno al cono es objetivo del mismo daño y penalizaciones que con Hospitalidad de Pietrosu. Aún peor, el gas es altamente inflamable; cualquier llama prenderá el gas y producirá una terrible explosión. Si este Poder se activa en la cuenca del Berca, cada punto de Sangre gastado cuenta el doble.
+    level: 4
+    chosen: true
+    traits: [Resistencia, Ocultismo]
+    difficulty: 6 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Erupciona gas helado e inflamable en zonas de 3 m; permite hasta tantos estallidos como éxitos, limitados por la Sangre invertida
+  - name: Inquieta Mediaș
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+
+      De cuando en cuando, la tierra bajo la villa de Mediaș se sacudirá y se agitará, arrancando edificios de sus cimientos y a veces matando a los incautos. Los lugareños culpan a los dioses, pero los Koldun saben que es Kupala, revolviéndose incansable en su tumba de tierra. Aquéllos con la mayor habilidad saben cómo provocar sus agitaciones.
+      
+      **Sistema**: El Koldun gasta un punto temporal de Fuerza de Voluntad, además del punto de Sangre habitual y de hacer la tirada de activación (Atributo: Fuerza). Si puede ver los Cárpatos, no es necesario gastar nada de Sangre. Cada éxito permite al Koldun afectar una mayor área o bien prolongar la duración del terremoto. Cualquier persona u objeto atrapados dentro del radio del terremoto es objetivo de diez dados de daño letal por cada turno que permanezca en la zona de efecto, y debe hacer una tirada de Destreza + Atletismo a dificultad 8 o será derribado. La mayoría de las casas y de las estructuras sencillas se derrumbará tras un turno o dos; las estructuras de construcción más robusta, como los castillos, aguantarán cuatro o cinco turnos antes de ser totalmente destruidas.
+
+      - 1 éxito: Una casa o edificio pequeño.
+      - 2 éxitos: Varios edificios, hasta cinco.
+      - 3 éxitos: Toda una calle de un pueblo o villa.
+      - 4 éxitos: Una gran estructura, como un castillo.
+      - 5 éxitos: Toda una villa o una porción de una ciudad.
+    level: 5
+    chosen: true
+    traits: [Fuerza, Ocultismo]
+    difficulty: 7 (+2 si no es Kraina primaria)
+    cost: { blood: 1, resolucion: 1 }
+    action: main
+    effect: Provoca un terremoto que causa 10 dados de daño letal por turno; los éxitos amplían el área o la duración
+
+Hechicería Koldúnica (Mar Negro):
+  - name: Voces del Danubio
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+      
+      Originario del Bosque Negro y atravesando una docena de naciones en su ruta para vaciarse en el Mar Negro, el poderoso Danubio ha sido la arteria que ha sustentado a incontables imperios durante tanto tiempo como el que la gente lleva viviendo en sus orillas. Y a lo largo de todos ellos, los Tzimisce se han mantenido vigilantes. Los Koldun conocen su verdadero valor, ya que los espíritus del río les hablan, transmitiéndoles lo que saben o portando mensaje por ellos a cambio de una pizca de la Vitae vampírica del hechicero. 
+      
+      **Sistema**: El Koldun arroja la Sangre necesaria a un río, corriente u otro curso de agua. Hasta el flujo de nieve derretida o una lluvia intensa son suficientes para hacer uso de este Poder. Si es el propio Danubio o uno de sus afluentes, no es necesario el gasto de Sangre en absoluto. Entonces se hace la tirada de activación (Atributo: Carisma); si se supera, un espíritu del agua aparece ante él y le servirá (como pueda) durante tantos días como éxitos obtenidos. Este tiempo puede extenderse en cualquier momento antes de que expire arrojando más Sangre al agua; un punto de Sangre extiende la servidumbre del espíritu un día adicional.
+      
+      Lo que puede hacer el espíritu es bastante limitado; puede conversar con el Koldun, compartiendo lo que sabe, o puede entregársele un mensaje para que lo lleve a algún otro lugar. El espíritu estará más que contento de hablar de lo que sabe; los espíritus de río pueden ser bastante parlanchines y se aconseja que el Tzimisce ayude al espíritu a conducirse hacia los temas que le interesan a menos que le entretenga oír durante horas prosaicas descripciones de los campos colindantes. Los espíritus sólo son capaces de remontar y descender su corriente de agua (contra corriente son mucho más lentos que a su favor), así que el receptor del mensaje debe ser alguien que pueda encontrar en su viaje. Otros métodos implican dar instrucciones al espíritu para ir a un lugar a lo largo de su camino y entregar el mensaje a la primera persona que encuentre, aunque obviamente esto también tiene sus inconvenientes. Un Koldun también podría rogar a un espíritu acuático que permaneciese en un lugar y vigilara en busca de intrusos u otras amenazas, y luego desplazarse rápidamente a lo largo del río para alertarle del peligro si éste se presentase.
+    level: 1
+    chosen: true
+    traits: [Carisma, Ocultismo]
+    difficulty: 3 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Convoca un espíritu de agua que sirve un día por éxito para informar, vigilar o llevar mensajes. No cuesta Sangre en el Danubio ni sus afluentes
+  - name: Tumba de la Marea Neagra
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+      
+      Los escitas de antaño tenían su propio nombre para el gran mar en torno al que moraba: axšaina, que se traduce como “no iluminado” para nuestros oídos. Su descripción es acertada; la luz del Sol no logra penetrar mucho más allá de la superficie y en las partes más profundas, hasta el aire deja de existir. Es, en muchos sentidos, el santuario perfecto para un cadáver, como atestiguan muchos barcos y sus tripulaciones, preservados para la eternidad a lo largo de su fondo, muchos de ellos puestos ahí por Koldun que moran bajo las aguas.
+
+      **Sistema**: El Koldun siempre puede descender con seguridad a las más bajas profundidades del Mar Negro, donde descansa confortablemente, protegido del Sol y del mundo exterior. Salpicando con su Sangre un cuerpo de agua lo bastante grande para contener su masa y haciendo la tirada de activación (Atributo: Astucia), imbuye esa agua con las propiedades protectoras del Mar Negro. No puede ser dañado por la luz del Sol, su cuerpo se preserva perfectamente mientras permanezca enterrado en su interior y se vuelve extremadamente difícil de detectar. Para descubrir al Koldun un personaje debe tirar Percepción + Alerta a dificultad 8 y lograr más éxitos que los que el Koldun lograse en su tirada de activación. Quienes se enfrentan al Tzimisce sumergido sufren dos niveles de daño letal por turno que permanezcan en la gélida agua.
+    level: 2
+    chosen: true
+    traits: [Astucia, Ocultismo]
+    difficulty: 4 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Convierte agua suficiente en refugio submarino que protege del Sol y oculta al Koldun; los intrusos sufren 2 letales por turno
+  - name: Pontos Euxeinos
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+      
+      Los griegos una vez llamaron al Mar Negro Pontos Euxeinos, el Mar Hospitalario. Para los Koldun de la Kraina del Mar Negro puede ser realmente cierto, pues los alberga en su abrazo y los sana de hasta las peores heridas.
+      
+      **Sistema**: El Koldun debe tener acceso a un cuerpo de agua lo bastante grande como para sumergirse en él. Una vez sumergido, arroja en él la Sangre necesaria (aunque si es, de hecho, el Mar Negro, no es necesario ningún gasto de Sangre), entonces hace la tirada de activación (Atributo: Resistencia). Cada éxito debe asignarse para sanar de la misma forma que si fuera un punto de Sangre (un éxito sana un nivel de daño contundente o letal, mientras que cinco sanan un nivel de daño agravado). Esto no reduce la limitación de tiempo al sanar; para sanar daño agravado, el Koldun debe permanecer sumergido y descansando un día por nivel de daño sanado.
+    level: 3
+    chosen: true
+    traits: [Resistencia, Ocultismo]
+    difficulty: 5 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Bajo el agua, cada éxito sana un nivel contundente o letal; cinco éxitos sanan uno agravado. No cuesta Sangre en el Mar Negro
+  - name: Esbirros del Mármara Profundo
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+      
+      La leyenda dice que el Koldun Cícico, quien gobernó como rey de los doliones en los días de la Antigüedad, descubrió que si vertía su Sangre en el mar Mármara, extrañas bestias de las profundidades emergerían para hacer su voluntad. Otros Koldun han descubierto que cualquier cuerpo de agua sirve para lo mismo, aunque las criaturas que moran en las profundidades del Mármara son las más fuertes. 
+      
+      **Sistema**: El Koldun derrama su Sangre sobre una superficie de agua, al menos un punto de Sangre, pero pueden ser tantos como quiera gastar, y después hace la tirada de activación (Atributo: Manipulación). Por cada éxito, hasta la cantidad total de puntos de Sangre gastados, emerge del agua un esbirro. Los Esbirros del Mármara Profundo son extrañas criaturas humanoides que combinan los rasgos de ranas y peces. Llevarán a cabo una tarea para el Koldun, tras lo cual son libres de volver a sus moradas acuáticas. A cada esbirro puede dársele una tarea diferente. Los esbirros usan las siguientes estadísticas (las que están en paréntesis son para los que han sido invocados en el propio Mar Negro): 
+      
+      **Atributos**: Fuerza 4 (5), Destreza 3, Resistencia 4 (5), Carisma 1, Manipulación 1, Apariencia 0, Percepción 3, Inteligencia 1 (2), Astucia 2 (3).
+      **Habilidades**: Atletismo 2, Intimidación 3, Pelea 4, Supervivencia 3.
+      **Fuerza de Voluntad**: 3. 
+      **Niveles de Salud**: OK, OK, -1, -1, (-1), -2, -2, -2, -5, (-5), Incapacitado.
+      **Ataques**: Garrazo (Fuerza + 2, letal), Presa (Fuerza + 4, contundente), las escamas y la carne grasienta les proporcionan +2 dados en las tiradas de absorción. 
+      **Poderes**: Los esbirros del Mármara pueden respirar aire o agua igual de bien. Son consumados nadadores que se mueven tan fácilmente en el agua como fuera de ella.
+    level: 4
+    chosen: true
+    traits: [Manipulación, Ocultismo]
+    difficulty: 6 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Invoca un servidor acuático por éxito, hasta la Sangre gastada; cada uno cumple una tarea. Son más fuertes si proceden del Mar Negro
+  - name: Pontos Axeinos
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+      
+      Antes de que los griegos se asentaran en la costa meridional, llamaban al Mar Negro Pontos Axeinos, el Mar Inhóspito. Para los enemigos de los Koldun puede ser muy inhóspito, pues da a luz a tormentas, remolinos, nieblas y barricadas rocosas que están donde momentos antes no había nada.
+      
+      **Sistema**: El Koldun vierte su Sangre en un cuerpo de agua (a menos que sea el Mar Negro, en cuyo caso no necesita gastarla) y hace una tirada de activación (Atributo: Inteligencia). Puede distribuir sus éxitos para manifestar cualquier cantidad de peligros surgidos del agua para que sus enemigos lidien con ellos. Algunos ejemplos de lo que puede lograr: un remolino o una resaca con una puntuación de Fuerza igual a la del Koldun que sea capaz de agarrar o arrastrar a otros, incrementar el multiplicador de Fuerza de la corriente actual en 1, revelar rocas abruptas que hacen Fuerza +3 de daño letal cuando se choca contra ellas, niebla que incrementa en 2 la dificultad de todas las tiradas de Percepción basadas en la vista, fuertes vientos y lluvias con rachas de hasta 75 kilómetros (50 millas) por hora, una tremenda caída en la temperatura del agua hasta niveles cercanos a la congelación, etc. Este Poder dura una escena y después se disipa.
+    level: 5
+    chosen: true
+    traits: [Inteligencia, Ocultismo]
+    difficulty: 7 (+2 si no es Kraina primaria)
+    cost: { blood: 1 }
+    action: main
+    effect: Modela peligros acuáticos (remolinos, rocas, niebla o viento, entre otros) durante una escena. No cuesta Sangre en el Mar Negro
+
+Hechicería Koldúnica (Genius Loci):
+  - name: Genius Loci
+    bookText: |-
+      **Sistema Hechicería Koldúnica:** Para conjurar su magia, el hechicero koldúnico debe ofrecer un punto de Sangre a la tierra y después hacer una tirada de Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. Si el Poder pertenece a su Kraina Primaria, la dificultad se reduce en 2. El Atributo a usar en la tirada lo determina el propio Poder; los Koldun siempre usan su Atributo en bruto, sin modificar por el gasto de Sangre, Disciplinas u otras magias vampíricas.
+      
+      El Koldun extiende su consciencia por la tierra que pisa, convirtiéndose en el Genius Loci de las leyendas Sistema: El jugador gasta un punto de Fuerza de Voluntad, además del tradicional gasto de Sangre, entonces tira para activar el Poder. Carisma es el Atributo gobernante. Por cada éxito, Genius Loci permanece en efecto una escena. Mientras esté activo, el Koldun es consciente de todo lo que ocurre a su alrededor hasta una distancia determinada por sus puntos en Genius Loci. Ni siquiera Ofuscación puede engañar al Tzimisce que se ha establecido como un Genius Loci. Es más, el Koldun puede invocar cualquier Poder koldúnico que posea en cualquier lugar que sea capaz de percibir, siempre que el nivel de ese Poder sea igual o inferior a los puntos que posea en Genius Loci.
+      
+      • Percibe todo en un radio de 15 metros (50 pies).
+      •• Percibe todo en un radio de 100 metros (o yardas).
+      ••• Percibe todo en un radio de medio kilómetro (un cuarto de milla).
+      •••• Percibe todo en un radio de 1,5 kilómetros (1 milla).
+      ••••• Percibe todo en un radio de 8 kilómetros (5 millas).
+    level: 1
+    chosen: true
+    traits: [Carisma, Ocultismo]
+    difficulty: nivel del Poder + 4
+    cost: { blood: 1, resolucion: 1 }
+    action: main
+    effect: Extiende la conciencia (15 m, 100 m, 500 m, 1,5 km, 8 km según nivel); dura una escena por éxito e invoca poderes koldúnicos conocidos hasta ese nivel en lugares percibidos
+
 Mythercería:
   - name: Sinsentido
     action: additional
