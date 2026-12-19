@@ -22,7 +22,8 @@ Ideas de encounters:
 
 - [Tomas de Aquino](npc:tomas-de-aquino)
 - [Ihor de Halych](npc:ihor-de-halych)
-- [Peronella y Aliç de Montmorency](npc:peronella-y-alic-de-montmorency)
+- [Peronella de Montmorency](npc:peronella-de-montmorency)
+- [Aliç de Montmorency](npc:alic-de-montmorency)
 - [Haákon Galinn](npc:haakon-galinn)
 - [Sigrid de Milan](npc:sigrid-de-milan)
 - [Yzabela Bruel](npc:yzabela-bruel)

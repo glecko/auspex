@@ -8,7 +8,7 @@ number: 6
   - Jordi ha convertido a 2 ghouls, con el permiso de Arnold. Uno de ellos es un monje ateo (sin fe verdadera) que le ha ayudado a leer libros.
   - Ha leído sobre la comitiva diplomática de Salah Al Din que llegó a Carcassonne, Bahram ha reconocido que estaba en esta comitiva.
   - Ha leído sobre las creencias dualistas de los cátaros. Ha leído sobre el concilio de Saint-Félix de Caraman y del obispo bogomilo que importó las creencias de los cátaros. Dominic se ha reconocido como el obispo bogomilo.
-- Han luchado contra Gormond y Pucelina, Victor se los ha merendado a los 2.
+- Han luchado contra [Gormond de Picquigny](npc:gormond-de-picquigny) y [Pulcelina de Blois](npc:pulcelina-de-blois), Victor se los ha merendado a los 2.
 - Beatriz les ha explicado la situación política entre el condado de Tolosa y el vizcondado Trencavel.
 - Han entrado en Carcassonne, han entrado en el castillo. Han recibido la misión de la minas de Sougraigne.
   - Les han prometido el feudo de Sougraigne y un puesto de maestro de la moneda a Bela. Han ofrecido matar a las gárgolas y darles a Herve de Donzy como prisionero de guerra contra la cruzada.

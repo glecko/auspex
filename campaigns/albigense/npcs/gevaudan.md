@@ -64,5 +64,5 @@ forms:
 - Defienden un pequeño túmulo en las profundidades del bosque. Es una cueva con una abertura en el techo, a través de la cual la luna ilumina una pequeña poza de agua natural que hay dentro de la cueva.
   - Han decorado el bosque alrededor de la cueva con un círculo de calaveras de sus enemigos / intrusos.
 - Desde la creación de la Orden de los Predicadores, las partidas de caza contra el clan han aumentado dramáticamente. En la última, “Sangre de Eclipse” fue herido mortalmente y está en estado crítico.
-- Están activamente en guerra contra la Orden (defendidos por Peronella/Aliç), enfurecidos por estos ataques. Atacarán con rabia a cualquier vampiro que encuentren a las afueras de Muret, asumiéndolo aliado de la Orden, pero los jugadores tienen la opción de aliarse con ellos contra la Orden si lo intentan.
-  - Peronella / Aliç han contratado a los *Úlfhéðnar* para darles caza.
+- Están activamente en guerra contra la Orden (defendidos por [Peronella](npc:peronella-de-montmorency) y [Aliç](npc:alic-de-montmorency)), enfurecidos por estos ataques. Atacarán con rabia a cualquier vampiro que encuentren a las afueras de Muret, asumiéndolo aliado de la Orden, pero los jugadores tienen la opción de aliarse con ellos contra la Orden si lo intentan.
+  - Peronella y Aliç han contratado a los *Úlfhéðnar* para darles caza.

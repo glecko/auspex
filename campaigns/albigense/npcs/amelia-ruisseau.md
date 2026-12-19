@@ -27,15 +27,10 @@ traits:
   Ofuscación: 3
   Fuerza de Voluntad: 7
 weapons:
-  - name: Amelia - Daga curva
+  - name: Daga curva
     kind: melee
     bonus: 1
     penetration: 1
-  - name: Dante - Ballesta ligera (R = 1T)
-    kind: melee
-    penetration: 2
-  - name: Dante - Hacha barbada
-    kind: melee
 powers:
   - name: Vigilia del Guardián
     action: passive

@@ -11,4 +11,4 @@ city: Castelnou d’Arri
 
 - Chiquilla de Adhémar-Jordan.
 - Castelnou d’Arri tiene 4000 habitantes, es un muy buen feudo para una cainita de 9ª generación.
-  - Adhémar le ayudó a conseguirlo, extinguiendo al Toreador que había allí (hermano de Gormond de Picquigny).
+  - Adhémar le ayudó a conseguirlo, extinguiendo al Toreador que había allí (hermano de [Gormond de Picquigny](npc:gormond-de-picquigny)).

@@ -21,7 +21,7 @@ number: 12
 3. Caterina ha estado preguntando por alguien que conociera a las 4 personalidades de Jordi, y ha encontrado a Ruy Sangreal que conoce a Brenna. A través de él puede acabar de descubrir todo sobre Brenna.
    1. Random fun: Ruy pregunta por un tal Depué que le tenía que entregar un mensaje cifrado en Sangre Apócrifa según un compañero de clan suyo.
    2. Trae nuevas que ha captado en los bajos fondos en Carcasona sobre los Toreador: Aparentemente Arianne y los Berzy partieron de Carcasona por separado. Primero los Berzy sacaron a un noble de las mazmorras y se fueron, 2 días después marchó Arianne.
-   3. Pregunta si alguien puede entregar una carta (de amor) a Aliç de Montmorency.
+   3. Pregunta si alguien puede entregar una carta (de amor) a [Aliç de Montmorency](npc:alic-de-montmorency).
 4. Un ghoul de Caterina llega e informa que un perfecto cátaro ha llegado a la taverna preguntando por Bela Přemyslida.
 5. El perfecto cátaro está comiendo vorazmente. Ladislao, viendo cerca la caída de la ciudad, les ha ayudado a huir por la noche. El ha estado buscando a Bela para dar un mensaje. El resto se dirigen hacia Montsegur, que han oído que es el sitio más seguro para los cátaros.
    1. Lleva consigo un libro que pertenecía a la abadía de Carcasona, lo esta protegiendo y quiere llevarlo a Montsegur.
@@ -52,7 +52,7 @@ number: 12
 
 Layout: Patio del castillo. Porton al sur. Gran torre enganchada al muro este. Rodeado de un muro, se puede subir a las almenas por 3 escaleras: Una en el portón, otra al oeste. Se puede acceder también desde la torre, pero el interior de la torre implica 20m de movimiento y derribar la puerta.
 
-Ladislao está siendo atacado por los hermanos Berzy (en las almenas, al noreste, LOS obstruida por la torre). Al entrar, le ven siendo atacado por Foucaud (almenara norte) y se va retirando hacia detrás de la torre, hacia la esquina del muro. Jean acaba de matar a un par de milicianos (en la almenara este) y corre a atacar por la espalda.
+Ladislao está siendo atacado por los hermanos [Jean de Berzy](npc:jean-de-berzy) y [Foucaud de Berzy](npc:foucaud-de-berzy) (en las almenas, al noreste, LOS obstruida por la torre). Al entrar, le ven siendo atacado por Foucaud (almenara norte) y se va retirando hacia detrás de la torre, hacia la esquina del muro. Jean acaba de matar a un par de milicianos (en la almenara este) y corre a atacar por la espalda.
 
 Caer del muro (hacia el patio): 4 dados C.
 

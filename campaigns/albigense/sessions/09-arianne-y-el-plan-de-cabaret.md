@@ -11,7 +11,7 @@ number: 9
 - Han seguido el rastro de los hermanos Berzy (y Jordi), se han dado cuenta que se dirigen a Muret. Han decidido abandonarlo para no dejar que caiga Carcassonne.
   - Se ha reencarnado en su chiquilla Rubea Sardou, bajando a generación 10.
   - Han obligado a Arianne a hacer diablerie al cuerpo de Jordi, destruyendo su alma y restaurando la mente de Arianne.
-  - Jean de Berzy se ha quedado con la **Falcata Ibérica** de los Sardou (+3).
+  - [Jean de Berzy](npc:jean-de-berzy) se ha quedado con la **Falcata Ibérica** de los Sardou (+3).
 - Han ido a Cabaret, siguiendo el rastro de la raid de Pierre-Roger, les ha concedido una audiencia, le han insinuado super evidentemente que son vampiros, para ver si el se destapa como vampiro. El lo ha pillado, no ha dicho nada, los ha echado sutilmente para defender su castillo de ellos y no volver a dejarlos entrar.
 - Le han expuesto a Pierre Roger un plan de ilusiones para acojonar a los cruzados. Bela ha hecho una tirada de Interpretación de 4 éxitos (usando 3 de resolución) para convencerle.
   - Primer dia plaga de langostas **(2 de marzo)**

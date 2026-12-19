@@ -31,4 +31,4 @@ powers:
 
 - Resistencia: 1 + 1 armadura
 - En squads de 3: Se colocan detras de un pavés (escudo gigante), y trabajan en equipo: 1. Dispara. 2. Recarga la ballesta. 3. Defensa total con una lanza y aguanta el pavés. Puedes reposicionarse 10m, pero eso gasta el turno de los 3 (amartillar el pavés en el suelo, mover la ballesta, ponerse en def total).
-- Ballesta pesada (R = 1T): Tipicamente 2T, pero representamos la experiencia de los genoveses reduciendo a 1T el tiempo del recargador. Trabajando en equipo, les permite disparar cada turno.
+- Tipicamente su ballesta pesada tendria un tiempo de recarga de 2T, pero representamos la experiencia de los genoveses reduciendo a 1T el tiempo del recargador. Trabajando en equipo, les permite disparar cada turno.
