@@ -309,14 +309,15 @@ export function dropFiles(onFiles: (files: File[]) => void) {
   }
 }
 
-export function FileButton({ label, accept, onFiles }: { label: string; accept: string; onFiles: (files: File[]) => void }) {
+/** Everything that can be kept in a campaign. */
+export const MEDIA_FILES = 'image/*,audio/*,video/mp4'
+
+/** Opens the window that asks for files. Its input has to be somewhere in the page. */
+export function useFileChooser(accept: string, onFiles: (files: File[]) => void) {
   const input = useRef<HTMLInputElement>(null)
-  return (
-    <>
-      <button type="button" className="quiet add-files" data-mark onClick={() => input.current?.click()}>
-        <Icon name="plus" />
-        {label}
-      </button>
+  return {
+    choose: () => input.current?.click(),
+    input: (
       <input
         ref={input} type="file" hidden multiple accept={accept}
         onChange={(e) => {
@@ -324,6 +325,19 @@ export function FileButton({ label, accept, onFiles }: { label: string; accept: 
           e.target.value = ''
         }}
       />
+    ),
+  }
+}
+
+export function FileButton({ label, accept, onFiles }: { label: string; accept: string; onFiles: (files: File[]) => void }) {
+  const { choose, input } = useFileChooser(accept, onFiles)
+  return (
+    <>
+      <button type="button" className="quiet add-files" data-mark onClick={choose}>
+        <Icon name="plus" />
+        {label}
+      </button>
+      {input}
     </>
   )
 }
@@ -359,6 +373,7 @@ export function ImageDialog({ title, value, name, tags = [], none, onChoose, onC
     onChoose(id)
     dialog.current?.close()
   }
+  const files = useFileChooser('image/*', (chosen) => void take(chosen))
   const used = new Set([...Object.values(npcs), ...players].map((p) => p.portrait))
   const images = Object.values(media).filter((m) => m.kind === 'image' && !isVideo(m) && (!filter.trim() || [m.title, ...m.tags].some((t) => fuzzyScore(filter, t) > 0)))
   const isFirst = (m: (typeof images)[number]) => (used.has(m.id) || m.tags.includes('retrato')) === tags.includes('retrato')
@@ -375,9 +390,14 @@ export function ImageDialog({ title, value, name, tags = [], none, onChoose, onC
       <header>
         <h2>{title}</h2>
         <input autoFocus value={filter} placeholder={es.edit.filterImages} aria-label={es.edit.filterImages} spellCheck={false} onChange={(e) => setFilter(e.target.value)} />
-        <FileButton label={es.edit.addImage} accept="image/*" onFiles={(files) => void take(files)} />
+        {files.input}
       </header>
       <div className="image-choices">
+        {/* Always the first, also when nothing is found. */}
+        <button type="button" className="import-image" onClick={files.choose}>
+          <span><Icon name="plus" /></span>
+          <small>{es.edit.importImage}</small>
+        </button>
         {none && !filter.trim() && (
           <button type="button" aria-pressed={!value} onClick={() => choose(undefined)}>
             <span><Icon name="present" /></span>

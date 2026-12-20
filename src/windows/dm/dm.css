@@ -3455,6 +3455,77 @@ button.box:hover {
   resize: none;
 }
 
+/* A text with links. Its shadow has the same letters in the same places, to tell where the caret is. */
+.linked-text {
+  display: grid;
+}
+
+.linked-text > :is(.linked-shadow, textarea) {
+  box-sizing: border-box;
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.3rem 0.6rem 0.35rem;
+  border: 0;
+  font: inherit;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.linked-shadow {
+  color: transparent;
+  pointer-events: none;
+}
+
+.linked-text textarea {
+  field-sizing: content;
+  min-height: 3.6rem;
+  border-radius: 5px;
+  background: #0f1513;
+  color: var(--bright);
+  overflow: hidden;
+  resize: none;
+}
+
+.linked-text textarea:focus {
+  outline: 1px solid #93c9b366;
+  outline-offset: -1px;
+}
+
+.linked-names {
+  position-anchor: --caret;
+}
+
+.linked-names .import-here {
+  justify-content: start;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--link);
+}
+
+.linked-names .import-here:not(:only-child) {
+  margin-top: 0.25rem;
+}
+
+.linked-names .import-here .icon {
+  width: 0.95em;
+  height: 0.95em;
+}
+
+/* Said only while writing. */
+.npc-notes > small {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  justify-content: space-between;
+}
+
+.npc-notes:not(:focus-within) .hint {
+  visibility: hidden;
+}
+
 :is(input, textarea)::placeholder {
   color: var(--dim);
   opacity: 0.75;
@@ -3934,6 +4005,16 @@ button.add-by-name:hover {
 .image-choices button > span .icon {
   width: 2rem;
   height: 2rem;
+}
+
+.image-choices .import-image {
+  color: var(--link);
+}
+
+.image-choices .import-image > span {
+  box-sizing: border-box;
+  border: 1px dashed #93c9b366;
+  color: var(--link);
 }
 
 .image-choices img {
@@ -4553,51 +4634,33 @@ button.add-by-name:hover {
   font-size: 2.3rem;
 }
 
-.writer-text {
-  display: grid;
+/* Filling the leaf. */
+.writer .linked-text {
   margin-top: 0.7rem;
 }
 
-.writer-text > * {
-  box-sizing: border-box;
-  grid-area: 1 / 1;
-  width: 100%;
-  min-width: 0;
-  margin: 0;
+.writer .linked-text > :is(.linked-shadow, textarea) {
   padding: 0.9rem 1.1rem 2rem;
-  border: 0;
-  font: inherit;
   font-size: 1.16rem;
   line-height: 1.55;
-  overflow-wrap: break-word;
-  white-space: pre-wrap;
 }
 
-.writer-shadow {
-  color: transparent;
-  pointer-events: none;
-}
-
-.writer-text textarea {
-  field-sizing: content;
+.writer .linked-text textarea {
   min-height: calc(100vh - 48px - 12rem);
-  border-radius: 6px;
-  background: #0f1513;
   color: var(--ink);
-  overflow: hidden;
-  resize: none;
 }
 
-.writer-text textarea:focus {
-  outline: 1px solid #93c9b366;
-}
-
-.writer-links {
-  position-anchor: --caret;
-}
-
+/* In sight however long the text is. */
 .writer footer {
-  margin-top: 0.8rem;
+  position: sticky;
+  bottom: 0;
+  padding: 0.6rem 0 0.7rem;
+  background: var(--leaf);
+}
+
+/* The line being written stays above it. */
+.leaf:has(.writer) {
+  scroll-padding-bottom: 4rem;
 }
 
 /* --- Beginning of the campaign --- */

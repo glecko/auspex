@@ -33,6 +33,12 @@ export function youtubeOf(url: string): { video: string; start?: number } | unde
   return { video, start: parseTime(searchParams.get('t') ?? searchParams.get('start') ?? '') }
 }
 
+/** Whether two addresses lead to the same: those that YouTube shares carry things of their own. */
+export function sameAddress(a: string, b: string): boolean {
+  const [one, other] = [youtubeOf(a), youtubeOf(b)]
+  return one && other ? one.video === other.video && (one.start ?? 0) === (other.start ?? 0) : a === b
+}
+
 /** Where a song begins: what is written for it, or else what its address says. */
 export const startOf = ({ start, url }: Media): number => start ?? (url ? youtubeOf(url)?.start : undefined) ?? 0
 

@@ -6,7 +6,7 @@ import { BrowserWindow, ClipboardItem, app, clipboard, dialog, ipcMain, nativeIm
 import { emptyCampaign, type Problem } from '../core/files/campaign'
 import { readAppRules } from '../core/files/rules'
 import { markdownClipboard } from '../core/markdownClipboard'
-import { isVideo } from '../core/media'
+import { isVideo, youtubeOf } from '../core/media'
 import type { Id } from '../core/model'
 import { printItem } from '../core/print'
 import type { Action } from '../core/reducer'
@@ -374,6 +374,19 @@ onDm('dm:create', (name: string) => {
 })
 onDm('dm:openLink', async (url: string) => {
   if (/^https?:\/\//.test(url)) await shell.openExternal(url)
+})
+onDm('dm:videoTitle', async (url: string) => {
+  const video = youtubeOf(url)?.video
+  if (!video) return null
+  try {
+    const about = encodeURIComponent(`https://www.youtube.com/watch?v=${video}`)
+    const response = await net.fetch(`https://www.youtube.com/oembed?format=json&url=${about}`, { credentials: 'omit', signal: AbortSignal.timeout(3000) })
+    const { title } = (await response.json()) as { title?: unknown }
+    return typeof title === 'string' && title.trim() ? title.trim() : null
+  } catch {
+    // Without a connection, or a video that YouTube says nothing about.
+    return null
+  }
 })
 onDm('dm:copyText', async (id: string) => {
   const campaignStore = store

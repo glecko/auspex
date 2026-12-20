@@ -50,6 +50,8 @@ export interface DmApi {
   create(name: string): Promise<void>
   /** Opens a web page in the browser. */
   openLink(url: string): Promise<void>
+  /** What YouTube calls a video, or null when it cannot be known. */
+  videoTitle(url: string): Promise<string | null>
   /** Copies the page body. Reports whether an image was unavailable. */
   copyText(id: Id): Promise<{ incomplete: boolean }>
   /** Keeps an image or a song in the campaign and gives its id, or null when it is not one that can be used. */

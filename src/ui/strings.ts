@@ -150,7 +150,7 @@ export const es = {
     changePortrait: 'Cambiar el retrato',
     noPortrait: 'Sin retrato',
     filterImages: 'Filtrar por nombre o etiqueta',
-    addImage: 'Elegir un archivo',
+    importImage: 'Importar imagen',
     imageHint: 'También puedes pegar una imagen o soltarla aquí.',
     addMedia: 'Añadir archivos',
     mediaHint: 'También puedes pegar o soltar aquí. Con Ctrl o Mayús eliges varias para etiquetarlas a la vez.',
@@ -165,7 +165,9 @@ export const es = {
     someTags: (tags: string[]) => `Solo en algunas: ${tags.join(', ')}`,
 
     writeHere: 'Escribe aquí.',
-    writerHint: 'Se guarda mientras escribes. Con [ aparecen los enlaces. Las imágenes se pegan o se sueltan en el texto.',
+    writerHint: 'Con [ enlazas o importas. Pega un enlace de YouTube para añadir la canción, o suelta imágenes y audio en el texto.',
+    notesHint: 'Con [ enlazas o importas. Pega un enlace de YouTube para añadir la canción.',
+    importHere: 'Importar imagen o canción…',
 
     maxBlood: 'Sangre máxima',
     addDiscipline: 'Otra',

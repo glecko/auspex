@@ -86,7 +86,7 @@ export type Action =
   | { type: 'fight/change'; fight: Id; patch: Partial<Omit<Fight, 'id'>>; typing?: boolean }
   | { type: 'media/change'; media: Id; patch: Partial<Pick<Media, 'title' | 'tags' | 'start'>>; typing?: boolean }
   /** A song that is on the web. */
-  | { type: 'media/create'; id: Id; title: string; url: string }
+  | { type: 'media/create'; id: Id; title: string; url: string; tags?: string[] }
   /** Puts a tag on all of them, or takes it off. */
   | { type: 'media/tag'; media: Id[]; tag: string; on: boolean }
   | { type: 'remove'; what: 'page' | 'npc' | 'player' | 'fight'; id: Id }
@@ -411,8 +411,8 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
       return media ? withCampaign({ media: { ...campaign.media, [media.id]: { ...media, ...action.patch } } }) : state
     }
     case 'media/create': {
-      const { id, title, url } = action
-      return campaign.media[id] ? state : withCampaign({ media: { ...campaign.media, [id]: { id, kind: 'song', title, url, tags: [] } } })
+      const { id, title, url, tags = [] } = action
+      return campaign.media[id] ? state : withCampaign({ media: { ...campaign.media, [id]: { id, kind: 'song', title, url, tags } } })
     }
     case 'media/tag': {
       const { tag, on } = action

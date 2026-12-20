@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { getActor } from '../../core/creatures'
 import { createNameFinder, type NameFinder } from '../../core/markdown'
-import { youtubeOf } from '../../core/media'
+import { sameAddress, youtubeOf } from '../../core/media'
 import type { AppState, Id, PageKind } from '../../core/model'
 import type { Action } from '../../core/reducer'
 import { newId } from '../../core/search'
@@ -104,8 +104,8 @@ export interface App {
     npc(name: string): Id
     player(name: string): Id
     fight(title: string): Id
-    /** A song that is on the web. Until it is named, it goes by its address. */
-    song(url: string): Id
+    /** A song that is on the web. It is there once its title is known; if nobody tells it, it goes by its address. The tag is what it belongs to. */
+    song(url: string, tag?: string): { id: Id; title: Promise<string> }
   }
   remove(what: 'page' | 'npc' | 'player' | 'fight', id: Id, name: string): void
 
@@ -336,12 +336,18 @@ export function useCreateApp(snapshot: OpenSnapshot): App {
         dispatch({ type: 'fight/create', id, title })
         return id
       },
-      song: (url) => {
-        const known = Object.values(campaign.media).find((m) => m.url === url)
-        if (known) return known.id
+      song: (url, tag) => {
+        const known = Object.values(campaign.media).find((m) => m.url && sameAddress(m.url, url))
+        if (known) {
+          if (tag && !known.tags.includes(tag)) dispatch({ type: 'media/tag', media: [known.id], tag, on: true })
+          return { id: known.id, title: Promise.resolve(known.title) }
+        }
         const id = newId(campaign, `song ${youtubeOf(url)?.video ?? new URL(url).hostname}`)
-        dispatch({ type: 'media/create', id, title: url, url })
-        return id
+        const title = window.auspex.videoTitle(url).catch(() => null).then((found) => {
+          dispatch({ type: 'media/create', id, title: found ?? url, url, tags: tag ? [tag] : [] })
+          return found ?? url
+        })
+        return { id, title }
       },
     },
     remove: (what, id, name) => {

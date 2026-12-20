@@ -13,6 +13,7 @@ const api: DmApi = {
   close: () => ipcRenderer.invoke('dm:close'),
   create: (name) => ipcRenderer.invoke('dm:create', name),
   openLink: (url) => ipcRenderer.invoke('dm:openLink', url),
+  videoTitle: (url) => ipcRenderer.invoke('dm:videoTitle', url),
   copyText: (id) => ipcRenderer.invoke('dm:copyText', id),
   addMedia: (name, bytes) => ipcRenderer.invoke('dm:addMedia', name, bytes),
   print: (title, pages) => ipcRenderer.invoke('dm:print', title, pages),

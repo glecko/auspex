@@ -13,6 +13,7 @@ import { es, signed } from '../../ui/strings'
 import { useApp } from './app'
 import { AddByName, Chips, Combo, Field, PortraitPicker, Segments, Stepper, TextField } from './Fields'
 import { Icon } from './Icon'
+import { LinkedText } from './LinkedText'
 import { PowersEditor, WeaponsEditor, givenPowers, traitOptions } from './Powers'
 import { Learn, TraitBands, TraitRow } from './Traits'
 
@@ -339,7 +340,13 @@ export function NpcEditor({ npc }: { npc: Npc }) {
         </div>
       </header>
 
-      <TextField label={es.plan.notes} lines wide value={npc.notes} placeholder={es.edit.npcNotes} onChange={(notes) => change({ notes }, true)} />
+      <div className="field npc-notes">
+        <small>
+          {es.plan.notes}
+          <span className="hint">{es.edit.notesHint}</span>
+        </small>
+        <LinkedText label={es.plan.notes} placeholder={es.edit.npcNotes} value={npc.notes} tag={npc.name} onWrite={(notes) => change({ notes }, true)} />
+      </div>
 
       <NpcForms forms={npc.forms ?? []} npc={npc} onChange={(forms, typing) => change({ forms: forms.length ? forms : undefined }, typing)} {...eyes} />
       {stats ? <NpcStats npc={npc} stats={stats} change={change} {...eyes} /> : (

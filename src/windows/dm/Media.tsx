@@ -6,7 +6,7 @@ import { fuzzyScore } from '../../core/text'
 import { imageOnTv } from '../../core/tvView'
 import { es } from '../../ui/strings'
 import { useApp } from './app'
-import { AddByName, Chips, Field, FileButton, TextField, dropFiles, useAddMedia, type Option } from './Fields'
+import { AddByName, Chips, Field, FileButton, MEDIA_FILES, TextField, dropFiles, useAddMedia, type Option } from './Fields'
 import { Icon } from './Icon'
 import { SceneCard, SongButton, ToTv } from './Text'
 
@@ -25,8 +25,9 @@ export function MediaScreen() {
   }
   const addLink = (text: string) => {
     const url = text.trim()
-    if (isLink(url)) look({ type: 'song', id: create.song(url) })
-    else say(es.edit.notALink)
+    if (!isLink(url)) return say(es.edit.notALink)
+    const { id, title } = create.song(url)
+    void title.then(() => look({ type: 'song', id }))
   }
   return (
     <section
@@ -39,7 +40,7 @@ export function MediaScreen() {
       }}
     >
       <div className="media-add">
-        <FileButton label={es.edit.addMedia} accept="image/*,audio/*,video/mp4" onFiles={(files) => void add(files)} />
+        <FileButton label={es.edit.addMedia} accept={MEDIA_FILES} onFiles={(files) => void add(files)} />
         <AddByName label={es.edit.addLink} placeholder={es.edit.linkHint} onCreate={addLink} />
       </div>
       <p className="hint media-hint">{es.edit.mediaHint}</p>
