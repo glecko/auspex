@@ -35,6 +35,8 @@ En un lateral del camino, una figura encapuchada le señala que pare. Es clarame
 
 ## Recepción de Jutta
 
+[Soundtrack](song:song-85x8g-s0zl8)
+
 El resto de PJs están ya esperando dentro de la residencia, poniendose al día.
 
 > **Setting:** Us fan esperar en una sala de mobiliari auster, però amb grans i ostentosos quadres que representen moments històrics clau del poder dels Ventrue. Al costat de cada quadre hi ha un llibre amb un text que relata les gestes dels Ventrue. S'hi detalla la seva influència sobre Esparta, sobre l'Imperi Romà, sobre la dinastia dels merovingis (França), el seu mecenatge de les ciutats estat italianes, etc.

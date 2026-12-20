@@ -3,6 +3,11 @@ id: velatorio-de-algirdas
 title: Velatorio de Algirdas
 ---
 
+
+
+
+
+
 Al poco, el ghoul senescal de Hanul, **Survila**, les encuentra y les recita un mensaje de memoria (Hanul no sabe leer ni escribir):
 
 > *“Hanul de Riga, senyor d'aquesta terra i de la nit que la cobreix, rep els forasters que caminen sota el seu cel. Demà, casa seva retrà honors al Gran Duc difunt. Us ofereix el seu sostre i la seva taula com a hostes al castell de Rokantiškės, dalt del turó més alt del bosc, a llevant de la ciutat.”*
@@ -27,6 +32,8 @@ Hanul les recibe en persona, en la puerta de su castillo.
 3. Ante la mención del clan Tremere (Roland) su cara se llena de ira. Le avisa de que hoy es su huésped y le tratara como tal, pero que si en el futuro se encuentran en otras circunstancias, él no estará obligado a tratarle como tal. Después, recupera la compostura y les dice de entrar.
 
 ## El velatorio de Algirdas
+
+[Soundtrack: Wardruna - Helvegen](song:song-n90svmnomdm)
 
 Sembla un ritual de vigilia paga. Una única cadira buida, representant al mort que ja no hi es, está de cara a una llar de foc encesa. Als seus peus hi ha ofrenes, i una copa de vi.
 
@@ -79,6 +86,8 @@ Después, Aldona canta un [lamento pagano](song:song-lamento-pagano) muy bonito 
 Hanul agradece a todos haber venido, y cierra la velada, todo el mundo se dispersa.
 
 ## Emboscada de Igor (Garou), bosque de Pavilniai
+
+[Soundtrack](song:song-mro4ln-3pag)
 
 En las profundidades del bosque, volviendo del velatorio, los PJs encuentran el cadaver de Eglė (Tzimisce, 8ª generación, chiquilla de Skomantas). Alguien la ha decapitado de un golpe limpio.
 

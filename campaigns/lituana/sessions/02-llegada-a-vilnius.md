@@ -10,6 +10,8 @@ Los PJs llegan a Vilnius. Hanul los recibe, y conocen a la mayoría de cainitas 
 
 ## Llegada a Vilnius y convocatoria
 
+[Arrival Soundtrack: Žvingia, Žvingia (Lithuanian War Song)](song:song-i-u-7sasob4)
+
 > Arribeu a Vilnius sota un cel amb una lleugera claror verdosa cap al nord. Al dalt de un turó que esta just a la intersección de dos rius hi ha un castell de maó. Al seu voltant, s’escampa un mar de taulades de fusta. Al peu del turó, una columna de fum puja cap al cel, dona la sensació que porta dies encesa.
 
 Encounter Ahrimanes Puerta Ciudad ([link](page:vilnius))
