@@ -1,0 +1,33 @@
+# Fortaleza stands for the +3 dice of armour, besides the one it shares with whoever creates it.
+name: Bestia tifónica
+traits:
+  Fuerza: 3
+  Destreza: 3
+  Resistencia: 3
+  Carisma: 1
+  Manipulación: 1
+  Apariencia: 1
+  Percepción: 4
+  Inteligencia: 1
+  Astucia: 3
+  Atletismo: 3
+  Intimidación: 3
+  Pelea: 3
+  Fortaleza: 3
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Malherido: -3 }
+  - { Tullido: -5 }
+  - Incapacitado: null
+weapons:
+  - name: Garrazo
+    kind: brawl
+    type: l
+  - name: Mordisco
+    kind: brawl
+    bonus: 1
+    type: l
+notes: |-
+  La crea [Madre de Monstruos](power:madre-de-monstruos). Comparte la Celeridad, la Fortaleza y la Potencia de quien la crea.

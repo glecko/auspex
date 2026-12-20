@@ -122,7 +122,7 @@ No se permiten acciones adicionales a mayor dificultad por defecto. Se permiten 
 
 ## Limitar éxitos por habilidades
 
-En general, los éxitos de una tirada estarán limitados por la puntuación de la habilidad que se ha usado. Por ejemplo, una tirada para descubrir la naturaleza de un objeto religioso de Inteligencia (3) + Teología (1) podrá tener como máximo 1 éxito.
+Para skill checks, los éxitos de una tirada estarán limitados por la puntuación de la habilidad que se ha usado. Por ejemplo, una tirada para descubrir la naturaleza de un objeto religioso de Inteligencia (3) + Teología (1) podrá tener como máximo 1 éxito.
 
 Esto aplicará a las situaciones donde la Habilidad es el actor principal, y el Atributo es simplemente un bonus. Si el Atributo es el actor principal, no aplica.
 
@@ -131,6 +131,8 @@ Ejemplos de Atributos como actor principal:
 - Fuerza + Pelea para derribar una puerta.
 - Resistencia + Atletismo para evitar daño de caída.
 - Apariencia + Expresión para seducir a alguien.
+
+Esta regla **no** aplica a tiradas de Disciplinas o ataques.
 
 # Garou (hombres lobo)
 

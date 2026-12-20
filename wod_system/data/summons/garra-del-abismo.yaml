@@ -1,0 +1,30 @@
+name: Garra del Abismo
+traits:
+  Fuerza: 2
+  Destreza: 5
+  Resistencia: 1
+  Carisma: 1
+  Manipulación: 3
+  Percepción: 3
+  Inteligencia: 2
+  Astucia: 3
+  Alerta: 3
+  Atletismo: 3
+  Intimidación: 2
+  Pelea: 3
+  Sigilo: 5
+  Obtenebración: 3
+  Fuerza de Voluntad: 5
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Atenuado: -2 }
+  - { Atenuado: -2 }
+  - Destruido: null
+weapons:
+  - name: Golpe
+    kind: brawl
+notes: |-
+  La trae el ritual [Garras del Abismo](power:garras-del-abismo). El fuego y la luz del Sol la destruyen al instante. Sigilo +1 entre sombras.

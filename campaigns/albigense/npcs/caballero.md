@@ -8,7 +8,12 @@ traits:
   Fuerza: 2
   Destreza: 2
   Resistencia: 4
+  Percepción: 1
+  Astucia: 2
   Armas C.C.: 3
+  Conciencia: 1
+  Autocontrol: 1
+  Coraje: 2
   Fuerza de Voluntad: 3
 weapons:
   - name: Arma principal

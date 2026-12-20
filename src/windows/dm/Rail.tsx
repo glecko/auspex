@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { startOf } from '../../core/media'
 import { TV_PLAYER_ITEMS } from '../../core/model'
+import { imageOf } from '../../core/summons'
 import { rules } from '../../../wod_system/src/rules'
 import { es } from '../../ui/strings'
 import { TvStage } from '../shared/TvStage'
@@ -55,7 +56,7 @@ function Stage() {
   const { tv, music, combat } = state.live
   const fighting = combat?.phase === 'running'
   const imageId = fighting ? combat.image : tv.image
-  const image = imageId ? state.campaign.media[imageId] : undefined
+  const image = imageId ? imageOf(state.campaign, imageId) : undefined
   const song = music.song ? state.campaign.media[music.song] : undefined
   const progress = useMusic(song?.file ? mediaUrl(song.id) : null, music.playing, song ? startOf(song) : 0, volume)
   const { tvView, tvConnected, tvShape } = snapshot

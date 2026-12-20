@@ -1,0 +1,43 @@
+# Fortaleza stands for the +2 dice that its scales add to absorb.
+name: Esbirro del Mármara
+traits:
+  Fuerza: 4
+  Destreza: 3
+  Resistencia: 4
+  Carisma: 1
+  Manipulación: 1
+  Percepción: 3
+  Inteligencia: 1
+  Astucia: 2
+  Atletismo: 2
+  Intimidación: 3
+  Pelea: 4
+  Supervivencia: 3
+  Fortaleza: 2
+  Fuerza de Voluntad: 3
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Lastimado: -1 }
+  - { Lastimado: -1 }
+  - { Herido: -2 }
+  - { Herido: -2 }
+  - { Herido: -2 }
+  - { Tullido: -5 }
+  - Incapacitado: null
+weapons:
+  - name: Garrazo
+    kind: brawl
+    bonus: 2
+    type: l
+  - name: Presa
+    kind: brawl
+    bonus: 4
+forms:
+  - name: Del Mar Negro
+    bonus: { Fuerza: 1, Resistencia: 1, Inteligencia: 1, Astucia: 1 }
+notes: |-
+  Lo trae [Esbirros del Mármara Profundo](power:esbirros-del-marmara-profundo) desde una superficie de agua, uno por éxito hasta la Sangre gastada. Respira aire o agua.
+
+  **Del Mar Negro:** tiene además otro nivel de -1 y otro de -5.

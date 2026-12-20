@@ -2,7 +2,6 @@ import type { MoonPhase } from '../core/calendar'
 import type { Notice, TvPlayerItem, Visibility } from '../core/model'
 import type { CreationWarning } from '../../wod_system/src/creation'
 import type { Who } from '../../wod_system/src/dice'
-import type { Hardness } from '../../wod_system/src/estimate'
 import type { Wound } from '../../wod_system/src/health'
 import type { CreatureKind, PowerAction } from '../../wod_system/src/model'
 import type { PrintType } from '../core/print'
@@ -52,19 +51,33 @@ export const es = {
     newNpc: 'NPC nuevo', newPlayer: 'Jugador nuevo', newFight: 'Combate nuevo',
     chooseFight: 'Ningún combate preparado.',
     enemies: (n: number) => plural(n, 'adversario', 'adversarios'),
-    hardness: 'Dificultad',
-    withReinforcements: 'Con los refuerzos',
-    hard: { easy: 'fácil', favourable: 'favorable', even: 'igualado', hard: 'difícil', deadly: 'mortal' } satisfies Record<Hardness, string>,
-    players: 'Jugadores',
-    adversaries: 'Adversarios',
-    side: (who: string, { wounds, health }: { wounds: number; health: number }) =>
-      `${who}: ${wounds.toLocaleString('es', { maximumFractionDigits: 1 })} heridas por turno, ${health} de salud`,
-    withoutAttacks: (names: string[]) => `Sin ataques en su ficha, no cuentan: ${names.join(', ')}`,
+    allies: (n: number) => plural(n, 'aliado', 'aliados'),
+    ally: 'aliado',
+    allyHint: 'Lucha del lado de los jugadores',
     noEnemies: 'Nadie todavía. Elige a la derecha quién ataca.', addEnemy: 'Añadir al combate', removeFight: 'Quitar combate',
     forms: 'Formas', addForm: 'Añadir forma', formName: 'Nombre de la forma', formNameAt: (n: number) => `Forma ${n}`, formModifiers: 'Modificadores',
     powerName: 'Nombre del poder', powerDice: 'Dados fijos', powerDifficulty: 'Dificultad', powerEffect: 'Efecto',
     bloodCost: 'Coste de sangre', resolucionCost: 'Coste de resolución', poolCost: (pool: string) => `Coste de ${pool}`,
     createPage: { session: 'Nueva sesión', module: 'Nuevo módulo', place: 'Nuevo lugar', reference: 'Nueva referencia', printable: 'Nuevo imprimible' },
+  },
+
+  /** What comes of a prepared fight. */
+  simulation: {
+    title: 'Simulación',
+    targets: 'A quién atacan', targeting: [['apart', 'repartidos'], ['together', 'coordinados']] as const,
+    reinforcements: 'Refuerzos', reinforcing: [['without', 'sin refuerzos'], ['with', 'con refuerzos']] as const,
+    working: 'Simulando…',
+    noEnemies: 'Sin adversarios no hay nada que simular.',
+    playersWin: 'Ganan los jugadores', oursWin: 'Ganan los jugadores y sus aliados',
+    fall: (n: number) => `Al menos ${plural(n, 'jugador', 'jugadores')} en Letargo`,
+    allDead: (allies: boolean) => `Muerte definitiva de todos los jugadores${allies ? ' y aliados' : ''}`,
+    chance: (p: number) => (p === 0 ? '0%' : p === 1 ? '100%' : p < 0.005 ? '<1%' : `${Math.min(99, Math.round(p * 100))}%`),
+    undecided: (p: number) => `Sin vencedor tras 60 turnos: ${Math.round(p * 100)}%`,
+    sheetless: (names: string[]) => `Sin ficha, no participan: ${names.join(', ')}`,
+    unarmed: (names: string[]) => `Sin ataques ni poderes con los que herir: ${names.join(', ')}`,
+    missing: (name: string, traits: string[]) => `${name} no tiene ${traits.join(', ')} en su ficha: cuenta como 0`,
+    unknown: (name: string, traits: string[]) => `${name} no tiene ${traits.join(', ')} en su ficha: nadie usa los poderes que lo piden`,
+    uncounted: 'Qué no se cuenta',
   },
 
   print: {
@@ -361,6 +374,7 @@ export const es = {
     field: {
       sire: 'Sire', city: 'Gobierna', faith: 'Fe Verdadera', breed: 'Raza', tribe: 'Tribu', auspice: 'Auspicio', rank: 'Rango',
     },
+    summon: 'Invocación',
     creature: { cainita: 'Cainita', mortal: 'Mortal', garou: 'Garou', otro: 'Otro' } satisfies Record<CreatureKind, string>,
     generation: (n: number) => `${n}ª generación`,
     sire: (name: string) => `Sire: ${name}`,
@@ -501,6 +515,14 @@ export const es = {
     add: 'Añadir',
     addFilter: 'Buscar un NPC',
     reinforcement: 'refuerzo',
+    summonedBy: (name: string) => `invocación de ${name}`,
+    boost: (name: string) => `Atributos que suben: ${name}`,
+    boostCost: {
+      success: () => '1 punto por cada éxito de la invocación.',
+      blood: (blood: number) => `${blood} de Sangre por punto.`,
+      once: (blood: number, most?: number) => (most === undefined ? `${blood} de Sangre por todos los puntos.` : `Hasta ${most} puntos por ${blood} de Sangre.`),
+    },
+    boosted: (boost: Record<string, number>) => Object.entries(boost).filter(([, n]) => n).map(([trait, n]) => `${trait} ${signed(n)}`).join(', '),
     end: 'Terminar',
     prepared: 'Combates preparados',
     improvise: 'Combate nuevo',

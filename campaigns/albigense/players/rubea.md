@@ -44,6 +44,12 @@ expenses:
   - id: "1"
     name: Aprender "Iluminar el rastro de la presa"
     amount: 2
+hiddenCombatPowers:
+  - Humor del Íncubo
+  - Iluminar el rastro de la presa
+  - Máscara de las mil caras
+  - Ojos del Caos
+  - Silencio de la muerte
 ---
 
 Multipersonalidades: Dominic, Brid, Brenna y Bahram

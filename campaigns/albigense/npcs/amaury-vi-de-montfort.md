@@ -19,6 +19,9 @@ traits:
   Alerta: 2
   Armas C.C.: 3
   Equitación: 2
+  Conciencia: 1
+  Autocontrol: 1
+  Coraje: 3
   Fuerza de Voluntad: 4
 shield: 3
 weapons:

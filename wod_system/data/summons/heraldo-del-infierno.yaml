@@ -1,0 +1,61 @@
+name: Heraldo del Infierno
+traits:
+  Fuerza: 7
+  Destreza: 2
+  Resistencia: 9
+  Carisma: 5
+  Manipulación: 7
+  Percepción: 7
+  Inteligencia: 5
+  Astucia: 5
+  Alerta: 4
+  Atletismo: 2
+  Intimidación: 7
+  Pelea: 7
+  Subterfugio: 5
+  Trato con Animales: 1
+  Ocultismo: 7
+  Animalismo: 5
+  Daimonion: 6
+  Fortaleza: 7
+  Potencia: 7
+  Presencia: 5
+  Vuelo: 5
+  Instinto: 8
+  Coraje: 10
+  Fuerza de Voluntad: 12
+resolucion: 12
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Lastimado: -1 }
+  - { Lastimado: -1 }
+  - { Lastimado: -1 }
+  - { Lastimado: -1 }
+  - { Lastimado: -1 }
+  - { Malherido: -3 }
+  - { Malherido: -3 }
+  - { Malherido: -3 }
+  - { Malherido: -3 }
+  - { Malherido: -3 }
+  - { Tullido: -5 }
+  - { Tullido: -5 }
+  - { Tullido: -5 }
+  - Incapacitado: null
+weapons:
+  - name: Golpe
+    kind: brawl
+notes: |-
+  Lo trae [Invocar al Heraldo del Infierno](power:invocar-al-heraldo-del-infierno), que no lo controla: ataca a todos.
+
+  - Pierde un nivel agravado no absorbible cada hora.
+  - Los mortales que lo ven pierden un punto permanente de Fuerza de Voluntad por turno.
+  - La Fe Verdadera es el triple de potente contra él.

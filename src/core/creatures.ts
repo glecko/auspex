@@ -1,11 +1,22 @@
-import { cainitePlayerStats, characterState, creatureStats, freshStats, type CharacterState, type FormChoice } from '../../wod_system/src/creatures'
-import type { CreatureKind, Stats } from '../../wod_system/src/model'
-import type { AppState, CampaignForm, Combatant, Id, Npc, Player, Settings } from './model'
+import { cainitePlayerStats, characterState, creatureStats, freshStats, summonStats, type CharacterState, type FormChoice } from '../../wod_system/src/creatures'
+import type { CreatureKind, Stats, Summon } from '../../wod_system/src/model'
+import { rules } from '../../wod_system/src/rules'
+import type { AppState, Called, Campaign, CampaignForm, Combatant, Id, Npc, Player, Settings } from './model'
 
 export const playerStats = (player: Player, settings: Pick<Settings, 'startingResolucion'>): Stats =>
   cainitePlayerStats(player.stats, player.generation, settings.startingResolucion)
 
 export const npcStats = (npc: Npc): Stats => creatureStats(npc.kind, npc.stats, npc.generation, npc.faith)
+
+export const summonOf = (npc: Npc): Summon | undefined => (npc.summon ? rules.summons[npc.id] : undefined)
+
+/** An NPC in a fight. One that was summoned takes after whoever did it, with the attribute points it was given. */
+export function fightStats({ players, npcs }: Pick<Campaign, 'players' | 'npcs'>, npc: Npc, { by, boost }: Called): Stats {
+  const summon = summonOf(npc)
+  if (!summon) return npcStats(npc)
+  const summoner = by === undefined ? undefined : (players.find((p) => p.id === by) ?? npcs[by])
+  return summonStats(summon, summoner?.stats, boost)
+}
 
 /** Leave blood unwritten in a new NPC sheet so it follows the generation. */
 export const freshNpcStats = (cainite: boolean): Stats => ({ ...freshStats(cainite), blood: undefined })
@@ -44,7 +55,7 @@ export function getActor({ campaign, live }: AppState, id: Id): Actor | undefine
   }
   const npc = combatant && campaign.npcs[combatant.ref]
   if (!npc || !combatant.vitals) return undefined
-  const state = characterState(npc.kind, npcStats(npc), npc.forms, combatant.vitals, combatant.form, combatant.ignorePenalty)
+  const state = characterState(npc.kind, fightStats(campaign, npc, combatant), npc.forms, combatant.vitals, combatant.form, combatant.ignorePenalty)
   return {
     ...state, id, name: combatant.name, player: false, kind: npc.kind, breed: npc.breed, combatant,
     portrait: formPortrait(state.form, npc.forms) ?? npc.portrait,

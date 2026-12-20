@@ -1,5 +1,5 @@
 import { createHash, randomInt, randomUUID } from 'node:crypto'
-import { existsSync, mkdirSync, readFileSync, statSync, watch, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, watch, writeFileSync } from 'node:fs'
 import { basename, dirname, extname, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { BrowserWindow, ClipboardItem, app, clipboard, dialog, ipcMain, nativeImage, net, powerSaveBlocker, protocol, screen, session, shell, type WebContents } from 'electron'
@@ -11,6 +11,7 @@ import type { Id } from '../core/model'
 import { printItem } from '../core/print'
 import type { Action } from '../core/reducer'
 import { appRules, setAppRules } from '../core/rules'
+import { imageOf, summonImages } from '../core/summons'
 import { buildTvView, type TvView } from '../core/tvView'
 import type { DmSnapshot } from '../preload/api'
 import { es } from '../ui/strings'
@@ -22,6 +23,10 @@ import { Store, createCampaign, listCampaigns, writeAtomically } from './store'
 const CAMPAIGNS = join(app.getAppPath(), 'campaigns')
 const RULES_PATH = 'wod_system/data'
 const RULES = join(app.getAppPath(), RULES_PATH)
+const ICON = join(app.getAppPath(), 'resources/icon.ico')
+
+/** Otherwise Windows groups the windows under Electron, with its icon. */
+app.setAppUserModelId('auspex')
 
 /** Two copies of the app would fight over the same files. */
 if (!app.requestSingleInstanceLock()) app.exit()
@@ -60,7 +65,7 @@ function snapshot(): DmSnapshot {
     rules: appRules,
     folder,
     state,
-    media: Object.fromEntries(Object.values(state.campaign.media).filter((m) => m.file).map(({ id }) => [id, token(id)])),
+    media: Object.fromEntries([...Object.values(state.campaign.media).filter((m) => m.file), ...summonImages()].map(({ id }) => [id, token(id)])),
     tvView: tvView(),
     tvConnected: tv !== null,
     tvShape: tvShape(),
@@ -83,11 +88,12 @@ function broadcast(): void {
 let rulesProblem: (Problem & { text: string }) | null = null
 
 const ruleText = (file: string) => readFileSync(join(RULES, file), 'utf8')
+const summonFiles = () => readdirSync(join(RULES, 'summons')).map((name) => `summons/${name}`)
 
 /** Returns false, and says why, when the files make no sense. */
 function loadRules(): boolean {
   try {
-    setAppRules(readAppRules(ruleText))
+    setAppRules(readAppRules(ruleText, summonFiles()))
     rulesProblem = null
     return true
   } catch (error) {
@@ -103,7 +109,7 @@ function watchRules(): void {
     clearTimeout(timer)
     timer = setTimeout(() => {
       try {
-        loadRules()
+        if (loadRules()) store?.renewSummons()
       } catch {
         // An editor is in the middle of replacing a file. It will be told again.
         return
@@ -171,9 +177,16 @@ const IMAGE_MIME: Readonly<Record<string, string | undefined>> = {
   '.webp': 'image/webp', '.avif': 'image/avif', '.bmp': 'image/bmp', '.svg': 'image/svg+xml',
 }
 
+/** Where the file of an image, a video or a song is: in the campaign or, for the creatures of the rules, with them. */
+function mediaPath(campaign: Store, id: string): string | undefined {
+  const own = campaign.state.campaign.media[id]
+  const file = own ? own.file : imageOf(campaign.state.campaign, id)?.file
+  return file && (own ? campaign.mediaFile(file) : join(RULES, file))
+}
+
 function clipboardImage(campaign: Store, id: string): string {
-  const image = campaign.state.campaign.media[id]
-  const file = image?.kind === 'image' && !isVideo(image) && image.file && campaign.mediaFile(image.file)
+  const image = imageOf(campaign.state.campaign, id)
+  const file = image?.kind === 'image' && !isVideo(image) && mediaPath(campaign, id)
   const mime = file && IMAGE_MIME[extname(file).toLowerCase()]
   if (!file || !mime) throw new Error(`Image is no longer available: ${id}`)
   const bytes = readFileSync(file)
@@ -207,6 +220,7 @@ const YOUTUBE = 'https://www.youtube-nocookie.com'
 
 const windowDefaults = (preload: string) => ({
   show: false,
+  icon: ICON,
   backgroundColor: '#000000',
   webPreferences: {
     preload: join(import.meta.dirname, '../preload', preload),
@@ -424,8 +438,7 @@ void app.whenReady().then(() => {
   protocol.handle('auspex', async (request) => {
     const url = new URL(request.url)
     const id = mediaByToken.get(url.pathname.slice(1))
-    const media = id === undefined ? undefined : store?.state.campaign.media[id]
-    const file = media?.file && store?.mediaFile(media.file)
+    const file = id === undefined || !store ? undefined : mediaPath(store, id)
     if (!file) return new Response(null, { status: 404 })
     if (url.search === '?small') return net.fetch(pathToFileURL(await thumbnail(file)).href)
     const response = await net.fetch(pathToFileURL(file).href, { headers: request.headers })

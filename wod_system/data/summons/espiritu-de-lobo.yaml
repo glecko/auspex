@@ -1,0 +1,24 @@
+name: Espíritu de lobo
+traits:
+  Fuerza: 2
+  Destreza: 3
+  Resistencia: 1
+  Astucia: 2
+  Alerta: 2
+  Atletismo: 2
+  Pelea: 2
+  Sigilo: 2
+  Fuerza de Voluntad: 2
+resolucion: 0
+track:
+  - { Malherido: -1 }
+  - { Lesionado: -3 }
+  - { Tullido: -5 }
+  - Incapacitado: null
+weapons:
+  - name: Mordisco
+    kind: brawl
+    bonus: 1
+    type: l
+notes: |-
+  Lo trae [Invocar Bestias Espirituales](power:invocar-bestias-espirituales): 1 éxito, un turno; 2, cinco turnos; 3, una hora. Incapacitado, vuelve a ser incorpóreo.

@@ -1,0 +1,34 @@
+# Its attributes, up to 4, and its abilities are the Obtenebración of whoever calls it. Here, 4.
+name: Sombra Hambrienta
+traits:
+  Fuerza: 4
+  Destreza: 4
+  Resistencia: 4
+  Alerta: 4
+  Atletismo: 4
+  Intimidación: 4
+  Pelea: 4
+  Armas C.C.: 4
+  Sigilo: 4
+  Fuerza de Voluntad: 6
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - Destruido: null
+weapons:
+  - name: Golpe
+    kind: brawl
+notes: |-
+  La trae el ritual [Invocar a la Sombra Hambrienta](power:invocar-a-la-sombra-hambrienta). Sus Atributos Físicos (máximo 4) y Habilidades son la Obtenebración de quien la invoca (aquí, 4).
+
+  Además, tantos puntos en las Disciplinas de quien la invoca como su Obtenebración.

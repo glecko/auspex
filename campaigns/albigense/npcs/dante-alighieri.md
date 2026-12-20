@@ -7,7 +7,6 @@ clan: Malkavian
 generation: 8
 sire: Brunetto Latini
 portrait: img-dante-alighieri
-blood: 15
 resolucion: 3
 traits:
   Fuerza: 4
@@ -41,6 +40,13 @@ weapons:
 powers:
   - name: Vigilia del Guardián
     action: passive
+hiddenCombatPowers:
+  - Humor del Íncubo
+  - Leer el alma
+  - Máscara de las mil caras
+  - Ojos del Caos
+  - Sentidos Agudizados
+  - Silencio de la muerte
 ---
 
 [Wikipedia](https://es.wikipedia.org/wiki/Dante_Alighieri)

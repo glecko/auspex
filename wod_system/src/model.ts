@@ -53,8 +53,9 @@ export type PowerToll = {
   lostTurns?: number
 }
 
-/** How the roll of the victim works: one success avoids it all, each takes one from those of the power, or one ends it, rolling every lost turn. */
-export const RESIST_ROLLS = ['once', 'opposed', 'eachTurn'] as const
+/** How the roll of the victim works: one success avoids it all, each takes one from those of the power, each takes one from
+ * all those gathered against them, or one ends it, rolling every lost turn. */
+export const RESIST_ROLLS = ['once', 'opposed', 'gathered', 'eachTurn'] as const
 
 export type PowerResist = {
   traits: string[]
@@ -66,6 +67,26 @@ export type PowerResist = {
   cost?: Record<string, number>
 }
 
+/** Creatures that a power brings to fight for whoever uses it. */
+export type PowerSummon = {
+  /** Which of the summons of the rules: the name of its file. */
+  creature: string
+  /** How many come for each success. Missing when a single one comes, however many there are. */
+  perSuccess?: number
+  /** The blood of the power is not paid to roll, but for each success used. */
+  paidEach?: boolean
+  /** How many there can be at once. */
+  most?: number
+  /** Attribute points that each success gives them. */
+  points?: number
+  /** Blood that, spent on one of them, gives it as many attribute points as this score of whoever summons it, and only once; or so many `points`, over and over. */
+  boost?: { blood: number; score?: string; points?: number }
+  /** Turns that they stay with one success, with two… With more than the list has, for the whole fight. */
+  lasts?: number[]
+  /** A roll to make them obey, with the successes of the first one added to the difficulty. With fewer than `needs` they do not fight. */
+  control?: { traits: string[]; difficulty: number; needs: number }
+}
+
 export type PowerCombat = {
   /** Once for each success… */
   perSuccess?: PowerToll
@@ -75,14 +96,44 @@ export type PowerCombat = {
   bySuccesses?: { lostTurns: number[] }
   /** Successes beyond this one add nothing. */
   max?: number
-  /** The wounds, the lost dice and the lost turns, not the blood or how long the dice are lost, are multiplied by this for each kind of victim, rounding down. */
-  multipliers?: Partial<Record<CreatureKind, number>>
+  /** Trait of the victim, such as "FDV". The successes of every use are gathered, and on reaching it the victim is gone for good. */
+  breaksAt?: string
+  /** The wounds, the lost dice, the lost turns and the gathered successes, not the blood or how long the dice are lost, are multiplied by this for each kind of victim, rounding down. `faithful` is a mortal with Fe Verdadera. */
+  multipliers?: Partial<Record<CreatureKind | 'faithful', number>>
   /** Difficulty of absorbing the wounds, with a list giving one for each score of the discipline, or "none" if nothing does. */
   soak?: number | number[] | 'none'
+  /** Burns, so Fortaleza gives no sure successes against it. */
+  fire?: boolean
   /** Turns that the lost dice last. 99 for the whole fight. */
   turns?: number
   /** What the victim can roll to avoid it. */
   resist?: PowerResist
+  /** Nothing else of this applies to a power that summons. */
+  summon?: PowerSummon
+}
+
+/** Attribute points that a summoned creature has been given. */
+export type Boost = Record<string, number>
+
+/** A creature that some power summons, with the sheet that the book gives it. */
+export interface Summon {
+  id: string
+  name: string
+  kind: CreatureKind
+  stats: Stats
+  /** An image of its own: a file of the same folder. */
+  image?: string
+  /** Scores that come from whoever summons it: those of these traits added up, times this and rounded up. Its sheet has them as an example. */
+  follows?: { traits: Record<string, string[]>; times: number }
+  /** The attributes that the points a power gives it can go to… */
+  boosts: string[]
+  /** …and where they go when nobody says, one by one and over again. */
+  grows: string[]
+  /** How many of those points it has when nobody says, as when it is added to a fight by hand. */
+  typical?: number
+  forms?: Form[]
+  /** In Markdown. */
+  notes: string
 }
 
 export const WEAPON_KINDS = ['brawl', 'melee', 'distance', 'thrown'] as const

@@ -7,10 +7,10 @@ import { addWound, healWound, type Wound } from '../../wod_system/src/health'
 import type { FormKey, PowerCost, Vitals } from '../../wod_system/src/model'
 import { powerReference, rules, type GarouPool } from '../../wod_system/src/rules'
 import { yearlyKey } from './calendar'
-import { getActor, npcStats, playerStats } from './creatures'
+import { fightStats, getActor, playerStats } from './creatures'
 import { reconcile } from './files/campaign'
 import type {
-  Alert, AppState, Campaign, Combat, Combatant, Fight, Id, Live, Media, Npc, Page, PageKind, Player, TvPlayerItem, Visibility, XpAward,
+  Alert, AppState, Called, Campaign, Combat, Combatant, Fight, Id, Live, Media, Npc, Page, PageKind, Player, TvPlayerItem, Visibility, XpAward,
 } from './model'
 import { currentSession } from './xp'
 
@@ -45,7 +45,7 @@ export type Action =
   | { type: 'combat/previous' }
   | { type: 'combat/move'; turn: Id; to: number }
   /** With no fight going on, it starts an improvised one. */
-  | { type: 'combat/add'; npc: Id }
+  | { type: 'combat/add'; npc: Id; called?: Called }
   /** Before the first turn: whoever is not in this fight after all. */
   | { type: 'combat/withdraw'; combatant: Id }
   /** Before the fight begins: the form somebody is already in, at no cost. */
@@ -78,6 +78,7 @@ export type Action =
   | { type: 'print/done'; pages: Id[]; printed: boolean }
   | { type: 'npc/create'; id: Id; name: string }
   | { type: 'npc/powerVisibility'; npc: Id; power: string; visible: boolean }
+  | { type: 'player/powerVisibility'; player: Id; power: string; visible: boolean }
   | { type: 'npc/change'; npc: Id; patch: Partial<Omit<Npc, 'id'>>; typing?: boolean }
   | { type: 'player/create'; id: Id; name: string }
   | { type: 'player/change'; player: Id; patch: Partial<Omit<Player, 'id' | 'start' | 'expenses' | 'grants'>>; typing?: boolean }
@@ -225,7 +226,7 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
       if (!fight) return state
       let prepared: Combat = { ...emptyCombat(state), fight: fight.id, title: fight.title }
       for (const enemy of fight.enemies) {
-        if (!enemy.reinforcement && campaign.npcs[enemy.npc]) prepared = enrol(state, prepared, enemy.npc, enemy.visibility ?? 3, enemy.form).combat
+        if (!enemy.reinforcement && campaign.npcs[enemy.npc]) prepared = enrol(state, prepared, enemy.npc, enemy.visibility ?? 3, enemy, enemy.form).combat
       }
       return withLive({ combat: prepared })
     }
@@ -255,7 +256,7 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
       if (!campaign.npcs[action.npc]) return state
       const current = combat ?? emptyCombat(state)
       // Anyone who joins mid-fight stays off the TV until revealed.
-      const { combat: joined, id } = enrol(state, current, action.npc, current.phase === 'running' ? 1 : 3)
+      const { combat: joined, id } = enrol(state, current, action.npc, current.phase === 'running' ? 1 : 3, action.called)
       if (joined.phase !== 'running') return withLive({ combat: joined })
       const initiative = initiativeFor(withLive({ combat: joined }), id, undefined, d10)
       const order = [...joined.order]
@@ -373,20 +374,18 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
     }
     case 'npc/change': {
       const npc = campaign.npcs[action.npc]
-      if (!npc) return state
+      if (!npc || npc.summon) return state
       const updated = { ...npc, ...action.patch }
       if (updated.kind !== 'cainita') delete updated.generation
       return withCampaign({ npcs: { ...campaign.npcs, [npc.id]: updated } })
     }
     case 'npc/powerVisibility': {
       const npc = campaign.npcs[action.npc]
-      if (!npc) return state
-      const hidden = new Set(npc.hiddenCombatPowers)
-      if (action.visible) hidden.delete(action.power)
-      else hidden.add(action.power)
-      const hiddenCombatPowers = hidden.size ? [...hidden].sort() : undefined
-      return withCampaign({ npcs: { ...campaign.npcs, [npc.id]: { ...npc, hiddenCombatPowers } } })
+      if (!npc || npc.summon) return state
+      return withCampaign({ npcs: { ...campaign.npcs, [npc.id]: { ...npc, hiddenCombatPowers: hiddenWith(npc.hiddenCombatPowers, action) } } })
     }
+    case 'player/powerVisibility':
+      return withPlayer(action.player, (p) => ({ hiddenCombatPowers: hiddenWith(p.hiddenCombatPowers, action) }))
     case 'player/create': {
       const { id, name } = action
       if (campaign.players.some((p) => p.id === id)) return state
@@ -436,7 +435,7 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
         case 'page':
           return reconcile(withCampaign({ pages: without(campaign.pages) }))
         case 'npc':
-          return reconcile(withCampaign({ npcs: without(campaign.npcs) }))
+          return campaign.npcs[id]?.summon ? state : reconcile(withCampaign({ npcs: without(campaign.npcs) }))
         case 'player':
           return reconcile(withCampaign({ players: campaign.players.filter((p) => p.id !== id) }))
         case 'fight':
@@ -523,6 +522,14 @@ const awardOf = ({ xp }: Campaign, session: number): XpAward =>
 
 const nextId = (list: { id: Id }[]): Id => String(Math.max(0, ...list.map((item) => Number(item.id) || 0)) + 1)
 
+/** The powers hidden from combat once this one is shown or hidden. */
+function hiddenWith(before: string[] | undefined, { power, visible }: { power: string; visible: boolean }): string[] | undefined {
+  const hidden = new Set(before)
+  if (visible) hidden.delete(power)
+  else hidden.add(power)
+  return hidden.size ? [...hidden].sort() : undefined
+}
+
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n))
 
 function showImage(state: AppState, image: Id): AppState {
@@ -604,8 +611,9 @@ function emptyCombat({ campaign, live }: AppState): Combat {
   }
 }
 
-function enrol(state: AppState, combat: Combat, npcId: Id, visibility: Visibility, form?: string): { combat: Combat; id: Id } {
+function enrol(state: AppState, combat: Combat, npcId: Id, visibility: Visibility, { by, boost }: Called = {}, form?: string): { combat: Combat; id: Id } {
   const npc = state.campaign.npcs[npcId]!
+  const stats = fightStats(state.campaign, npc, { by, boost })
   const id = `e${combat.nextId}`
   const same = Object.values(combat.combatants).filter((c) => c.ref === npcId)
   const combatants = { ...combat.combatants }
@@ -613,8 +621,8 @@ function enrol(state: AppState, combat: Combat, npcId: Id, visibility: Visibilit
   const last = Math.max(same.length, ...same.map((c) => Number(/ (\d+)$/.exec(c.name)?.[1] ?? 1)))
   combatants[id] = {
     id, name: same.length > 0 ? `${npc.name} ${last + 1}` : npc.name, player: false, ref: npcId,
-    vitals: freshVitals(npcStats(npc)), visibility, showHealth: false, ignorePenalty: false, turnsBegun: 0, conditions: [],
-    form: startingForm(formsOf(npcStats(npc), npc.forms), form),
+    vitals: freshVitals(stats), visibility, showHealth: false, ignorePenalty: false, turnsBegun: 0, conditions: [],
+    form: startingForm(formsOf(stats, npc.forms), form), by, boost,
   }
   return { combat: { ...combat, combatants, nextId: combat.nextId + 1 }, id }
 }

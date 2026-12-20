@@ -1,0 +1,22 @@
+# Its attributes come from whoever calls it. Here, somebody with 3 in Obtenebración, 2 in Resistencia and 1 in Fortaleza. Both of these are
+# under Resistencia, because it absorbs no aggravated damage.
+name: Brazo de Ahrimán
+traits:
+  Fuerza: 3
+  Destreza: 3
+  Resistencia: 3
+follows: { Fuerza: [Obtenebración], Destreza: [Obtenebración], Resistencia: [Resistencia, Fortaleza] }
+boosts: [Fuerza, Destreza]
+grows: [Fuerza, Destreza]
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - Destruido: null
+weapons:
+  - name: Golpe
+    kind: brawl
+    bonus: 1
+notes: |-
+  Lo crea [Brazos de Ahrimán](power:brazos-de-ahriman), uno por éxito. Su Fuerza y su Destreza son la Obtenebración de quien lo crea (aquí, 3), y absorbe con la Resistencia + Fortaleza de este. Con 1 punto de Sangre, +1 a la Fuerza o la Destreza de uno. No sufre penalizaciones por heridas.

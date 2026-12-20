@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { freshNpcStats, npcStats } from '../../core/creatures'
-import type { CampaignForm, Id, Npc } from '../../core/model'
+import type { AppState, Called, CampaignForm, Id, Npc } from '../../core/model'
+import { boostingOf, sameCall, summonable, type Boosting } from '../../core/summons'
 import { fold, fuzzyScore } from '../../core/text'
 import { generationLimit } from '../../../wod_system/src/creation'
 import { CAINITE_DOTS, formsOf, maxBlood, trackOf, usedTraits } from '../../../wod_system/src/creatures'
 import { garouBreeds } from '../../../wod_system/src/garou'
 import type { HealthLevel } from '../../../wod_system/src/health'
-import type { CreatureKind, Stats } from '../../../wod_system/src/model'
+import type { Boost, CreatureKind, Stats } from '../../../wod_system/src/model'
 import { rules } from '../../../wod_system/src/rules'
 import { es, signed } from '../../ui/strings'
 import { useApp } from './app'
@@ -15,7 +16,7 @@ import { Icon } from './Icon'
 import { PowersEditor, WeaponsEditor, givenPowers, traitOptions } from './Powers'
 import { Learn, TraitBands, TraitRow } from './Traits'
 
-export const kindOf = (n: Npc): string => n.clan ?? n.tribe ?? es.npc.creature[n.kind]
+export const kindOf = (n: Npc): string => n.summon ? es.npc.summon : n.clan ?? n.tribe ?? es.npc.creature[n.kind]
 
 export const byName = (a: Npc, b: Npc) => a.name.localeCompare(b.name, 'es')
 
@@ -72,27 +73,91 @@ export function NpcScreen() {
   )
 }
 
+interface BoostsProps {
+  name: string
+  boosting: Boosting
+  onAdd: (boost?: Boost) => void
+  onClose: () => void
+}
+
+/** Which attributes a summoned creature comes with raised. It stays open, because corpses rise in groups. */
+function Boosts({ name, boosting: { traits, by, blood, most, usual }, onAdd, onClose }: BoostsProps) {
+  const [boost, setBoost] = useState<Boost>(usual)
+  const form = useRef<HTMLFormElement>(null)
+  useEffect(() => {
+    form.current?.querySelector('input')?.focus({ preventScroll: true })
+    form.current?.scrollIntoView({ block: 'nearest' })
+  }, [])
+  const total = traits.reduce((sum, t) => sum + (boost[t] ?? 0), 0)
+  // Nothing comes without at least one success.
+  const able = by !== 'success' || total > 0
+  const add = () => able && onAdd(total > 0 ? Object.fromEntries(Object.entries(boost).filter(([, n]) => n > 0)) : undefined)
+  return (
+    <form
+      ref={form} className="boosts" aria-label={es.combat.boost(name)}
+      onSubmit={(e) => {
+        e.preventDefault()
+        add()
+      }}
+      onKeyDownCapture={(e) => {
+        if (e.key === 'Enter' && e.target instanceof HTMLInputElement) add()
+        else if (e.key === 'Escape') onClose()
+        else return
+        e.preventDefault()
+        e.stopPropagation()
+      }}
+    >
+      <p className="hint">{es.combat.boostCost[by](blood, most)}</p>
+      {traits.map((t) => (
+        <div key={t}>
+          <span>{t}</span>
+          <Stepper
+            label={t} value={boost[t] ?? 0} max={most === undefined ? undefined : (boost[t] ?? 0) + most - total}
+            onChange={(n) => setBoost({ ...boost, [t]: n ?? 0 })}
+          />
+        </div>
+      ))}
+      <button className="quiet" data-mark disabled={!able}>{es.combat.add}</button>
+    </form>
+  )
+}
+
 interface NpcPickerProps {
   title?: string
   hint?: string
   /** Shown before the others, with a word about why. */
-  first?: { ids: readonly Id[]; note: string }
-  /** How many of each are already in. */
-  count: (npc: Id) => number
+  first?: readonly Offer[]
+  /** Those already in. */
+  taken: readonly (Called & { npc: Id })[]
   autoFocus?: boolean
-  onAdd: (npc: Id) => void
+  onAdd: (npc: Id, called?: Called) => void
 }
 
+export interface Offer {
+  npc: Id
+  called?: Called
+  note: string
+}
+
+/** What these can bring to a fight with their powers. */
+export const summonOffers = (state: AppState, participants: readonly Id[]): Offer[] =>
+  summonable(state, participants).map(({ npc, by, name }) => ({ npc, called: { by }, note: es.combat.summonedBy(name) }))
+
 /** Faces to add to a fight, one for each touch. It stays open, because wolves come in packs. */
-export function NpcPicker({ title, hint, first, count, autoFocus, onAdd }: NpcPickerProps) {
+export function NpcPicker({ title, hint, first = [], taken, autoFocus, onAdd }: NpcPickerProps) {
   const { state, thumbUrl, create } = useApp()
   const [query, setQuery] = useState('')
   const [at, setAt] = useState(0)
+  /** Whose attributes are being chosen. */
+  const [asking, setAsking] = useState<string>()
   const list = useRef<HTMLUListElement>(null)
   const all = Object.values(state.campaign.npcs)
   const found = findNpcs(all, query)
-  const planned = new Set(first?.ids)
-  const shown = [...found.filter((n) => planned.has(n.id)), ...found.filter((n) => !planned.has(n.id))]
+  const offered = new Set(first.map((o) => o.npc))
+  const shown: { npc: Npc; called?: Called; note?: string }[] = [
+    ...first.flatMap((o) => found.filter((n) => n.id === o.npc).map((npc) => ({ ...o, npc }))),
+    ...found.filter((n) => !offered.has(n.id)).map((npc) => ({ npc })),
+  ]
   const text = query.trim()
   const isNew = text !== '' && !all.some((n) => fold(n.name) === fold(text))
   const last = shown.length + (isNew ? 0 : -1)
@@ -100,10 +165,14 @@ export function NpcPicker({ title, hint, first, count, autoFocus, onAdd }: NpcPi
     list.current?.querySelector('[data-at=true]')?.scrollIntoView({ block: 'nearest' })
   }, [at])
 
+  const keyOf = ({ npc, called, note }: (typeof shown)[number]) => JSON.stringify([npc.id, note, called?.by, called?.boost])
   const choose = (i: number) => {
-    const npc = shown[i]
-    if (npc) onAdd(npc.id)
-    else if (isNew && i === shown.length) {
+    const who = shown[i]
+    if (who) {
+      const asks = !who.called?.boost && boostingOf(state, who.npc.id, who.called?.by)
+      if (asks) setAsking(asking === keyOf(who) ? undefined : keyOf(who))
+      else onAdd(who.npc.id, who.called)
+    } else if (isNew && i === shown.length) {
       onAdd(create.npc(text))
       setQuery('')
       setAt(0)
@@ -132,18 +201,30 @@ export function NpcPicker({ title, hint, first, count, autoFocus, onAdd }: NpcPi
         />
       </div>
       <ul className="people" ref={list}>
-        {shown.map((npc, i) => {
-          const n = count(npc.id)
+        {shown.map((who, i) => {
+          const { npc, called, note } = who
+          const n = taken.filter((t) => t.npc === npc.id && (!note || (called?.boost ? sameCall(t, called) : t.by === called?.by))).length
+          const key = keyOf(who)
+          const boosting = asking === key ? boostingOf(state, npc.id, called?.by) : undefined
           return (
-            <li key={npc.id}>
-              <button data-mark data-at={text !== '' && i === at} title={es.edit.add(npc.name)} onClick={() => choose(i)}>
+            <li key={key} data-asking={!!boosting}>
+              <button data-mark aria-expanded={boosting && true} data-at={text !== '' && i === at} title={es.edit.add(npc.name)} onClick={() => choose(i)}>
                 <span className="face">{npc.portrait && <img src={thumbUrl(npc.portrait)} alt="" loading="lazy" />}</span>
                 <span>
                   <b>{npc.name}</b>
-                  <small>{planned.has(npc.id) ? first!.note : kindOf(npc)}</small>
+                  <small>{[note ?? kindOf(npc), called?.boost && es.combat.boosted(called.boost)].filter(Boolean).join(' · ')}</small>
                 </span>
                 {n > 0 ? <em>×{n}</em> : <Icon name="plus" />}
               </button>
+              {boosting && (
+                <Boosts
+                  name={npc.name} boosting={boosting} onAdd={(boost) => onAdd(npc.id, { ...called, boost })}
+                  onClose={() => {
+                    setAsking(undefined)
+                    list.current?.parentElement?.querySelector('input')?.focus()
+                  }}
+                />
+              )}
             </li>
           )
         })}

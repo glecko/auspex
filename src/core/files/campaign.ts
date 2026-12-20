@@ -1,17 +1,18 @@
-import { NO_STATS, freshVitals, trackOf } from '../../../wod_system/src/creatures'
+import { NO_STATS, freshVitals, summonStats, trackOf } from '../../../wod_system/src/creatures'
 import type { HealthLevel, Wound } from '../../../wod_system/src/health'
 import type { CreatureKind, Power, Stats, Vitals, Weapon } from '../../../wod_system/src/model'
-import { FieldError, Reader, compact, readPower, readTrack, readWeapon } from '../../../wod_system/src/reader'
+import { FieldError, Reader, compact, readPower, readStats } from '../../../wod_system/src/reader'
 import { GAROU_POOLS, rules } from '../../../wod_system/src/rules'
 import { otherTraits, sheetOrder } from '../../../wod_system/src/traits'
 import { dateText, parseDateText, toDayNumber, type CalendarState } from '../calendar'
-import { npcStats, playerStats } from '../creatures'
+import { fightStats, playerStats } from '../creatures'
 import {
   TV_PLAYER_ITEMS,
-  type AppState, type Campaign, type CampaignForm, type Combat, type Combatant, type Expense, type Fight, type Grant, type Id, type Live,
+  type AppState, type Called, type Campaign, type CampaignForm, type Combat, type Combatant, type Expense, type Fight, type Grant, type Id, type Live,
   type Media, type Npc, type Page, type Player, type Settings, type Turn, type Visibility, type XpAward,
 } from '../model'
 import { PRINT_TYPES, type PrintSettings } from '../print'
+import { imageOf, summonPortrait } from '../summons'
 import { slug, unique } from '../text'
 import { YamlError, isFields, parseYaml, patchYaml, renderYaml, same, type Fields, type Value } from './yaml'
 
@@ -124,18 +125,6 @@ const writeWeapon = ({ name, kind, bonus, type, difficulty, penetration, reload,
 const writeTrack = (track: HealthLevel[] | undefined): Value | undefined =>
   track?.map(({ name, penalty }) => ({ [name]: penalty }))
 
-const readStats = (r: Reader, traits: Record<string, number>): Stats =>
-  compact({
-    traits,
-    track: readTrack(r),
-    blood: r.number('blood'),
-    resolucion: r.number('resolucion'),
-    initiativeBonus: r.number('initiativeBonus'),
-    powers: r.items('powers').map(readPower),
-    weapons: 'weapons' in r.data ? r.items('weapons').map(readWeapon) : undefined,
-    shield: r.number('shield'),
-  })
-
 const writeStats = (stats: Stats, traits: Fields): Fields =>
   ({
     blood: stats.blood,
@@ -151,6 +140,16 @@ const writeStats = (stats: Stats, traits: Fields): Fields =>
 /** In the order of the printed sheet. */
 const inOrder = (traits: Record<string, number>): string[] =>
   sheetOrder(otherTraits(traits)).filter((t) => traits[t] !== undefined)
+
+/** The NPCs of a campaign with the creatures of the rules, which every campaign has. One of its own with the same id takes their place. */
+export function withSummons(npcs: Record<Id, Npc>): Record<Id, Npc> {
+  const own = Object.entries(npcs).filter(([, npc]) => !npc.summon)
+  const given = Object.values(rules.summons).map((s): [Id, Npc] => {
+    const { name, kind, notes, forms } = s
+    return [s.id, compact({ id: s.id, name, aliases: [], kind, summon: true as const, portrait: summonPortrait(s.id), notes, stats: summonStats(s), forms })]
+  })
+  return Object.fromEntries([...given, ...own])
+}
 
 function readNpc(id: Id, name: string, kind: FileKind, { data, body }: Doc): Npc {
   const r = new Reader(data)
@@ -214,6 +213,7 @@ function readPlayer(id: Id, name: string, { data, body }: Doc): Player {
   return compact({
     id, name, fullName: r.text('fullName'), playedBy: r.text('playedBy'), clan: r.text('clan') ?? '', generation: r.number('generation'), portrait: r.text('portrait'),
     stats, start, notes: body || undefined, forms: readForms(r),
+    hiddenCombatPowers: 'hiddenCombatPowers' in data ? r.texts('hiddenCombatPowers') : undefined,
     expenses: given(r.items('expenses')).map(([e, key]): Expense => ({ id: key, name: e.text('name') ?? '', amount: e.number('amount') ?? 0 })),
     grants: given(r.items('grants')).map(([g, key]): Grant => ({
       id: key, trait: g.text('trait') ?? '', from: g.number('from') ?? 0, to: g.number('to') ?? 0, comment: g.text('comment') ?? '', session: g.number('session') ?? 1,
@@ -221,7 +221,7 @@ function readPlayer(id: Id, name: string, { data, body }: Doc): Player {
   })
 }
 
-function writePlayer({ id, name, fullName, playedBy, clan, generation, portrait, stats, forms, start, expenses, grants, notes }: Player): Doc {
+function writePlayer({ id, name, fullName, playedBy, clan, generation, portrait, stats, forms, hiddenCombatPowers, start, expenses, grants, notes }: Player): Doc {
   const traits = Object.fromEntries(
     inOrder({ ...start, ...stats.traits }).map((t): [string, Value] => {
       const [from, to] = [start[t] ?? 0, stats.traits[t] ?? 0]
@@ -234,19 +234,24 @@ function writePlayer({ id, name, fullName, playedBy, clan, generation, portrait,
     grants: grants.length > 0
       ? grants.map((g) => compact({ id: g.id, trait: g.trait, from: g.from, to: g.to, session: g.session, comment: g.comment || undefined }))
       : undefined,
+    hiddenCombatPowers: hiddenCombatPowers?.length ? hiddenCombatPowers : undefined,
     forms: writeForms(forms),
   }
   return { data: compact(data) as unknown as Fields, body: notes ?? '' }
 }
+
+const readCalled = (r: Reader): Called =>
+  compact({ by: r.text('by'), boost: 'boost' in r.data ? r.numbers('boost') : undefined })
 
 function readFight(id: Id, title: string, { data }: Doc): Fight {
   const enemies = new Reader(data).items('enemies').map((e) => {
     const seen = e.oneOf('visibility', VISIBILITIES)
     return compact({
       npc: e.text('npc') ?? '',
+      ally: e.flag('ally') || undefined,
       visibility: seen && ((VISIBILITIES.indexOf(seen) + 1) as Visibility),
       reinforcement: e.flag('reinforcement') || undefined,
-      form: e.text('form'),
+      form: e.text('form'), ...readCalled(e),
     })
   })
   return { id, title, enemies }
@@ -255,7 +260,7 @@ function readFight(id: Id, title: string, { data }: Doc): Fight {
 const writeFight = ({ id, title, enemies }: Fight): Doc => ({
   data: {
     id, title,
-    enemies: enemies.map((e) => compact({ npc: e.npc, visibility: e.visibility && VISIBILITIES[e.visibility - 1], reinforcement: e.reinforcement, form: e.form }) as Fields),
+    enemies: enemies.map((e) => compact({ npc: e.npc, ally: e.ally, visibility: e.visibility && VISIBILITIES[e.visibility - 1], reinforcement: e.reinforcement, form: e.form, by: e.by, boost: e.boost }) as Fields),
   },
 })
 
@@ -418,12 +423,14 @@ function readCombat(r: Reader, campaign: Campaign): Combat {
     const player = c.flag('player') ?? false
     const ref = c.text('ref') ?? ''
     const seen = c.number('visibility')
+    const called = readCalled(c)
     combatants[id] = compact({
       id, name: c.text('name') ?? ref, player, ref,
-      vitals: player ? undefined : readVitals(c.inside('vitals'), campaign.npcs[ref] ? npcStats(campaign.npcs[ref]) : NO_STATS),
+      vitals: player ? undefined : readVitals(c.inside('vitals'), campaign.npcs[ref] ? fightStats(campaign, campaign.npcs[ref], called) : NO_STATS),
       visibility: seen === 1 || seen === 2 || seen === 4 ? seen : 3,
       showHealth: c.flag('showHealth') ?? player, ignorePenalty: c.flag('ignorePenalty') ?? false,
       form: typeof c.data['form'] === 'number' ? c.number('form') : c.text('form'),
+      ...called,
       turnsBegun: c.number('turnsBegun') ?? c.number('turnsTaken') ?? 0, regenerated: c.number('regenerated'),
       conditions: c.items('conditions').map((s) => ({ id: s.text('id') ?? '', text: s.text('text') ?? '', until: s.number('until') ?? 0 })),
     })
@@ -442,7 +449,7 @@ export function reconcile({ campaign, live }: AppState): AppState {
   const { pages, players, npcs, media } = campaign
   const sessions = Object.values(pages).filter((p) => p.kind === 'session').sort((a, b) => b.number! - a.number!)
   const currentSession = pages[campaign.currentSession] ? campaign.currentSession : (sessions[0]?.id ?? Object.keys(pages)[0] ?? '')
-  const image = (id: Id | null) => (id !== null && media[id] ? id : null)
+  const image = (id: Id | null) => (id !== null && imageOf(campaign, id) ? id : null)
   const song = live.music.song !== null && media[live.music.song] ? live.music.song : null
   const party = Object.fromEntries(players.map((p) => {
     const vitals = live.party[p.id] ?? freshVitals(playerStats(p, live.settings))
@@ -525,11 +532,11 @@ export function readCampaign(texts: ReadonlyMap<string, string>, mediaFiles: rea
 
   const { name = fallbackName, order, settings } = open(CAMPAIGN, (d) => readSettings(d.data)) ?? { ...readSettings({}), name: undefined }
   const seat = ({ id }: Player) => (order.includes(id) ? order.indexOf(id) : order.length)
+  const media = open(MEDIA, (d) => readMedia(d.data, mediaFiles)) ?? readMedia({}, mediaFiles)
   const campaign: Campaign = {
-    name, currentSession: '', pages, npcs,
+    name, currentSession: '', pages, npcs: withSummons(npcs),
     players: players.sort((a, b) => seat(a) - seat(b) || a.name.localeCompare(b.name, 'es')),
-    media: open(MEDIA, (d) => readMedia(d.data, mediaFiles)) ?? readMedia({}, mediaFiles),
-    fights,
+    media, fights,
     xp: open(XP, (d) => readXp(d.data)) ?? [],
   }
   const calendar = open(CALENDAR, (d) => readCalendar(d.data)) ?? readCalendar({})
@@ -556,6 +563,9 @@ export function readCampaign(texts: ReadonlyMap<string, string>, mediaFiles: rea
   return { state: reconcile({ campaign: { ...campaign, currentSession: saved?.session ?? '' }, live }), paths, problems }
 }
 
+/** Those that have a file in the campaign. */
+const ownNpcs = ({ npcs }: Campaign): Npc[] => Object.values(npcs).filter((npc) => !npc.summon)
+
 /** Gives a readable file name to whatever has none yet. The others keep theirs, even when they are renamed. */
 export function assignPaths({ campaign }: AppState, known: Paths, taken: Iterable<string> = []): Paths {
   const paths = new Map(known)
@@ -571,7 +581,7 @@ export function assignPaths({ campaign }: AppState, known: Paths, taken: Iterabl
     if (page.kind === 'session') give(`page:${page.id}`, `sessions/${pad(page.number ?? 0)}-${name}`)
     else give(`page:${page.id}`, `${{ place: 'places', reference: 'reference', module: 'modules', printable: 'printables' }[page.kind]}/${name}`)
   }
-  for (const npc of Object.values(campaign.npcs)) give(`npc:${npc.id}`, `${npc.kind === 'otro' ? 'creatures' : 'npcs'}/${slug(npc.name)}`)
+  for (const npc of ownNpcs(campaign)) give(`npc:${npc.id}`, `${npc.kind === 'otro' ? 'creatures' : 'npcs'}/${slug(npc.name)}`)
   for (const player of campaign.players) give(`player:${player.id}`, `players/${slug(player.name)}`)
   for (const fight of Object.values(campaign.fights)) give(`fight:${fight.id}`, `encounters/${slug(fight.title)}`, '.yaml')
   return paths
@@ -602,7 +612,7 @@ export function writeCampaign(state: AppState, paths: Paths): Map<string, Doc> {
   docs.set(XP, once(campaign.xp, writeXp))
   docs.set(MEDIA, once(campaign.media, writeMedia))
   for (const page of Object.values(campaign.pages)) add(`page:${page.id}`, once(page, writePage))
-  for (const npc of Object.values(campaign.npcs)) add(`npc:${npc.id}`, once(npc, writeNpc))
+  for (const npc of ownNpcs(campaign)) add(`npc:${npc.id}`, once(npc, writeNpc))
   for (const player of campaign.players) add(`player:${player.id}`, once(player, writePlayer))
   for (const fight of Object.values(campaign.fights)) add(`fight:${fight.id}`, once(fight, writeFight))
   return docs

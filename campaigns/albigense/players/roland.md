@@ -44,6 +44,13 @@ traits:
   Fuerza de Voluntad: 10
 powers:
   - name: Égida de Ambrus Kelemen
+hiddenCombatPowers:
+  - Despertar de la sangre
+  - Fascinación
+  - Leer el alma
+  - Recipiente interior
+  - Sabor de la sangre
+  - Sentidos Agudizados
 ---
 
 **Camino:** Pecado

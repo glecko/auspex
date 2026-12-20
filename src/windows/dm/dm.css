@@ -227,6 +227,11 @@ kbd {
   grid-template-columns: minmax(0, 61fr) minmax(0, 39fr);
 }
 
+/* A prepared fight with its simulation beside it. Anything looked at gets the usual room. */
+.screen[data-screen='fights']:has(.fight-body):has(> .desk[data-own='true']) {
+  grid-template-columns: minmax(0, 1fr) clamp(14rem, 18%, 24rem);
+}
+
 /* An NPC being changed needs the width of a sheet. */
 .screen[data-screen='npcs']:has(.npc-editor) {
   grid-template-columns: 17rem minmax(0, 1fr);
@@ -3744,6 +3749,11 @@ option::checkmark {
   color: var(--star);
 }
 
+.toggle.ally[aria-pressed='true'] {
+  background: #1d3b2c;
+  color: var(--link);
+}
+
 .remove:hover:not(:disabled) {
   background: #5a2b20;
   color: #ffd9cc;
@@ -4155,6 +4165,38 @@ button.add-by-name:hover {
   font-weight: 700;
 }
 
+.people [data-asking='true'] {
+  border-radius: 5px;
+  background: var(--raised);
+}
+
+.boosts {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0 0.5rem 0.6rem;
+}
+
+.boosts > div {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.npc-picker .boosts .hint {
+  margin: 0;
+}
+
+.people .boosts > button {
+  justify-self: end;
+  width: auto;
+  color: var(--link);
+}
+
+.people .boosts > button:disabled {
+  color: var(--dim);
+}
+
 /* Nobody has drawn them yet. */
 .face:empty::before {
   content: '';
@@ -4229,6 +4271,7 @@ button.add-by-name:hover {
 }
 
 .roster {
+  container: roster / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.2rem;
@@ -4288,25 +4331,111 @@ button.add-by-name:hover {
   flex: none;
 }
 
-.hardness {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 2rem;
-  margin-top: 1rem;
+.fight-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.2rem 2rem;
+  align-items: start;
+}
+
+.simulation {
+  container: simulation / inline-size;
+  display: grid;
+  gap: 0.8rem;
+  min-width: 0;
   color: var(--dim);
 }
 
-.hardness > .hint {
-  flex-basis: 100%;
+.simulation-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
 }
 
-.hardness b {
+.simulation-found {
+  display: grid;
+  gap: 0.8rem;
+  transition: opacity 0.2s;
+}
+
+.simulation-found[data-old='true'] {
+  opacity: 0.45;
+}
+
+.simulation-chances {
+  display: grid;
+  gap: 0.35rem;
+  line-height: 1.25;
+}
+
+/* The figures line up, and the words beside them. */
+.simulation-chances li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: baseline;
+}
+
+.simulation-chances b {
+  font-size: 1.15rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--bright);
+  text-align: right;
+}
+
+.simulation-chances li:first-child {
+  font-size: 1.12rem;
   color: var(--bright);
 }
 
-.hardness [data-hardness='hard'] b,
-.hardness [data-hardness='deadly'] b {
-  color: var(--live);
+.simulation-chances li:first-child b {
+  font-family: var(--title);
+  font-size: 1.7rem;
+}
+
+.simulation-notes {
+  display: grid;
+  gap: 0.25rem;
+  max-width: 34rem;
+  font-size: 0.92rem;
+}
+
+.simulation-uncounted .simulation-notes:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+.simulation-uncounted summary {
+  width: fit-content;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.simulation-uncounted summary:hover {
+  color: var(--bright);
+}
+
+.simulation-uncounted dl {
+  display: grid;
+  gap: 0.4rem;
+  max-width: 34rem;
+  margin-top: 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.simulation-uncounted dt {
+  color: var(--bright);
+}
+
+@container plan (min-width: 48rem) {
+  .fight-body {
+    grid-template-columns: minmax(0, 1fr) clamp(18.5rem, 34%, 22rem);
+  }
+
+  .simulation {
+    margin-top: 0.8rem;
+  }
 }
 
 @container pane (min-width: 42rem) {
@@ -5185,7 +5314,7 @@ button.files-notice:hover {
 }
 
 /* Who they are and the button that removes them, and the rest below. */
-@container plan (max-width: 39rem) {
+@container roster (max-width: 40rem) {
   .roster li {
     flex-wrap: wrap;
   }
@@ -5203,7 +5332,7 @@ button.files-notice:hover {
   }
 }
 
-@container plan (max-width: 28rem) {
+@container roster (max-width: 29rem) {
   .roster .stepper {
     margin-left: 0;
   }

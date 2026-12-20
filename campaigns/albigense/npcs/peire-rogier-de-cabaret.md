@@ -22,6 +22,9 @@ traits:
   Animalismo: 2
   Fortaleza: 3
   Quimerismo: 5
+  Conciencia: 3
+  Autocontrol: 3
+  Coraje: 5
   Fuerza de Voluntad: 8
 weapons:
   - name: Martillo de batalla
@@ -30,6 +33,13 @@ weapons:
     penetration: 3
 powers:
   - name: Pájaro en la oreja
+hiddenCombatPowers:
+  - Chimaera
+  - Fantasmagoría
+  - Ignis Fatuus
+  - Permanencia
+  - Pájaro en la Oreja
+  - Susurros a lo Salvaje
 companions: [caballero-ghoul]
 ---
 

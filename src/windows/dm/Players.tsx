@@ -147,6 +147,7 @@ export function Sheet() {
                   <PowersEditor
                     key={player.id} powers={player.stats.powers} given={givenPowers(actor.stats)} actor={actor}
                     onChange={(next, typing) => dispatch({ type: 'player/change', player: player.id, patch: { stats: { ...player.stats, powers: next } }, typing })}
+                    hidden={player.hiddenCombatPowers ?? []} onHide={(power, hide) => dispatch({ type: 'player/powerVisibility', player: player.id, power, visible: !hide })}
                   />
                 </>
               ) : <Powers powers={powers} actor={actor} />}

@@ -12,10 +12,13 @@ traits:
   Carisma: 1
   Manipulación: 1
   Apariencia: 1
-  Percepción: 1
+  Percepción: 2
   Inteligencia: 1
-  Astucia: 1
+  Astucia: 2
   Tiro con Arco: 3
+  Conciencia: 1
+  Autocontrol: 2
+  Coraje: 2
   Fuerza de Voluntad: 2
 weapons:
   - name: Arco largo

@@ -32,7 +32,6 @@ powers:
   - name: Atr. / Hab cadaveres
     dice: 3
     effect: Puede gastar 1S por cadaver para repartir 3 Atributos fisicos
-companions: [cadaver-alzado]
 ---
 
 - Muy recientemente convertido, hace apenas 3 años (1206).

@@ -33,7 +33,6 @@ powers:
   - name: Atr. / Hab cadaveres
     dice: 3
     effect: Puede gastar 1S por cadaver para repartir 3 Atributos fisicos
-companions: [cadaver-alzado]
 ---
 
 - Segundo hijo del tercer matrimonio de Raymond VI. Convertido a Capadocio de 8a generación por Caterina de Pavía a los 16 años hace 2 años (1207).

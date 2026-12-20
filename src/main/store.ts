@@ -4,7 +4,7 @@ import {
 } from 'node:fs'
 import { basename, dirname, join, resolve, sep } from 'node:path'
 import {
-  STATE, assignPaths, isCampaignFile, isMediaFile, isOwnFile, readCampaign, readDoc, reconcile, renderFile, sameDoc, writeCampaign,
+  STATE, assignPaths, isCampaignFile, isMediaFile, isOwnFile, readCampaign, readDoc, reconcile, renderFile, sameDoc, withSummons, writeCampaign,
   type Doc, type Paths, type Problem, type Read,
 } from '../core/files/campaign'
 import { History, type SavedHistory } from '../core/history'
@@ -128,6 +128,12 @@ export class Store {
   /** The text of a file as it is on disk. */
   text(path: string): string {
     return this.#texts.get(path) ?? ''
+  }
+
+  /** The rules have changed, and with them the creatures that they give to every campaign. */
+  renewSummons(): void {
+    const { campaign, live } = this.state
+    this.history.state = reconcile({ campaign: { ...campaign, npcs: withSummons(campaign.npcs) }, live })
   }
 
   mediaFile(file: string): string | undefined {

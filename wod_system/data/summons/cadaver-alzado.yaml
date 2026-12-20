@@ -1,0 +1,22 @@
+# Half the Necromancia of whoever raises it, rounded up. Here, that of somebody with 5.
+name: Cadáver alzado
+traits:
+  Fuerza: 3
+  Destreza: 3
+  Resistencia: 3
+follows: { Fuerza: [Necromancia (Osario)], Destreza: [Necromancia (Osario)], Resistencia: [Necromancia (Osario)] }
+times: 0.5
+boosts: [Fuerza, Destreza, Resistencia]
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Lastimado: -1 }
+  - { Malherido: -3 }
+  - Incapacitado: null
+weapons:
+  - name: Puñetazo
+    kind: brawl
+notes: |-
+  Lo alzan [Sello de Abamixtra](power:sello-de-abamixtra), uno por éxito, y [Hordas tambaleantes](power:hordas-tambaleantes), dos por éxito. Sus Atributos Físicos son la mitad de la Necromancia de quien lo alza, redondeando hacia arriba (aquí, 5). No tiene Habilidades.
+
+  Con Hordas tambaleantes, 1 punto de Sangre más por cadáver le da tantos puntos en Atributos Físicos como la Necromancia.

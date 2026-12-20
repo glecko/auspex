@@ -1,0 +1,28 @@
+name: Elemental de Tierra
+traits:
+  Fuerza: 3
+  Destreza: 3
+  Resistencia: 3
+  Percepción: 3
+  Inteligencia: 3
+  Astucia: 3
+  Pelea: 3
+  Fuerza de Voluntad: 2
+boosts: [Fuerza, Destreza, Resistencia, Percepción, Inteligencia, Astucia]
+grows: [Fuerza, Destreza, Resistencia]
+typical: 3
+resolucion: 0
+track:
+  - { Magullado: 0 }
+  - { Malherido: -1 }
+  - { Lesionado: -2 }
+  - { Malherido: -3 }
+  - Incapacitado: null
+weapons:
+  - name: Puñetazo
+    kind: brawl
+    bonus: 2
+    penetration: 2
+    type: c
+notes: |-
+  Lo trae [Invocar Elemental](power:invocar-elemental). Tiene 3 en cada Atributo Físico y Mental, más un punto por éxito de la invocación.

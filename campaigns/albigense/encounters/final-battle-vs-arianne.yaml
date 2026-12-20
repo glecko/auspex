@@ -6,12 +6,14 @@ enemies:
   - npc: jean-de-berzy
   - npc: foucaud-de-berzy
   - npc: caterina-di-pavia
+    ally: true
     reinforcement: true
   - npc: amaury-vi-de-montfort
   - npc: robert-ode-of-harbury
+  - npc: caballero
+  - npc: caballero
+  - npc: caballero
+  - npc: caballero
   - npc: peire-rogier-de-cabaret
+    ally: true
     reinforcement: true
-  - npc: caballero
-  - npc: caballero
-  - npc: caballero
-  - npc: caballero

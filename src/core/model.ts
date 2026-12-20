@@ -1,6 +1,6 @@
 import type { CalendarState } from './calendar'
 import type { PrintSettings } from './print'
-import type { CreatureKind, Form, FormKey, Stats, Vitals } from '../../wod_system/src/model'
+import type { Boost, CreatureKind, Form, FormKey, Stats, Vitals } from '../../wod_system/src/model'
 
 export type Id = string
 
@@ -29,6 +29,8 @@ export interface Npc {
   name: string
   aliases: string[]
   kind: CreatureKind
+  /** A creature that the rules give to every campaign, and that is only changed there. */
+  summon?: true
   clan?: string
   generation?: number
   sire?: string
@@ -45,6 +47,7 @@ export interface Npc {
   notes: string
   stats?: Stats
   forms?: CampaignForm[]
+  /** Powers by name that stay out of the way during a fight, and that simulations leave out. */
   hiddenCombatPowers?: string[]
   /** Those who fight at their side or whom they summon, such as a ghoul or a raised corpse. */
   companions?: Id[]
@@ -64,6 +67,8 @@ export interface Player {
   stats: Stats
   /** What is their own in each form they can take, such as its portrait. */
   forms?: CampaignForm[]
+  /** As for an NPC. */
+  hiddenCombatPowers?: string[]
   /** Inventory, secret mission and anything else. Never shown to the players. */
   notes?: string
   /** Scores the character began with, which were free. Experience spent is the way from these to the current ones. */
@@ -113,11 +118,20 @@ export interface Media {
   tags: string[]
 }
 
+/** Of a creature of the rules in a fight: which player or NPC summoned it, and the attribute points it was given. Without `boost`, the usual ones. */
+export interface Called {
+  by?: Id
+  boost?: Boost
+}
+
 export interface Fight {
   id: Id
   title: string
-  /** `form`: the name of the one they start in, if not the usual one; `natural` for none. */
-  enemies: { npc: Id; visibility?: Visibility; reinforcement?: boolean; form?: string }[]
+  /**
+   * Every NPC in it. They are enemies of the players unless marked as `ally`.
+   * `form`: the name of the one they start in, if not the usual one; `natural` for none.
+   */
+  enemies: ({ npc: Id; ally?: boolean; visibility?: Visibility; reinforcement?: boolean; form?: string } & Called)[]
 }
 
 export interface Campaign {
@@ -136,7 +150,7 @@ export interface Campaign {
 /** What the TV says of an enemy: 1 Ausente, 2 Desconocido, 3 Presente, 4 Presente without the name. */
 export type Visibility = 1 | 2 | 3 | 4
 
-export interface Combatant {
+export interface Combatant extends Called {
   id: Id
   name: string
   player: boolean

@@ -5,11 +5,14 @@ enemies:
   - npc: kara-vlashi
   - npc: skomantas-el-yotvingio
   - npc: sergius-radvila
+    ally: true
     visibility: nameless
     reinforcement: true
   - npc: astikai
+    ally: true
     visibility: nameless
     reinforcement: true
   - npc: igor
+    ally: true
     visibility: nameless
     reinforcement: true

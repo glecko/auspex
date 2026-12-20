@@ -1,6 +1,7 @@
 import type { HealthLevel } from './health'
 import {
-  CREATURE_KINDS, POWER_ACTIONS, RESIST_ROLLS, WEAPON_KINDS, type Power, type PowerCombat, type PowerResist, type PowerToll, type Weapon,
+  CREATURE_KINDS, POWER_ACTIONS, RESIST_ROLLS, WEAPON_KINDS, type Power, type PowerCombat, type PowerResist, type PowerSummon, type PowerToll,
+  type Stats, type Weapon,
 } from './model'
 
 export type Value = string | number | boolean | null | Value[] | { [key: string]: Value }
@@ -91,8 +92,9 @@ function readLevels(r: Reader, key: string): number | number[] | undefined {
 }
 
 const TOLL = ['wounds', 'amount', 'dice', 'physicalDice', 'blood', 'stolenBlood', 'turns', 'lostTurns']
-const COMBAT = ['perSuccess', 'onSuccess', 'bySuccesses', 'max', 'multipliers', 'soak', 'turns', 'resist']
+const COMBAT = ['perSuccess', 'onSuccess', 'bySuccesses', 'max', 'breaksAt', 'multipliers', 'soak', 'fire', 'turns', 'resist', 'summon']
 const RESIST = ['traits', 'difficulty', 'roll', 'cost']
+const SUMMON = ['creature', 'perSuccess', 'paidEach', 'most', 'points', 'boost', 'lasts', 'control']
 
 /** A misspelt word here would go unnoticed and spoil the fights, so it is an error. */
 function only(r: Reader, keys: readonly string[]): void {
@@ -130,6 +132,35 @@ function readResist(combat: Reader): PowerResist | undefined {
   return compact({ traits, difficulty, roll: resist.oneOf('roll', RESIST_ROLLS), cost: 'cost' in resist.data ? resist.numbers('cost') : undefined })
 }
 
+const need = <T>(value: T | undefined, field: string): T => {
+  if (value === undefined) throw new FieldError(field)
+  return value
+}
+
+function readSummoning(combat: Reader): PowerSummon | undefined {
+  if (!('summon' in combat.data)) return undefined
+  const summon = combat.inside('summon')
+  only(summon, SUMMON)
+  const inside = <T>(key: string, keys: string[], read: (r: Reader) => T): T | undefined => {
+    if (!(key in summon.data)) return undefined
+    only(summon.inside(key), keys)
+    return read(summon.inside(key))
+  }
+  const lasts = readLevels(summon, 'lasts')
+  return compact({
+    creature: need(summon.text('creature'), 'combat.summon.creature'), perSuccess: summon.number('perSuccess'), paidEach: summon.flag('paidEach') || undefined, most: summon.number('most'),
+    points: summon.number('points'), lasts: typeof lasts === 'number' ? [lasts] : lasts,
+    boost: inside('boost', ['blood', 'score', 'points'], (b) => {
+      const blood = need(b.number('blood'), 'combat.summon.boost.blood')
+      const points = b.number('points')
+      return points === undefined ? { blood, score: need(b.text('score'), 'combat.summon.boost.score') } : { blood, points }
+    }),
+    control: inside('control', ['traits', 'difficulty', 'needs'], (c) => ({
+      traits: c.texts('traits'), difficulty: need(c.number('difficulty'), 'combat.summon.control.difficulty'), needs: need(c.number('needs'), 'combat.summon.control.needs'),
+    })),
+  })
+}
+
 function readCombat(r: Reader): PowerCombat | undefined {
   if (!('combat' in r.data)) return undefined
   const combat = r.inside('combat')
@@ -137,13 +168,17 @@ function readCombat(r: Reader): PowerCombat | undefined {
   const perSuccess = readToll(combat, 'perSuccess')
   const onSuccess = readToll(combat, 'onSuccess')
   const bySuccesses = readBySuccesses(combat)
-  if (!perSuccess && !onSuccess && !bySuccesses) throw new FieldError('combat.perSuccess, combat.onSuccess or combat.bySuccesses')
-  if ('multipliers' in combat.data) only(combat.inside('multipliers'), CREATURE_KINDS)
+  const breaksAt = combat.text('breaksAt') || undefined
+  const summon = readSummoning(combat)
+  if (!perSuccess && !onSuccess && !bySuccesses && !breaksAt && !summon) {
+    throw new FieldError('combat.perSuccess, combat.onSuccess, combat.bySuccesses, combat.breaksAt or combat.summon')
+  }
+  if ('multipliers' in combat.data) only(combat.inside('multipliers'), [...CREATURE_KINDS, 'faithful'])
   return compact({
-    perSuccess, onSuccess, bySuccesses, max: combat.number('max'),
+    perSuccess, onSuccess, bySuccesses, max: combat.number('max'), breaksAt,
     multipliers: 'multipliers' in combat.data ? combat.numbers('multipliers') : undefined,
-    soak: combat.data['soak'] === 'none' ? 'none' as const : readLevels(combat, 'soak'), turns: combat.number('turns'),
-    resist: readResist(combat),
+    soak: combat.data['soak'] === 'none' ? 'none' as const : readLevels(combat, 'soak'), fire: combat.flag('fire') || undefined, turns: combat.number('turns'),
+    resist: readResist(combat), summon,
   })
 }
 
@@ -179,3 +214,16 @@ export const readTrack = (r: Reader): HealthLevel[] | undefined =>
         return { name: level[0], penalty: level[1] }
       })
     : undefined
+
+/** What a creature is like in figures. */
+export const readStats = (r: Reader, traits = r.numbers('traits')): Stats =>
+  compact({
+    traits,
+    track: readTrack(r),
+    blood: r.number('blood'),
+    resolucion: r.number('resolucion'),
+    initiativeBonus: r.number('initiativeBonus'),
+    powers: r.items('powers').map(readPower),
+    weapons: 'weapons' in r.data ? r.items('weapons').map(readWeapon) : undefined,
+    shield: r.number('shield'),
+  })

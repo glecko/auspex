@@ -1,17 +1,19 @@
 import type { Wound } from './health'
-import { WEAPON_KINDS } from './model'
-import { FieldError, Reader, readPower, readTrack, readWeapon, type Fields } from './reader'
+import { CREATURE_KINDS, WEAPON_KINDS, type Summon } from './model'
+import { FieldError, Reader, compact, readPower, readStats, readTrack, readWeapon, type Fields } from './reader'
 import { GAROU_POOLS, type Column, type Discipline, type DisciplinePower, type GarouForms, type GarouPool, type Rules } from './rules'
 import type { CostKind, CostTable } from './xp'
 import { parseYaml, YamlError } from './yaml'
 
-/** The YAML files under `data`, relative to that folder. */
+/** The YAML files under `data`, relative to that folder. Besides these, every one of `summons` is a creature, and an image with the same name is its own. */
 export const RULE_FILES = [
   'traits.yaml', 'system.yaml', 'faith.yaml', 'weapons.yaml',
   'cainites/disciplines.yaml', 'cainites/rituals.yaml', 'cainites/combinations.yaml', 'cainites/clans.yaml', 'cainites/bite.yaml',
   'garou/forms.yaml', 'garou/traits.yaml',
 ] as const
-export type RuleFile = (typeof RULE_FILES)[number]
+export type SummonFile = `summons/${string}.yaml`
+const SUMMON_IMAGES = /\.(png|jpe?g|webp|avif)$/i
+export type RuleFile = (typeof RULE_FILES)[number] | SummonFile
 
 export class RulesError extends Error {
   constructor(
@@ -228,6 +230,24 @@ function readWeapons(r: Reader, bite: Reader): Rules['weapons'] {
   }
 }
 
+const stemOf = (file: string) => file.replace(/^summons\/|\.\w+$/g, '')
+
+const SUMMON = ['name', 'kind', 'traits', 'track', 'blood', 'resolucion', 'initiativeBonus', 'shield', 'weapons', 'powers', 'follows', 'times', 'boosts', 'grows', 'typical', 'forms', 'notes']
+
+function readSummon(file: SummonFile, image: string | undefined, r: Reader): Summon {
+  const wrong = Object.keys(r.data).find((key) => !SUMMON.includes(key))
+  if (wrong) throw new FieldError(wrong)
+  const follows = r.inside('follows')
+  const boosts = r.texts('boosts')
+  return compact({
+    id: stemOf(file), name: need(r.text('name'), 'name'), kind: r.oneOf('kind', CREATURE_KINDS) ?? 'otro', stats: readStats(r), image,
+    follows: 'follows' in r.data
+      ? { traits: Object.fromEntries(Object.keys(follows.data).map((t) => [t, follows.texts(t)])), times: r.number('times') ?? 1 } : undefined,
+    boosts, grows: 'grows' in r.data ? r.texts('grows') : boosts.slice(0, 1), typical: r.number('typical'),
+    forms: 'forms' in r.data ? r.items('forms').map((f) => ({ name: need(f.text('name'), 'forms.name'), bonus: f.numbers('bonus') })) : undefined, notes: r.text('notes')?.trim() ?? '',
+  })
+}
+
 export function readRuleFile<T>(file: RuleFile, fields: (file: RuleFile) => Fields, read: (r: Reader) => T): T {
   try {
     return read(new Reader(fields(file)))
@@ -237,8 +257,8 @@ export function readRuleFile<T>(file: RuleFile, fields: (file: RuleFile) => Fiel
   }
 }
 
-/** Validates the parsed rule files. Throws a RulesError with the offending file and field. */
-export function readRules(fields: (file: RuleFile) => Fields): Rules {
+/** Validates the parsed rule files. Throws a RulesError with the offending file and field. `summons`: the files there are in that folder, with their images. */
+export function readRules(fields: (file: RuleFile) => Fields, summons: readonly string[]): Rules {
   const open = <T>(file: RuleFile, read: (r: Reader) => T): T => readRuleFile(file, fields, read)
   const read: Rules = {
     ...open('traits.yaml', readTraits),
@@ -248,6 +268,10 @@ export function readRules(fields: (file: RuleFile) => Fields): Rules {
     ...open('cainites/clans.yaml', readClans),
     ...open('system.yaml', readSystem),
     faith: open('faith.yaml', (r) => readDisciplines(r)[0]?.powers ?? []),
+    summons: Object.fromEntries(
+      summons.filter((file): file is SummonFile => file.endsWith('.yaml'))
+        .map((file) => open(file, (r) => readSummon(file, summons.find((f) => SUMMON_IMAGES.test(f) && stemOf(f) === stemOf(file)), r))).map((s) => [s.id, s]),
+    ),
     weapons: open('weapons.yaml', (r) => readWeapons(r, open('cainites/bite.yaml', (b) => b))),
     garouForms: open('garou/forms.yaml', readGarouForms),
     garouSheet: open('garou/traits.yaml', (r) => ({
@@ -259,6 +283,12 @@ export function readRules(fields: (file: RuleFile) => Fields): Rules {
   const columns = new Set(read.abilities.map(({ title }) => title))
   for (const [clan, abilities] of Object.entries(read.clanAbilities)) {
     for (const title of Object.keys(abilities)) if (!columns.has(title)) throw new RulesError('cainites/clans.yaml', undefined, `abilities.${clan}.${title}`)
+  }
+  for (const { name, combat } of read.disciplines.flatMap((d) => d.powers)) {
+    if (!combat?.summon) continue
+    const creature = read.summons[combat.summon.creature]
+    if (!creature) throw new RulesError('cainites/disciplines.yaml', undefined, `${name}.combat.summon.creature`)
+    if ((combat.summon.points || combat.summon.boost) && !creature.boosts.length) throw new RulesError(`summons/${creature.id}.yaml`, undefined, 'boosts')
   }
   return read
 }

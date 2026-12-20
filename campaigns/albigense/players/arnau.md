@@ -45,6 +45,7 @@ weapons:
     kind: melee
   - name: Arco corto
     kind: distance
+hiddenCombatPowers: [Fusión con la tierra, Ojos de la Bestia, Sentidos Agudizados]
 ---
 
 **Camino:** Bestia

@@ -1,5 +1,5 @@
 import { condition, type Condition, type HealthLevel } from './health'
-import type { CreatureKind, Form, FormKey, Power, PowerAction, PowerCost, Stats, Vitals, Weapon } from './model'
+import type { Boost, CreatureKind, Form, FormKey, Power, PowerAction, PowerCost, Stats, Summon, Vitals, Weapon } from './model'
 import { fold } from './names'
 import { FAITH, GAROU_POOLS, biteOf, weaponRulesKey, formPowerKey, namedPowerReference, powerKey, rules, type DisciplinePower, type GarouPool } from './rules'
 import { virtuesOf } from './traits'
@@ -35,6 +35,24 @@ export function creatureStats(kind: CreatureKind, stats: Stats = NO_STATS, gener
     blood: stats.blood ?? (cainite ? maxBlood(generationOf(generation)) : undefined),
     bloodPerTurn: cainite ? maxBloodPerTurn(generationOf(generation)) : undefined,
   }
+}
+
+/** Where so many attribute points of a summoned creature go when nobody says. */
+export function usualBoost({ grows, typical = 0 }: Summon, points = typical): Boost {
+  const boost: Boost = {}
+  for (let i = 0; i < points; i++) boost[grows[i % grows.length]!] = (boost[grows[i % grows.length]!] ?? 0) + 1
+  return boost
+}
+
+/** A summoned creature with these attribute points to its favour, and with the scores that it takes from whoever summons it, if anybody does. */
+export function summonStats(summon: Summon, summoner?: Stats, boost = usualBoost(summon)): Stats {
+  const { kind, stats, follows } = summon
+  const traits = { ...stats.traits }
+  if (summoner && follows) {
+    for (const [trait, from] of Object.entries(follows.traits)) traits[trait] = Math.ceil(from.reduce((sum, t) => sum + (summoner.traits[t] ?? 0), 0) * follows.times)
+  }
+  for (const [trait, points] of Object.entries(boost)) traits[trait] = (traits[trait] ?? 0) + points
+  return creatureStats(kind, { ...stats, traits })
 }
 
 /** A weapon as a power: the pool and damage of its kind, with its own bonus. */
@@ -85,7 +103,7 @@ export function bloodWarning(kind: CreatureKind, before: number, after: number) 
 /** Without blood a cainite falls into letargo, however healthy. */
 const bloodless: Condition = { word: 'Letargo', collapse: 'Letargo', penalty: 0, out: true }
 
-function conditionOf(kind: CreatureKind, stats: Stats, vitals: Vitals): Condition {
+export function conditionOf(kind: CreatureKind, stats: Stats, vitals: Vitals): Condition {
   const wounds = condition(vitals.wounds, trackOf(stats), kind, vitals)
   const drained = kind === 'cainita' && Boolean(stats.blood) && vitals.blood === 0
   return drained && wounds.collapse !== 'Muerte definitiva' ? bloodless : wounds

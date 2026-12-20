@@ -4,6 +4,7 @@ import { isVideo } from '../../core/media'
 import { mentionsOf } from '../../core/mentions'
 import type { Id } from '../../core/model'
 import { appRules } from '../../core/rules'
+import { imageOf } from '../../core/summons'
 import { activeForm, formStats, formsOf, ownedPowers, shieldOf, startingResolucion } from '../../../wod_system/src/creatures'
 import type { FormKey } from '../../../wod_system/src/model'
 import { rules } from '../../../wod_system/src/rules'
@@ -117,7 +118,7 @@ function NpcCard({ id }: { id: Id }) {
   const portrait = formPortrait(active, npc.forms) ?? npc.portrait
   const stats = formStats(base, active)
   const facts = [
-    npc.clan ?? npc.tribe ?? es.npc.creature[npc.kind], npc.kind === 'cainita' && npc.generation && es.npc.generation(npc.generation), npc.breed, npc.auspice, npc.rank,
+    kindOf(npc), npc.kind === 'cainita' && npc.generation && es.npc.generation(npc.generation), npc.breed, npc.auspice, npc.rank,
     npc.sire && es.npc.sire(npc.sire), npc.city && es.npc.city(npc.city), stats.faith && es.npc.faith(stats.faith),
     shieldOf(stats) > 0 && es.npc.shield(shieldOf(stats)),
   ].filter(Boolean)
@@ -148,7 +149,7 @@ function NpcCard({ id }: { id: Id }) {
         <div className="person-body">
           <div className="heading-line">
             <h1>{npc.name}</h1>
-            {mode === 'plan' && (
+            {mode === 'plan' && !npc.summon && (
               <button
                 className="quiet" data-mark data-edit title="E"
                 onClick={() => {
@@ -273,20 +274,21 @@ function Traits({ traits, resolucion, garou }: { traits: Record<string, number>;
 
 function ImageCard({ id }: { id: Id }) {
   const { state, mediaUrl, mode, dispatch } = useApp()
-  const image = state.campaign.media[id]
+  const image = imageOf(state.campaign, id)
+  const own = id in state.campaign.media
   if (!image) return <p className="hint">{es.missing}</p>
   return (
     <figure className="image-card">
       {isVideo(image) ? <video src={mediaUrl(id)} controls /> : <img src={mediaUrl(id)} alt={image.title} />}
       <figcaption>
-        {mode === 'plan' ? (
+        {mode === 'plan' && own ? (
           <TextField
             heading required label={es.plan.name} value={image.title}
             onChange={(title) => dispatch({ type: 'media/change', media: id, patch: { title }, typing: true })}
           />
         ) : <h1>{image.title}</h1>}
         <ToTv image={id} withText />
-        {mode === 'plan' && (
+        {mode === 'plan' && own && (
           <Tags ids={[id]} />
         )}
       </figcaption>

@@ -7,5 +7,3 @@ enemies:
     visibility: nameless
   - npc: geoffroy-de-paris-lingvenis
     visibility: nameless
-  - npc: elemental-de-tierra
-    reinforcement: true

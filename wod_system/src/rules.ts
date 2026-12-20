@@ -1,5 +1,5 @@
 import type { HealthLevel, Wound } from './health'
-import type { Form, Power, PowerCost, Weapon, WeaponKind } from './model'
+import type { Form, Power, PowerCost, Summon, Weapon, WeaponKind } from './model'
 import { fold } from './names'
 import type { CostTable } from './xp'
 
@@ -44,13 +44,15 @@ export interface Rules {
   }
   traitMaximumByGeneration: Record<number, number>
   bloodByGeneration: Record<number, number>
-  /** Most blood spent in one turn, on everything together. */
+  /** Most blood spent in one turn, on everything together. Also most points that blood adds to attributes in a fight. */
   bloodPerTurnByGeneration: Record<number, number>
   willpowerMaximum: number
   /** Trait to the discipline that adds to every pool with it. */
   boosts: Record<string, string>
   /** What each level of Fe Verdadera gives. */
   faith: DisciplinePower[]
+  /** What powers can summon, by id. */
+  summons: Record<string, Summon>
   /** What every garou can change into. */
   garouForms: GarouForms
   /** How the sheet of a garou differs from the usual one. */

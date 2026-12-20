@@ -13,6 +13,7 @@ traits:
   Resistencia: 6
   Carisma: 6
   Apariencia: 4
+  Percepción: 3
   Inteligencia: 4
   Astucia: 5
   Atletismo: 4

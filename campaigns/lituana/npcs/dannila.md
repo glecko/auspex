@@ -38,7 +38,6 @@ hiddenCombatPowers:
   - Sentidos Agudizados
   - Toque del Espíritu
   - Vuelo del alma
-companions: [elemental-de-tierra]
 ---
 
 - Erudita de la Taumaturgia, es en base a sus descubrimientos que se está realizando el ritual (Sellisternium). Pasa la mayor parte de las noches experimentando en lugares sagrados.

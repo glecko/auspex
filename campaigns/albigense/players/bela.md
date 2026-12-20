@@ -45,6 +45,7 @@ weapons:
     kind: thrown
     bonus: 1
     penetration: 1
+hiddenCombatPowers: [Condicionamiento, Mente Olvidadiza, Subyugación]
 ---
 
 [Trasfondo](page:trasfondo-de-bela) · [Carta a su sire](page:carta-de-bela-a-su-sire)

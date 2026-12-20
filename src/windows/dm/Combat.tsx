@@ -8,10 +8,11 @@ import { garouShapes, lostTheWolf, SHIFT_AT_ONCE, shiftOf, wakeDifficulty } from
 import { leastSevere } from '../../../wod_system/src/health'
 import { rules } from '../../../wod_system/src/rules'
 import { linksFrom } from '../../core/markdown'
+import { sameCall } from '../../core/summons'
 import { es } from '../../ui/strings'
 import { useApp } from './app'
 import { Icon, type IconName } from './Icon'
-import { NpcPicker } from './People'
+import { NpcPicker, summonOffers, type Offer } from './People'
 import { PowerActionLabel, PowerName } from './PowerReference'
 import { Powers, costLabel } from './Powers'
 import { Vitals } from './Vitals'
@@ -85,17 +86,22 @@ function Prepared() {
   )
 }
 
-/** Planned reinforcements first, then the remaining NPCs. */
+/** Planned reinforcements first, then what those who fight can summon, and then the remaining NPCs. */
 function Recruit({ autoFocus }: { autoFocus?: boolean }) {
   const { state, dispatch } = useApp()
   const { combat } = state.live
-  const planned = state.campaign.fights[combat?.fight ?? '']?.enemies.filter((e) => e.reinforcement).map((e) => e.npc) ?? []
   const fighting = Object.values(combat?.combatants ?? {})
+  const planned = state.campaign.fights[combat?.fight ?? '']?.enemies.filter((e) => e.reinforcement) ?? []
+  const reinforcements = planned
+    .filter((e, i) => planned.findIndex((other) => other.npc === e.npc && sameCall(other, e)) === i)
+    .map(({ npc, by, boost }): Offer => ({ npc, called: { by, boost }, note: es.combat.reinforcement }))
+  const participants = combat ? fighting.map((c) => c.ref) : state.campaign.players.map((p) => p.id)
   return (
     <NpcPicker
       {...(!combat && { title: es.combat.improvise, hint: es.combat.improviseHint })} autoFocus={autoFocus}
-      first={{ ids: planned, note: es.combat.reinforcement }} count={(npc) => fighting.filter((c) => !c.player && c.ref === npc).length}
-      onAdd={(npc) => dispatch({ type: 'combat/add', npc })}
+      first={[...reinforcements, ...summonOffers(state, participants)]}
+      taken={fighting.filter((c) => !c.player).map(({ ref, by, boost }) => ({ npc: ref, by, boost }))}
+      onAdd={(npc, called) => dispatch({ type: 'combat/add', npc, called })}
     />
   )
 }
@@ -417,8 +423,9 @@ function AddCondition({ who }: { who: Combatant }) {
 function Fighter({ who, combat, label }: { who: Combatant; combat: Combat; label: string }) {
   const { state, dispatch, look, openSheet, thumbUrl } = useApp()
   const actor = getActor(state, who.id)!
-  const npc = who.player ? undefined : state.campaign.npcs[who.ref]
-  const powers = powersOf(actor.stats).filter(({ name }) => !npc?.hiddenCombatPowers?.includes(name))
+  const { players, npcs } = state.campaign
+  const hidden = (who.player ? players.find((p) => p.id === who.ref) : npcs[who.ref])?.hiddenCombatPowers
+  const powers = powersOf(actor.stats).filter(({ name }) => !hidden?.includes(name))
   const acting = combat.order.find((t) => t.id === combat.current)
   const turn = acting?.combatant === who.id ? acting : combat.order.find((t) => t.combatant === who.id)
   const at = combat.order.findIndex((t) => t.id === turn?.id)
@@ -427,7 +434,7 @@ function Fighter({ who, combat, label }: { who: Combatant; combat: Combat; label
       <header>
         <span className="face">{actor.portrait && <img src={thumbUrl(actor.portrait)} alt="" />}</span>
         <div>
-          <small>{label}</small>
+          <small>{[label, who.boost && es.combat.boosted(who.boost)].filter(Boolean).join(' · ')}</small>
           <h2>
             <a data-mark role="link" tabIndex={0} onClick={() => (who.player ? openSheet(who.ref) : look({ type: 'npc', id: who.ref }))}>
               {who.name}

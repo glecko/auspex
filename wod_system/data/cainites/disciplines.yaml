@@ -21,14 +21,27 @@
 #                does nothing for their own side: controlled, paralysed or running away).
 #                bySuccesses: { lostTurns: [0, 1, 2] } gives them for 1 success, for 2, and for 3 or more.
 #                multipliers: of the wounds, the lost dice and the lost turns, for a cainita, mortal, garou or otro. Rounded down. 99 kills, or
-#                leaves no dice.
+#                leaves no dice. Also of the successes that breaksAt counts. faithful is for a mortal with Fe Verdadera.
+#                breaksAt: a trait of the victim, such as FDV. The successes of every use are gathered over the whole fight, and
+#                on reaching it the victim is gone for good.
 #                turns: that the lost dice last. 99 is the whole fight. Those of perSuccess are added to them.
 #                max: successes beyond this one add nothing.
 #                soak: difficulty of absorbing the wounds, or none if nothing absorbs them. Without it, as usual.
+#                fire: true if it burns, so that Fortaleza gives no automatic successes against it.
 #                resist: { traits, difficulty } of the roll of the victim. Any success avoids it all, unless it has roll: opposed
-#                (each takes one from those of the power) or roll: eachTurn (rolled every lost turn, and one success ends it).
+#                (each takes one from those of the power), roll: gathered (each takes one from all those that breaksAt counts,
+#                as many times as the victim wants to pay for) or roll: eachTurn (rolled every lost turn, and one success ends it).
 #                In its difficulty, the traits are those of whoever uses the power. cost is what it costs the victim.
 #                amount and soak can be a list, with one number for each score of the discipline.
+#                summon: instead of all that, the creature it brings to fight: the name of a file of the summons folder. A single one comes,
+#                unless perSuccess says how many for each success. paidEach: true if the blood of the power is paid for each success used,
+#                and not to roll.
+#                most: how many there can be at once. points: attribute points that it gets for each success.
+#                boost: { blood, score }: with that blood more, one of them gets as many attribute points as this score of whoever summons it.
+#                Or { blood, points }, which can be paid over and over.
+#                lasts: [1, 5] are the turns it stays with 1 success and with 2. With more, the whole fight.
+#                control: { traits, difficulty, needs }: a second roll to command it, harder by the successes of the first one. With fewer
+#                successes than needs, it does not fight.
 #   form:        a separate form action: name, bonus (add), set (replace), optional powers and returnCost.
 #                brawlDamage adds dice to damage rolled with Pelea. hideDetails shows only the form name.
 #                An NPC form with the same name can supply its portrait and override bonuses or powers.
@@ -161,6 +174,8 @@ Animalismo:
     level: 2
     traits: [Carisma, Supervivencia]
     difficulty: 6
+    # They come at once, although the book makes them take a turn.
+    combat: { summon: { creature: lobo-gris, perSuccess: 1 } }
     effect: 1 éxito = 1 animal nativo. Tardan 1 turno; restando 1 éxito llegan al instante
   - name: Canción de serenidad
     action: main
@@ -814,7 +829,7 @@ Creatio Ignis:
     difficulty: nivel de la senda + 3
     cost: { blood: 1 }
     action: main
-    combat: { onSuccess: { wounds: a, amount: [1, 1, 2, 2, 3] }, soak: [3, 4, 5, 7, 9] }
+    combat: { onSuccess: { wounds: a, amount: [1, 1, 2, 2, 3] }, soak: [3, 4, 5, 7, 9], fire: true }
     effect: "10m de rango por éxito. {Creatio Ignis: 1, 1, 2, 2, 3} agravados por turno, que se absorben a D{Creatio Ignis: 3, 4, 5, 7, 9}"
 
 Iter Pernix:
@@ -877,7 +892,7 @@ Daimonion:
     cost: { blood: 1 }
     action: main
     damage: { type: a, bonus: 1 }
-    effect: Puede gastar más sangre. Agravado = sangre gastada + impactos. Rötschreck D8
+    effect: Puede gastar más sangre. Damage roll (A) = sangre gastada + impactos. Rötschreck D8
   - name: Psicomaquia
     action: main
     bookText: |-
@@ -907,7 +922,7 @@ Daimonion:
     level: 5
     traits: [Inteligencia, Ocultismo]
     difficulty: FDV
-    effect: Reparte los éxitos entre duración y efecto. Duración 0 = 1 noche
+    effect: Reparte los éxitos entre duración y efecto (ver tabla). Duración 0 = 1 noche
   - name: Cebo Diabolik
     traits: [Manipulación, Empatía]
     difficulty: Fuerza de Voluntad
@@ -968,6 +983,8 @@ Daimonion:
     chosen: true
     cost: { blood: 1, resolucion: 1 }
     action: main
+    # The points that more blood adds are left out.
+    combat: { summon: { creature: servidor-demoniaco, most: 1 } }
     effect: Invoca un servidor demoníaco. Puede invertir más Sangre
   - name: Traer la Plaga
     bookText: |-
@@ -1157,6 +1174,7 @@ Dementación:
     cost: { blood: 1 }
     action: main
     effect: "Humanos: 1 éxito = loco para siempre. Cainitas: al acumular éxitos como su FDV; con resolución tiran FDV D7 para restar"
+    combat: { breaksAt: FDV, multipliers: { mortal: 99, faithful: 1 }, resist: { traits: [FDV], difficulty: 7, roll: gathered, cost: { resolucion: 1 } } }
     customRules: |-
       Si a lo largo de una escena (varias tiradas) se acumulan tantos éxitos como Fuerza de Voluntad permanente tiene la víctima, se rompe su psique. La víctima queda totalmente loca para siempre. Un cainita afectado por Mudar la Máscara puede gastar un punto de resolución para tirar FDV a D7: cada éxito resta un éxito de Mudar la Máscara. A un humano (sin Fe Verdadera) se le rompe la psique con 1 solo éxito.
 
@@ -2031,6 +2049,7 @@ Necromancia (Osario):
     difficulty: 7
     cost: { blood: 1 }
     action: main
+    combat: { summon: { creature: sirviente-homuncular } }
     effect: Anima a un pequeño grotesco sirviente de un pedazo de cadaver
   - name: Sello de Abamixtra
     bookText: |-
@@ -2044,6 +2063,7 @@ Necromancia (Osario):
     difficulty: 7
     cost: { blood: 1 }
     action: main
+    combat: { summon: { creature: cadaver-alzado, perSuccess: 1 } }
     effect: 1 éxito = 1 cadáver que se levanta
   - name: Hordas tambaleantes
     bookText: |-
@@ -2055,7 +2075,8 @@ Necromancia (Osario):
     difficulty: 8
     cost: { blood: 1 }
     action: main
-    effect: 1 éxito = 2 cadáveres, 1 sangre por cada 2. Sus rasgos, la mitad de la Necromancia. 1 sangre más por cadáver = 3 puntos en Físicos
+    combat: { summon: { creature: cadaver-alzado, perSuccess: 2, paidEach: true, boost: { blood: 1, score: Necromancia (Osario) } } }
+    effect: "1 éxito = 2 cadáveres, 1 sangre por cada 2. Físicos: {Necromancia (Osario): 1, 1, 2, 2, 3, 3, 4, 4, 5}. 1 sangre más por cadáver = {Necromancia (Osario)} puntos en Físicos"
   - name: Exorcismo Siniestro
     bookText: |-
       Con no más que una palabra y un gesto enérgico, un necromante puede exorcizar el alma de un mortal de su propio cuerpo, convirtiéndolo de forma efectiva en un fantasma mientras dure el Poder. Su único vínculo con el mundo mortal es su cuerpo comatoso, lo que le pone a merced del necromante que lo exilió.
@@ -2678,7 +2699,8 @@ Obtenebración:
     level: 3
     traits: [Manipulación, Ocultismo]
     difficulty: 7
-    effect: Cada éxito crea un tentáculo de 2 m desde una sombra; se puede reforzar con Sangre
+    combat: { summon: { creature: brazo-de-ahriman, perSuccess: 1, boost: { blood: 1, points: 1 } } }
+    effect: Cada éxito crea un tentáculo de 2 m desde una sombra. 1 sangre = +1 a la Fuerza o la Destreza de uno
   - name: Sombras Nocturnas
     action: main
     bookText: |-
@@ -3124,6 +3146,8 @@ Potestas Elementorum:
     difficulty: 8
     cost: { blood: 1 }
     action: main
+    # Fighting puts it in danger, and only with 5 successes does it any task that does.
+    combat: { summon: { creature: elemental-de-tierra, points: 1, control: { traits: [Manipulación, Ocultismo], difficulty: 4, needs: 5 } } }
     effect: Invoca cerca de una fuente del elemento. Para controlarlo tira Manipulación + Ocultismo a D4 + éxitos de invocación
 
 Potestas Exsecrabilis:
@@ -4165,7 +4189,8 @@ Spiritus:
     difficulty: 7
     cost: { blood: 1 }
     action: main
-    effect: Invoca un espíritu animal. 1 éxito = 1 turno
+    combat: { summon: { creature: espiritu-de-lobo, lasts: [1, 5] } }
+    effect: Invoca un espíritu animal. 1 éxito = 1 turno, 2 = 5 turnos, 3 = 1 hora
   - name: Aspecto de la Bestia
     bookText: |-
       El vampiro atrae una parte de un espíritu animal hasta sí mismo, ganado su fuerza física o sus poderes especiales.

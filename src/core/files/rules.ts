@@ -17,9 +17,10 @@ function houseRules(document: string, groups: { title: string; powers: Pick<Disc
   return sections.length === 0 ? document : [document.trimEnd(), `## ${es.ruleDocument.powers}`, ...sections].join('\n\n') + '\n'
 }
 
-export function readAppRules(text: (file: RuleFile | 'house-rules.md') => string): AppRules {
+/** `summons`: the files there are in that folder, with their images. */
+export function readAppRules(text: (file: RuleFile | 'house-rules.md') => string, summons: readonly string[]): AppRules {
   const fields = ruleFieldsFromYaml(text)
-  const system = readRules(fields)
+  const system = readRules(fields, summons)
   const { spellings, shortcuts } = readRuleFile('traits.yaml', fields, (r) => {
     const also = r.inside('alsoWritten')
     const shortcuts = r.inside('shortcuts')

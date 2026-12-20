@@ -1,0 +1,52 @@
+# The template of the book with the sin of Ira, which is the one that fights. The other sins are in the text of the power.
+name: Servidor demoníaco
+traits:
+  Fuerza: 4
+  Destreza: 3
+  Resistencia: 4
+  Carisma: 1
+  Manipulación: 2
+  Apariencia: 1
+  Percepción: 3
+  Inteligencia: 3
+  Astucia: 3
+  Alerta: 5
+  Atletismo: 4
+  Intimidación: 4
+  Pelea: 4
+  Subterfugio: 3
+  Armas C.C.: 4
+  Trato con Animales: 3
+  Ocultismo: 3
+  Animalismo: 1
+  Celeridad: 1
+  Daimonion: 3
+  Fortaleza: 5
+  Ofuscación: 2
+  Potencia: 6
+  Vuelo: 2
+  Instinto: 3
+  Coraje: 4
+  Fuerza de Voluntad: 6
+resolucion: 6
+track:
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Magullado: 0 }
+  - { Lastimado: -1 }
+  - { Malherido: -3 }
+  - { Tullido: -5 }
+  - Incapacitado: null
+weapons:
+  - name: Armas naturales
+    kind: brawl
+    bonus: 1
+    type: a
+notes: |-
+  Lo invoca [Servidor Demoníaco](power:servidor-demoniaco). Es el de la Ira.
+
+  - Activa sus poderes con Fuerza de Voluntad en vez de Sangre. Con 1 punto recupera un nivel contundente o letal.
+  - Se vuelve insustancial con un turno de concentración.
+  - La Fe Verdadera es el doble de potente contra él.

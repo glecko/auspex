@@ -50,7 +50,6 @@ hiddenCombatPowers:
   - Sentidos Agudizados
   - Toque del Espíritu
   - Vuelo del alma
-companions: [cadaver-alzado]
 ---
 
 - Princesa Capadocia de Toulouse, vampiresa de 7a generación. Aliada a la causa cátara.

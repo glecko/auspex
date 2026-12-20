@@ -42,6 +42,7 @@ weapons:
     kind: melee
   - name: Arco corto
     kind: distance
+hiddenCombatPowers: [Ayuda de los Espíritus]
 forms:
   - name: Bestia Salvaje
     portrait: img-bestia-salvaje

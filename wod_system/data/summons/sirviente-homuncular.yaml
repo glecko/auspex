@@ -1,0 +1,17 @@
+# The book gives its health levels and physical attributes. Its Pelea, its bite and the penalty are those of the campaign.
+name: Sirviente homuncular
+traits:
+  Fuerza: 2
+  Destreza: 2
+  Resistencia: 2
+  Pelea: 2
+resolucion: 0
+track:
+  - { Herido: -2 }
+  - Muerto: null
+weapons:
+  - name: Morder
+    kind: brawl
+    type: l
+notes: |-
+  Lo anima [Despertar al Sirviente Homuncular](power:despertar-al-sirviente-homuncular), una noche por éxito. Deja de moverse a más de 100 m de su amo.

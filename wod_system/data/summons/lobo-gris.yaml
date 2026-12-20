@@ -1,0 +1,24 @@
+name: Lobo gris
+traits:
+  Fuerza: 2
+  Destreza: 3
+  Resistencia: 1
+  Astucia: 2
+  Alerta: 2
+  Atletismo: 2
+  Pelea: 2
+  Sigilo: 2
+  Fuerza de Voluntad: 1
+resolucion: 0
+track:
+  - { Malherido: -1 }
+  - { Lesionado: -3 }
+  - { Tullido: -5 }
+  - Incapacitado: null
+weapons:
+  - name: Mordisco
+    kind: brawl
+    bonus: 1
+    type: l
+notes: |-
+  Acude con [Llamar a lo salvaje](power:llamar-a-lo-salvaje), uno por éxito.
