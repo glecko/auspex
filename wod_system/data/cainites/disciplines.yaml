@@ -3262,7 +3262,7 @@ Potestas Motus:
     effect: Mueve 0,5 / 10 / 100 / 250 / 500 kg según el nivel. A partir del 3 puede levitar o hacer levitar
 
 Potestas Tempestarum:
-  - name: Alterar el clima
+  - name: Niebla o brisa ligera
     bookText: |-
       **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
 
@@ -3285,10 +3285,145 @@ Potestas Tempestarum:
       | ••••• | Tormenta eléctrica (tira Percepción + Ocultismo para golpear a un objetivo con un rayo de 10 dados de daño letal). |
     level: 1
     traits: [Fuerza de Voluntad]
-    difficulty: nivel de la senda + 3 y condiciones locales
+    difficulty: 4
     cost: { blood: 1 }
     action: main
-    effect: Niebla o brisa / precipitación / viento fuerte / tormenta / tormenta eléctrica según el nivel. Dura una escena por éxito (págs. 298–299)
+    effect: +1D tiradas Percepción, alcance de las armas se divide a la mitad
+  - name: Lluvia o nieve
+    bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
+      El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
+
+      **Sistema:** El número de éxitos determina cuán rápido puede conjurarse el fenómeno deseado a partir de condiciones neutrales: con un éxito sería un cambio gradual a lo largo del día siguiente y cinco un cambio instantáneo. Los cambios menores o que podrían desarrollarse a partir de las condiciones existentes (como dirigir rayos en una tormenta eléctrica en curso) permiten reducir la dificultad de la tirada en 1 o 2 a discreción del Narrador, mientras que las tiradas para provocar cambios completamente antinaturales (un chaparrón en un desierto reseco) deberían incrementar su dificultad en 1 o 2.
+
+      Las tiradas para usar Potestas Tempestarum en interiores siempre aumentan su dificultad en 2. Lluvia, nieve, tormentas y tormentas eléctricas sólo pueden conjurarse en exteriores, pero niebla, viento y cambios de temperatura pueden conjurarse en cualquier parte.
+
+      Los cambios de tiempo duran una escena por éxito antes de revertir a su estado previo.
+
+      **Fracasos:** Fracasar en un intento para influir sobre el tiempo causa una reacción negativa por parte de los espíritus elementales locales. Los vientos se arremolinan en torno al conjurador, elevando la dificultad de las tiradas de Percepción y de los ataques a distancia en 2 durante el resto de la escena a menos que se gaste un punto de Fuerza de Voluntad para compeler a los espiritus a transigir. Los rayos conjurados tienen inmediatamente por objetivo al taumaturgo.
+
+      | Nivel | Fenómeno |
+      | --- | --- |
+      | • | Niebla o brisa ligera (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance de las armas se divide a la mitad), cambios de temperatura menores. |
+      | •• | Lluvia o nieve (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance a las armas se divide a la mitad). |
+      | ••• | Viento fuerte (+1 de dificultad a los ataques a distancia, el alcance a las armas se divide a la mitad, es necesaria una tirada de Destreza a dificultad 6 cada turno para mantenerse de pie), cambios de temperatura moderados. |
+      | •••• | Tormenta (combina los efectos de lluvia y viento fuerte). |
+      | ••••• | Tormenta eléctrica (tira Percepción + Ocultismo para golpear a un objetivo con un rayo de 10 dados de daño letal). |
+    level: 2
+    traits: [Fuerza de Voluntad]
+    difficulty: 5
+    cost: { blood: 1 }
+    action: main
+    effect: +1D tiradas Percepción, alcance de las armas se divide a la mitad
+  - name: Viento fuerte
+    bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
+      El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
+
+      **Sistema:** El número de éxitos determina cuán rápido puede conjurarse el fenómeno deseado a partir de condiciones neutrales: con un éxito sería un cambio gradual a lo largo del día siguiente y cinco un cambio instantáneo. Los cambios menores o que podrían desarrollarse a partir de las condiciones existentes (como dirigir rayos en una tormenta eléctrica en curso) permiten reducir la dificultad de la tirada en 1 o 2 a discreción del Narrador, mientras que las tiradas para provocar cambios completamente antinaturales (un chaparrón en un desierto reseco) deberían incrementar su dificultad en 1 o 2.
+
+      Las tiradas para usar Potestas Tempestarum en interiores siempre aumentan su dificultad en 2. Lluvia, nieve, tormentas y tormentas eléctricas sólo pueden conjurarse en exteriores, pero niebla, viento y cambios de temperatura pueden conjurarse en cualquier parte.
+
+      Los cambios de tiempo duran una escena por éxito antes de revertir a su estado previo.
+
+      **Fracasos:** Fracasar en un intento para influir sobre el tiempo causa una reacción negativa por parte de los espíritus elementales locales. Los vientos se arremolinan en torno al conjurador, elevando la dificultad de las tiradas de Percepción y de los ataques a distancia en 2 durante el resto de la escena a menos que se gaste un punto de Fuerza de Voluntad para compeler a los espiritus a transigir. Los rayos conjurados tienen inmediatamente por objetivo al taumaturgo.
+
+      | Nivel | Fenómeno |
+      | --- | --- |
+      | • | Niebla o brisa ligera (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance de las armas se divide a la mitad), cambios de temperatura menores. |
+      | •• | Lluvia o nieve (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance a las armas se divide a la mitad). |
+      | ••• | Viento fuerte (+1 de dificultad a los ataques a distancia, el alcance a las armas se divide a la mitad, es necesaria una tirada de Destreza a dificultad 6 cada turno para mantenerse de pie), cambios de temperatura moderados. |
+      | •••• | Tormenta (combina los efectos de lluvia y viento fuerte). |
+      | ••••• | Tormenta eléctrica (tira Percepción + Ocultismo para golpear a un objetivo con un rayo de 10 dados de daño letal). |
+    level: 3
+    traits: [Fuerza de Voluntad]
+    difficulty: 6
+    cost: { blood: 1 }
+    action: main
+    effect: +1D ataques a distancia, alcance de las armas se divide a la mitad, hay que tirar Destreza D6 cada turno para mantenerse de pie
+  - name: Tormenta
+    bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
+      El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
+
+      **Sistema:** El número de éxitos determina cuán rápido puede conjurarse el fenómeno deseado a partir de condiciones neutrales: con un éxito sería un cambio gradual a lo largo del día siguiente y cinco un cambio instantáneo. Los cambios menores o que podrían desarrollarse a partir de las condiciones existentes (como dirigir rayos en una tormenta eléctrica en curso) permiten reducir la dificultad de la tirada en 1 o 2 a discreción del Narrador, mientras que las tiradas para provocar cambios completamente antinaturales (un chaparrón en un desierto reseco) deberían incrementar su dificultad en 1 o 2.
+
+      Las tiradas para usar Potestas Tempestarum en interiores siempre aumentan su dificultad en 2. Lluvia, nieve, tormentas y tormentas eléctricas sólo pueden conjurarse en exteriores, pero niebla, viento y cambios de temperatura pueden conjurarse en cualquier parte.
+
+      Los cambios de tiempo duran una escena por éxito antes de revertir a su estado previo.
+
+      **Fracasos:** Fracasar en un intento para influir sobre el tiempo causa una reacción negativa por parte de los espíritus elementales locales. Los vientos se arremolinan en torno al conjurador, elevando la dificultad de las tiradas de Percepción y de los ataques a distancia en 2 durante el resto de la escena a menos que se gaste un punto de Fuerza de Voluntad para compeler a los espiritus a transigir. Los rayos conjurados tienen inmediatamente por objetivo al taumaturgo.
+
+      | Nivel | Fenómeno |
+      | --- | --- |
+      | • | Niebla o brisa ligera (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance de las armas se divide a la mitad), cambios de temperatura menores. |
+      | •• | Lluvia o nieve (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance a las armas se divide a la mitad). |
+      | ••• | Viento fuerte (+1 de dificultad a los ataques a distancia, el alcance a las armas se divide a la mitad, es necesaria una tirada de Destreza a dificultad 6 cada turno para mantenerse de pie), cambios de temperatura moderados. |
+      | •••• | Tormenta (combina los efectos de lluvia y viento fuerte). |
+      | ••••• | Tormenta eléctrica (tira Percepción + Ocultismo para golpear a un objetivo con un rayo de 10 dados de daño letal). |
+    level: 4
+    traits: [Fuerza de Voluntad]
+    difficulty: 7
+    cost: { blood: 1 }
+    action: main
+    effect: +1D ataques a distancia, +1D tiradas Percepción, alcance de las armas se divide a la mitad, hay que tirar Destreza D6 cada turno para mantenerse de pie
+  - name: Tormenta eléctrica
+    bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
+      El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
+
+      **Sistema:** El número de éxitos determina cuán rápido puede conjurarse el fenómeno deseado a partir de condiciones neutrales: con un éxito sería un cambio gradual a lo largo del día siguiente y cinco un cambio instantáneo. Los cambios menores o que podrían desarrollarse a partir de las condiciones existentes (como dirigir rayos en una tormenta eléctrica en curso) permiten reducir la dificultad de la tirada en 1 o 2 a discreción del Narrador, mientras que las tiradas para provocar cambios completamente antinaturales (un chaparrón en un desierto reseco) deberían incrementar su dificultad en 1 o 2.
+
+      Las tiradas para usar Potestas Tempestarum en interiores siempre aumentan su dificultad en 2. Lluvia, nieve, tormentas y tormentas eléctricas sólo pueden conjurarse en exteriores, pero niebla, viento y cambios de temperatura pueden conjurarse en cualquier parte.
+
+      Los cambios de tiempo duran una escena por éxito antes de revertir a su estado previo.
+
+      **Fracasos:** Fracasar en un intento para influir sobre el tiempo causa una reacción negativa por parte de los espíritus elementales locales. Los vientos se arremolinan en torno al conjurador, elevando la dificultad de las tiradas de Percepción y de los ataques a distancia en 2 durante el resto de la escena a menos que se gaste un punto de Fuerza de Voluntad para compeler a los espiritus a transigir. Los rayos conjurados tienen inmediatamente por objetivo al taumaturgo.
+
+      | Nivel | Fenómeno |
+      | --- | --- |
+      | • | Niebla o brisa ligera (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance de las armas se divide a la mitad), cambios de temperatura menores. |
+      | •• | Lluvia o nieve (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance a las armas se divide a la mitad). |
+      | ••• | Viento fuerte (+1 de dificultad a los ataques a distancia, el alcance a las armas se divide a la mitad, es necesaria una tirada de Destreza a dificultad 6 cada turno para mantenerse de pie), cambios de temperatura moderados. |
+      | •••• | Tormenta (combina los efectos de lluvia y viento fuerte). |
+      | ••••• | Tormenta eléctrica (tira Percepción + Ocultismo para golpear a un objetivo con un rayo de 10 dados de daño letal). |
+    level: 5
+    traits: [Fuerza de Voluntad]
+    difficulty: 8
+    cost: { blood: 1 }
+    action: main
+    effect: +1D ataques a distancia, +1D tiradas Percepción, alcance de las armas se divide a la mitad, hay que tirar Destreza D6 cada turno para mantenerse de pie
+  - name: Lanzar un rayo
+    bookText: |-
+      **Sistema Taumaturgia**: A menos que se especifique lo contrario, todos los Poderes de las Sendas taumatúrgicas siguen el mismo sistema. Para activar Poderes de Senda gasta un punto de Sangre y tira Fuerza de Voluntad contra una dificultad igual al nivel del Poder +3.
+
+      El Poder de influir sobre el tiempo es una de las más viejas técnicas mágicas comunes entre los Tremere.
+
+      **Sistema:** El número de éxitos determina cuán rápido puede conjurarse el fenómeno deseado a partir de condiciones neutrales: con un éxito sería un cambio gradual a lo largo del día siguiente y cinco un cambio instantáneo. Los cambios menores o que podrían desarrollarse a partir de las condiciones existentes (como dirigir rayos en una tormenta eléctrica en curso) permiten reducir la dificultad de la tirada en 1 o 2 a discreción del Narrador, mientras que las tiradas para provocar cambios completamente antinaturales (un chaparrón en un desierto reseco) deberían incrementar su dificultad en 1 o 2.
+
+      Las tiradas para usar Potestas Tempestarum en interiores siempre aumentan su dificultad en 2. Lluvia, nieve, tormentas y tormentas eléctricas sólo pueden conjurarse en exteriores, pero niebla, viento y cambios de temperatura pueden conjurarse en cualquier parte.
+
+      Los cambios de tiempo duran una escena por éxito antes de revertir a su estado previo.
+
+      **Fracasos:** Fracasar en un intento para influir sobre el tiempo causa una reacción negativa por parte de los espíritus elementales locales. Los vientos se arremolinan en torno al conjurador, elevando la dificultad de las tiradas de Percepción y de los ataques a distancia en 2 durante el resto de la escena a menos que se gaste un punto de Fuerza de Voluntad para compeler a los espiritus a transigir. Los rayos conjurados tienen inmediatamente por objetivo al taumaturgo.
+
+      | Nivel | Fenómeno |
+      | --- | --- |
+      | • | Niebla o brisa ligera (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance de las armas se divide a la mitad), cambios de temperatura menores. |
+      | •• | Lluvia o nieve (+1 de dificultad para las tiradas de Percepción adecuadas, el alcance a las armas se divide a la mitad). |
+      | ••• | Viento fuerte (+1 de dificultad a los ataques a distancia, el alcance a las armas se divide a la mitad, es necesaria una tirada de Destreza a dificultad 6 cada turno para mantenerse de pie), cambios de temperatura moderados. |
+      | •••• | Tormenta (combina los efectos de lluvia y viento fuerte). |
+      | ••••• | Tormenta eléctrica (tira Percepción + Ocultismo para golpear a un objetivo con un rayo de 10 dados de daño letal). |
+    level: 5
+    traits: [Percepción, Ocultismo]
+    difficulty: 6
+    damage: { type: l, bonus: 10 }
+    action: main
+    effect: Solo puede usarse tras activar una Tormenta eléctrica.
 
 Potestas Vitae:
   - name: Sabor de la sangre
