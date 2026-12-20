@@ -60,6 +60,14 @@ export interface Table {
   threats: readonly Threat[]
   /** Everybody goes for the same victim, instead of one for each. */
   together: boolean
+  focus?: Focus
+}
+
+/** A side that goes for some of its enemies before any other, all at once, for as long as any of them is up. */
+export interface Focus {
+  ours: boolean
+  /** Of the enemies. Those who share it are one choice: nobody could tell them apart. */
+  name: string
 }
 
 const isUp = (f: Fighter) => !f.condition.out
@@ -75,7 +83,10 @@ function leftTo(who: Fighter, victim: Fighter): number {
 }
 
 /** The one to attack: high threat and low health first. Those who have fallen are left for when no enemy is up. */
-export function victimOf(who: Fighter, { fighters, threats, together }: Table, isDead: (f: Fighter) => boolean): Fighter | undefined {
+export function victimOf(who: Fighter, { fighters, threats, together, focus }: Table, isDead: (f: Fighter) => boolean): Fighter | undefined {
+  const first = focus?.ours === who.sheet.ours ? focus.name : undefined
+  const isFirst = (f: Fighter) => f.sheet.name === first && areEnemies(who, f) && isUp(f)
+  const focused = first !== undefined && fighters.some(isFirst)
   let anyUp = false
   const crowds = new Array<number>(fighters.length).fill(0)
   for (const f of fighters) {
@@ -87,8 +98,8 @@ export function victimOf(who: Fighter, { fighters, threats, together }: Table, i
   let bestCrowd = 0
   let bestScore = 0
   for (const victim of fighters) {
-    if (!areEnemies(who, victim) || (anyUp ? !isUp(victim) : isDead(victim))) continue
-    const crowd = together ? 0 : crowds[victim.place]!
+    if (!areEnemies(who, victim) || (anyUp ? !isUp(victim) : isDead(victim)) || (focused && !isFirst(victim))) continue
+    const crowd = together || focused ? 0 : crowds[victim.place]!
     const score = (threats[victim.sheet.index]!.whole + 0.1) / Math.max(1, leftTo(who, victim))
     if (!best || crowd < bestCrowd || (crowd === bestCrowd && score > bestScore)) {
       best = victim

@@ -4394,6 +4394,37 @@ button.add-by-name:hover {
   font-size: 1.7rem;
 }
 
+.simulation-first,
+.simulation-first dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.simulation-first dl {
+  line-height: 1.25;
+}
+
+.simulation-first {
+  margin-top: 0.4rem;
+}
+
+.simulation-first dt {
+  font-size: 0.92rem;
+}
+
+.simulation-first dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.7rem;
+  align-items: baseline;
+}
+
+.simulation-first b {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--bright);
+}
+
 .simulation-notes {
   display: grid;
   gap: 0.25rem;

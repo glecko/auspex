@@ -10,7 +10,7 @@ import { d10, expectedAbsorbed, expectedFrom, netChances, netRoll, seeded, type 
 import { rules } from './rules'
 import {
   IGNORED_TURNS, WORTH, bestMain, blowOf, callOf, callWorths, commandOf, difficultyOf, guardOf, harmOf, noPlan, planOf, resistDice, rollDice, shiftDice, soakDice, spellWorths,
-  spendingOn, standOf, strainOf, threatOf, victimOf, weightOf, worthBracing, worthIgnoring, type Field, type Plan, type Stand, type Table,
+  spendingOn, standOf, strainOf, threatOf, victimOf, weightOf, worthBracing, worthIgnoring, type Field, type Focus, type Plan, type Stand, type Table,
   type Threat,
 } from './tactics'
 import { traitKind } from './traits'
@@ -25,6 +25,16 @@ export interface Report {
   fallen: number[]
   /** Chance that everybody on the side of the players is gone for good. */
   allDead: number
+  /** Whom each side should go for first. Only the sides that have a choice. */
+  first: { ours: boolean; advice?: Advice }[]
+}
+
+/** Found by fighting it with a whole side going for each of its enemies before any other. */
+export interface Advice {
+  /** Several when they are as good as each other, and none when it makes no difference at all. */
+  names: string[]
+  /** Chance that the side of the players wins that way. */
+  wins: number
 }
 
 /** What a simulation leaves out, by name. */
@@ -42,6 +52,8 @@ export interface Omissions {
 export interface Simulation {
   /** Fights this many more. */
   run(fights: number): void
+  /** Fights once more to find whom to go for first, and then how well that goes. False once both are known. */
+  seek(): boolean
   report(): Report
   omissions: Omissions
 }
@@ -49,6 +61,14 @@ export interface Simulation {
 const SEED = 1230
 /** A fight that lasts longer than this has no winner. */
 export const MOST_ROUNDS = 60
+
+/** Fights between one look and the next at which enemies are clearly not the ones to go for first, and those that settle it. */
+const ROUND = 250
+const SETTLED = 4000
+/** What everybody on a side still standing at the end counts for, beside winning. It decides where winning does not. */
+const STANDING = 0.1
+/** Nobody would notice less of a difference than this. */
+const SAME = 0.005
 
 /** Everybody in a fight, and what each is worth to the others. The threats are also those of whatever they could summon. */
 export function muster(entrants: readonly Entrant[]): { sheets: Sheet[]; threats: Threat[] } {
@@ -68,10 +88,15 @@ export function muster(entrants: readonly Entrant[]): { sheets: Sheet[]; threats
 export function simulation(entrants: readonly Entrant[], together: boolean): Simulation {
   const { sheets, threats } = muster(entrants)
   const tally = { fights: 0, wins: 0, undecided: 0, fallen: sheets.filter((s) => s.player).map(() => 0), allDead: 0 }
+  const play = (nth: number, focus?: Focus) => fight(sheets, threats, together, seeded(SEED + nth * 7919), focus)
+  const searches = [true, false].flatMap((ours) => {
+    const names = [...new Set(sheets.filter((s) => s.ours !== ours).map((s) => s.name))]
+    return names.length > 1 ? [searchOf(ours, names, play)] : []
+  })
 
   const run = (fights: number) => {
     for (let i = 0; i < fights; i++) {
-      const { winner, fighters } = fight(sheets, threats, together, seeded(SEED + tally.fights * 7919))
+      const { winner, fighters } = play(tally.fights)
       tally.fights++
       if (winner === 'ours') tally.wins++
       else if (!winner) tally.undecided++
@@ -83,8 +108,59 @@ export function simulation(entrants: readonly Entrant[], together: boolean): Sim
   const share = (n: number) => n / Math.max(1, tally.fights)
   return {
     run, omissions: omissionsOf(sheets),
-    report: () => ({ wins: share(tally.wins), undecided: share(tally.undecided), fallen: tally.fallen.map(share), allDead: share(tally.allDead) }),
+    seek: () => {
+      const search = searches.find((s) => !s.advice()) ?? searches.find((s) => !s.settled())
+      search?.run()
+      return searches.some((s) => !s.settled())
+    },
+    report: () => ({
+      wins: share(tally.wins), undecided: share(tally.undecided), fallen: tally.fallen.map(share), allDead: share(tally.allDead),
+      first: searches.map(({ ours, advice }) => ({ ours, advice: advice() })),
+    }),
   }
+}
+
+/** How a fight ends for the side of the players: winning it, and then who is left standing on each side. */
+function worthOf({ winner, fighters }: Outcome): number {
+  const standing = (ours: boolean) => {
+    const side = fighters.filter((f) => f.sheet.ours === ours && !f.sheet.summoned)
+    return side.filter((f) => !f.condition.out).length / Math.max(1, side.length)
+  }
+  return (winner === 'ours' ? 1 : winner ? 0 : 0.5) + STANDING * (standing(true) - standing(false))
+}
+
+/** Tries each enemy as the first to go for, all of them equally, leaving out on the way those that are clearly worse. */
+function searchOf(ours: boolean, names: readonly string[], play: (nth: number, focus: Focus) => Outcome) {
+  const trials = names.map((name) => ({ name, wins: 0, sum: 0, squares: 0 }))
+  type Trial = (typeof trials)[number]
+  let left = trials
+  let fights = 0
+  let next = 0
+  const settled = () => fights >= SETTLED
+  const mean = (t: Trial) => t.sum / fights
+  const variance = (t: Trial) => Math.max(0, t.squares / fights - mean(t) ** 2) / fights
+  /** Those that are not worse than the best by more than luck explains, the best one first. */
+  const contenders = (errors: number) => {
+    const [best, ...rest] = [...left].sort((a, b) => mean(b) - mean(a)) as [Trial, ...Trial[]]
+    return [best, ...rest.filter((t) => mean(best) - mean(t) <= Math.max(SAME, errors * Math.sqrt(variance(best) + variance(t))))]
+  }
+  const run = () => {
+    const trial = left[next]!
+    const outcome = play(fights, { ours, name: trial.name })
+    const worth = ours ? worthOf(outcome) : -worthOf(outcome)
+    if (outcome.winner === 'ours') trial.wins++
+    trial.sum += worth
+    trial.squares += worth ** 2
+    next = (next + 1) % left.length
+    if (next > 0 || ++fights % ROUND > 0) return
+    left = contenders(settled() ? 2 : 3)
+  }
+  /** One that is the only one left is known before how well it goes is. */
+  const advice = (): Advice | undefined => {
+    if (!settled() && left.length > 1) return undefined
+    return { names: left.length === names.length ? [] : left.map((t) => t.name), wins: left[0]!.wins / fights }
+  }
+  return { ours, run, advice, settled }
 }
 
 function omissionsOf(sheets: readonly Sheet[]): Omissions {
@@ -136,9 +212,9 @@ interface Outcome {
 /** Whoever is out and will not get up by themself. */
 const isLost = (f: Fighter) => f.condition.out && !f.condition.wakes
 
-export function fight(sheets: readonly Sheet[], threats: readonly Threat[], together: boolean, random: Random): Outcome {
+export function fight(sheets: readonly Sheet[], threats: readonly Threat[], together: boolean, random: Random, focus?: Focus): Outcome {
   const fighters = sheets.map((sheet) => freshFighter(sheet))
-  const table: Table = { fighters, threats, together }
+  const table: Table = { fighters, threats, together, focus }
   const every = (ours: boolean, is: (f: Fighter) => boolean) => fighters.every((f) => f.sheet.ours !== ours || is(f))
   const order: { f: Fighter; at: number }[] = []
   for (let round = 0; round < MOST_ROUNDS; round++) {

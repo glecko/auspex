@@ -22,6 +22,7 @@ interface Found {
   sim: Simulation
   report: Report
   done: number
+  busy: boolean
 }
 
 /** Fights it out a little at a time. Until there is something new to show, what was found before stays. */
@@ -35,19 +36,26 @@ function useSimulation(entrants: Entrant[], together: boolean): Found | undefine
     const { port1, port2 } = new MessageChannel()
     let done = 0
     let shown = 0
+    let known = 0
     const step = () => {
       const until = performance.now() + BATCH
+      let busy = true
       do {
-        sim.run(1)
-        done++
-      } while (done < FIGHTS && performance.now() < until)
-      if (done === FIGHTS || done >= shown + LOOK) {
+        if (done < FIGHTS) {
+          sim.run(1)
+          done++
+        } else busy = sim.seek()
+      } while (busy && performance.now() < until)
+      const report = sim.report()
+      const advised = report.first.filter((f) => f.advice).length
+      if (!busy || done >= shown + LOOK || advised > known) {
         shown = done
-        setFound({ sim, report: sim.report(), done })
+        known = advised
+        setFound({ sim, report, done, busy })
       }
-      if (done < FIGHTS) port2.postMessage(null)
+      if (busy) port2.postMessage(null)
     }
-    setFound((before) => before && { ...before, done: 0 })
+    setFound((before) => before && { ...before, done: 0, busy: true })
     port1.onmessage = step
     port2.postMessage(null)
     return () => port1.close()
@@ -55,7 +63,7 @@ function useSimulation(entrants: Entrant[], together: boolean): Found | undefine
   return found
 }
 
-/** Who wins and who falls, after fighting it many times. */
+/** Who wins, who falls and whom to go for first, after fighting it many times. */
 export function FightSimulation({ fight }: { fight: Fight }) {
   const { state } = useApp()
   const { players, npcs } = state.campaign
@@ -91,7 +99,7 @@ export function FightSimulation({ fight }: { fight: Fight }) {
   const undecided = (found?.report.undecided ?? 0) > UNLIKELY
   const { uncounted = [], missing = [], unknown = [], unarmed = [] } = found?.sim.omissions ?? {}
   return (
-    <section className="simulation" aria-label={es.simulation.title} aria-busy={!found || found.done < FIGHTS}>
+    <section className="simulation" aria-label={es.simulation.title} aria-busy={!found || found.busy}>
       <div className="simulation-options">
         <Segments label={es.simulation.targets} options={es.simulation.targeting} value={together ? 'together' : 'apart'} onChange={(v) => setTogether(v === 'together')} />
         {reinforcements && (
@@ -107,6 +115,21 @@ export function FightSimulation({ fight }: { fight: Fight }) {
             ))}
             <li><b>{es.simulation.chance(found.report.allDead)}</b> {es.simulation.allDead(allies)}</li>
           </ul>
+          {found.report.first.length > 0 && (
+            <div className="simulation-first">
+              <h3>{es.simulation.first}</h3>
+              <dl>
+                {found.report.first.map(({ ours, advice }) => (
+                  <div key={String(ours)}>
+                    <dt>{ours ? es.simulation.ours(allies) : es.simulation.theirs}</dt>
+                    {!advice ? <dd>{es.simulation.working}</dd> : advice.names.length === 0 ? <dd>{es.simulation.anyone}</dd> : (
+                      <dd><b>{es.simulation.either(advice.names)}</b> {es.simulation.thatWay(ours, es.simulation.chance(advice.wins))}</dd>
+                    )}
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           {(undecided || sheetless.length + unarmed.length > 0) && (
             <ul className="simulation-notes">
               {undecided && <li>{es.simulation.undecided(found.report.undecided)}</li>}
