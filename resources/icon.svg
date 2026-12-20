@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f403a"/><stop offset="1" stop-color="#121a18"/></linearGradient>
+    <radialGradient id="moon" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="126"><stop stop-color="#ffd08a"/><stop offset=".55" stop-color="#f2684a"/><stop offset="1" stop-color="#a5181d"/></radialGradient>
+    <path id="lancet" d="M249 210L238 172C236 158 244 146 256 136C268 146 276 158 274 172L263 210Z"/><circle id="roundel" cx="256" cy="145" r="9.5"/>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="96" fill="url(#tile)"/>
+  <!-- The eye: lid, white and iris, which is a rose window -->
+  <path d="M28 264C96 150 172 100 256 100C340 100 416 150 484 264C416 364 340 412 256 412C172 412 96 364 28 264Z" fill="#f1ecdc"/>
+  <path d="M28 264C98 166 172 118 256 118C340 118 414 166 484 264C412 182 340 142 256 142C172 142 100 182 28 264Z" fill="#0b100f"/>
+  <circle cx="256" cy="256" r="136" fill="#0b100f"/>
+  <g fill="url(#moon)"><use href="#lancet" transform="rotate(15 256 256)"/><use href="#lancet" transform="rotate(45 256 256)"/><use href="#lancet" transform="rotate(75 256 256)"/><use href="#lancet" transform="rotate(105 256 256)"/><use href="#lancet" transform="rotate(135 256 256)"/><use href="#lancet" transform="rotate(165 256 256)"/><use href="#lancet" transform="rotate(195 256 256)"/><use href="#lancet" transform="rotate(225 256 256)"/><use href="#lancet" transform="rotate(255 256 256)"/><use href="#lancet" transform="rotate(285 256 256)"/><use href="#lancet" transform="rotate(315 256 256)"/><use href="#lancet" transform="rotate(345 256 256)"/><use href="#roundel" transform="rotate(0 256 256)"/><use href="#roundel" transform="rotate(30 256 256)"/><use href="#roundel" transform="rotate(60 256 256)"/><use href="#roundel" transform="rotate(90 256 256)"/><use href="#roundel" transform="rotate(120 256 256)"/><use href="#roundel" transform="rotate(150 256 256)"/><use href="#roundel" transform="rotate(180 256 256)"/><use href="#roundel" transform="rotate(210 256 256)"/><use href="#roundel" transform="rotate(240 256 256)"/><use href="#roundel" transform="rotate(270 256 256)"/><use href="#roundel" transform="rotate(300 256 256)"/><use href="#roundel" transform="rotate(330 256 256)"/></g>
+  <!-- The sword, its pupil -->
+  <g stroke="#0b100f" stroke-width="22" stroke-linejoin="round" fill="#0b100f"><path d="M256 462L239 424V170H273V424Z"/><path d="M148 150C184 162 214 163 239 160V110H273V160C298 163 328 162 364 150V186C328 178 298 177 273 180H239C214 177 184 178 148 186Z"/><circle cx="256" cy="82" r="27"/></g>
+  <path d="M256 462L239 424V170H273V424Z" fill="#f1ecdc"/>
+  <path d="M256 462L273 424V170H256Z" fill="#b3b3a2"/>
+  <path d="M148 150C184 162 214 163 239 160V110H273V160C298 163 328 162 364 150V186C328 178 298 177 273 180H239C214 177 184 178 148 186Z" fill="#f3c63f"/>
+  <circle cx="256" cy="82" r="27" fill="#f3c63f"/>
+  <path d="M239 118H273V152H239Z" fill="#7d1418"/><circle cx="256" cy="82" r="11" fill="#a5181d"/>
+</svg>

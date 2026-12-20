@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2f403a"/><stop offset="1" stop-color="#121a18"/></linearGradient>
+    <radialGradient id="moon" gradientUnits="userSpaceOnUse" cx="256" cy="256" r="126"><stop stop-color="#ffd08a"/><stop offset=".55" stop-color="#f2684a"/><stop offset="1" stop-color="#b81f22"/></radialGradient>
+    
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="url(#tile)"/>
+  <!-- The eye: lid, white and iris -->
+  <path d="M28 264C96 150 172 100 256 100C340 100 416 150 484 264C416 364 340 412 256 412C172 412 96 364 28 264Z" fill="#f1ecdc"/>
+  
+  <circle cx="256" cy="256" r="134" fill="#0b100f"/>
+  <circle cx="256" cy="256" r="118" fill="url(#moon)"/>
+  <!-- The sword, its pupil -->
+  <g stroke="#0b100f" stroke-width="30" stroke-linejoin="round" fill="#0b100f"><path d="M256 462L237 424V170H275V424Z"/><path d="M140 146C180 158 212 160 237 158V104H275V158C300 160 332 158 372 146V194C332 184 300 182 275 184H237C212 182 180 184 140 194Z"/><circle cx="256" cy="80" r="32"/></g>
+  <path d="M256 462L237 424V170H275V424Z" fill="#f1ecdc"/>
+  <path d="M256 462L275 424V170H256Z" fill="#b3b3a2"/>
+  <path d="M140 146C180 158 212 160 237 158V104H275V158C300 160 332 158 372 146V194C332 184 300 182 275 184H237C212 182 180 184 140 194Z" fill="#f3c63f"/>
+  <circle cx="256" cy="80" r="32" fill="#f3c63f"/>
+  
+</svg>
