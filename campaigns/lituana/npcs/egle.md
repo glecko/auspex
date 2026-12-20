@@ -5,6 +5,7 @@ kind: cainita
 clan: Tzimisce
 generation: 8
 sire: Skomantas
+portrait: img-egle
 ---
 
 - Chiquilla de Skomantas. Princesa de Utena.

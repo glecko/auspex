@@ -3,6 +3,7 @@ id: ivan-alseniskis
 name: Ivan Alšėniškis
 aliases: [Ivan]
 kind: mortal
+portrait: img-ivan-alseniskis
 ---
 
 [Wikipedia](https://en.wikipedia.org/wiki/Ivan_Olshansky)

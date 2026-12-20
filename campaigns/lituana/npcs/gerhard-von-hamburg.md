@@ -3,6 +3,7 @@ id: gerhard-von-hamburg
 name: Gerhard von Hamburg
 aliases: [Gerhard]
 kind: mortal
+portrait: img-garhard-von-hamburg
 ---
 
 - Humano, mercader alemán, de unos 30 años.

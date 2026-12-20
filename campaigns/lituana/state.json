@@ -29,6 +29,121 @@
     }
   },
   "image": null,
-  "song": "song-kcd2-trotsky-theme",
-  "combat": null
+  "song": null,
+  "combat": {
+    "fight": "boss-final-hanul",
+    "title": "Boss final Hanul",
+    "phase": "initiative",
+    "round": 1,
+    "combatants": {
+      "alejandro": {
+        "id": "alejandro",
+        "name": "Alejandro",
+        "player": true,
+        "ref": "alejandro",
+        "visibility": 3,
+        "showHealth": true,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "roland": {
+        "id": "roland",
+        "name": "Roland",
+        "player": true,
+        "ref": "roland",
+        "visibility": 3,
+        "showHealth": true,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "arnau": {
+        "id": "arnau",
+        "name": "Arnau",
+        "player": true,
+        "ref": "arnau",
+        "visibility": 3,
+        "showHealth": true,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "jordi": {
+        "id": "jordi",
+        "name": "Jordi",
+        "player": true,
+        "ref": "jordi",
+        "visibility": 3,
+        "showHealth": true,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "pakr": {
+        "id": "pakr",
+        "name": "Pakr",
+        "player": true,
+        "ref": "pakr",
+        "visibility": 3,
+        "showHealth": true,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "e1": {
+        "id": "e1",
+        "name": "Hanul de Riga",
+        "player": false,
+        "ref": "hanul-de-riga",
+        "vitals": {
+          "wounds": "",
+          "blood": 30,
+          "resolucion": 4
+        },
+        "visibility": 3,
+        "showHealth": false,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "e2": {
+        "id": "e2",
+        "name": "Kara Vlashi",
+        "player": false,
+        "ref": "kara-vlashi",
+        "vitals": {
+          "wounds": "",
+          "blood": 20,
+          "resolucion": 3
+        },
+        "visibility": 3,
+        "showHealth": false,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      },
+      "e3": {
+        "id": "e3",
+        "name": "Skomantas el Yotvingio",
+        "player": false,
+        "ref": "skomantas-el-yotvingio",
+        "vitals": {
+          "wounds": "",
+          "blood": 20,
+          "resolucion": 3
+        },
+        "visibility": 3,
+        "showHealth": false,
+        "ignorePenalty": false,
+        "turnsBegun": 0,
+        "conditions": []
+      }
+    },
+    "order": [],
+    "current": "",
+    "image": null,
+    "notices": [],
+    "nextId": 4
+  }
 }

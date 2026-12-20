@@ -3,6 +3,7 @@ id: gargola
 name: Gárgola
 kind: cainita
 generation: 10
+portrait: img-tremere-gargoyle
 blood: 13
 resolucion: 1
 traits:
