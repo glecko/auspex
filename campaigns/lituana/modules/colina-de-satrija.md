@@ -3,6 +3,11 @@ id: colina-de-satrija
 title: Colina de Šatrija
 ---
 
+
+
+
+[Soundtrack](song:song-y1wyepg-7ac)
+
 ## Plot
 
 Los PJs han descubierto que los líderes de los telyavelicos se van a reunir durante el Sambariai (día festivo pagano), en el que habrá un eclipse total en la colina de Šatrija.
@@ -44,7 +49,7 @@ Cuando han corrido distancia 15-20 (6-8T) llegan a un río que actúa de cortafu
 
 Los Tremere les esperan en lo alto de la colina.
 
-Epicentro del Sellisternium. Máximos efectos (see above).
+Epicentro del [Sellisternium](page:sellisternium). Máximos efectos
 
 Van descubriendo los efectos a medida que les afectan. E.g. cuando alguien va a usar una Disciplina, de repente nota que no funciona. En los casos donde esto les haría perder una acción, si es posible, pierden su acción adicional instead.
 

@@ -18,6 +18,7 @@ traits:
   Inteligencia: 2
   Astucia: 3
   Alerta: 4
+  Empatía: 3
   Pelea: 6
   Subterfugio: 5
   Sigilo: 3
@@ -33,6 +34,7 @@ traits:
   Coraje: 2
   Fuerza de Voluntad: 9
 hiddenCombatPowers:
+  - Leer el alma
   - Semblante Maleable
   - Sentidos Agudizados
   - Susurros a lo Salvaje

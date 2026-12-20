@@ -3,6 +3,11 @@ id: reconstruccion-del-castillo-de-kaunas
 title: Reconstrucción del castillo de Kaunas
 ---
 
+
+
+
+[Soundtrack](song:song-kya8xgxshsm)
+
 ## Plot
 
 Kęstutis ha otorgado a uno de los PJs en powiat (feudo) de Kaunas con la condición de que reconstruyan el castillo en ruinas que hay en la colina que hay en la intersección de los ríos Nemunas y Neris.
@@ -16,6 +21,9 @@ Durante la guerra entre la Orden Teutonica y Kęstutis y Algirdas se construyero
 El castillo de Kaunas fue asediado y destruido hace 15 años por las Órdenes Teutónica y Livona. Durante este asedio, el príncipe Vaidotas (hijo de Kęstutis), que lideró la defensa del castillo, fue capturado.
 
 ## Mechanics
+
+For tracking construction:
+[Spreadsheet](https://docs.google.com/spreadsheets/d/1JNNc_hicPHb_WUqn5NOXkNBp2FnqY-nVsINtKx3IUwY/edit?gid=1081873684#gid=1081873684)
 
 ### History background
 
@@ -139,103 +147,3 @@ Al menos 1 jugador tiene que recaudar impuestos, sino el revenue base es 0.
 #### Pagar salarios
 
 Todos los trabajadores cobran sus salarios. Si algún peón no puede cobrar, marchan todos los peones que se quedan sin cobrar y la moral se reduce en 1 (o 2 si es un % alto).
-
-## Reclutamiento
-
-|   |   |   |
-| --- | --- | --- |
-| Maestro | Nivel | Salario |
-| Masón | 3 | 0 |
-| Carpintero | 3 | 0 |
-| Cantero | 3 | 0 |
-| Herrero |  | 0 |
-| Vidriero |  | 0 |
-| Avg/Total | 3 | 0 |
-
-```
-Avg/Total = AVERAGE(«Masón … Vidriero»)
-Avg/Total = SUM(«Masón … Vidriero»)*14
-```
-
-## Capital y salarios
-
-|   |   |
-| --- | --- |
-| Peones | 25 |
-| Capital inicial | 0 |
-| Labor units | 250 |
-| Recaudacion base | 600 |
-| Salario peones | 700 |
-
-```
-Salario peones = «Peones»*2*14
-```
-
-## Construcción
-
-|   |   |   |   |
-| --- | --- | --- | --- |
-| Turno | 0 | Moral | 10 |
-|  |  | Event labor mult | 1 |
-| Tesoro | 0 | Labor mult. | 1 |
-| Extra tax (exitos, events) | 200 |  |  |
-| Next Turn Tesoro | 100 | Labor | 0 |
-|  |  | Next turn labor | 25 |
-|  |  | Labor % | 0 |
-
-```
-Tesoro = «Capital inicial»
-Labor mult. = «Moral»/10*«Avg/Total»/3*«Event labor mult»
-Next Turn Tesoro = «Tesoro»-«Avg/Total»-«Salario peones»+«Extra tax (exitos, events)»+«Recaudacion base»
-Next turn labor = «Labor»+«Peones»*«Labor mult.»
-Labor % = «Labor»/«Labor units»
-```
-
-## Balancing
-
-|   |   |   |   |
-| --- | --- | --- | --- |
-| Turnos hasta invierno | 10 |  |  |
-| Dias / turno | 14 |  |  |
-| Labor units de: |  |  |  |
-| Castillo simple | 200 |  |  |
-| Castillo medio | 250 |  |  |
-| Castillo complejo | 300 |  |  |
-| Diezmo medio (3 exitos) | 900 |  |  |
-| Salarios fijos de (1 exito comercio): |  |  |  |
-| Maestros base | 203 |  |  |
-| Maestros base + herrero | 266 |  |  |
-| Avg morale | 8 |  |  |
-| Avg master skill lvl | 4 |  |  |
-| Progress / peon | 1.07 |  |  |
-| Peones necesarios para: |  | Peones disponibles para: |  |
-| Castillo simple | 18.75 | Castillo simple | 24.89 |
-| Castillo medio | 23.44 | Castillo medio | 22.64 |
-| Castillo complejo | 28.13 | Castillo complejo | 22.64 |
-
-```
-Maestros base = (5.5+4.5+4.5)*«Dias / turno»
-Maestros base + herrero = (5.5+4.5+4.5+4.5)*«Dias / turno»
-Progress / peon = 1*«Avg master skill lvl»/3*«Avg morale»/10
-Castillo simple = «Castillo simple»/(«Turnos hasta invierno»*«Progress / peon»)
-Castillo simple = («Diezmo medio (3 exitos)»-«Maestros base»)/(2*«Dias / turno»)
-Castillo medio = «Castillo medio»/(«Turnos hasta invierno»*«Progress / peon»)
-Castillo medio = («Diezmo medio (3 exitos)»-«Maestros base + herrero»)/(2*«Dias / turno»)
-Castillo complejo = «Castillo complejo»/(«Turnos hasta invierno»*«Progress / peon»)
-Castillo complejo = («Diezmo medio (3 exitos)»-«Maestros base + herrero»)/(2*«Dias / turno»)
-```
-
-## Frases de progreso
-
-| Step | General | Carpinteria | Cantero |
-| --- | --- | --- | --- |
-| 0.1 | Se ha limpiado la maleza que cubría la ruina y se ha despejado el camino que lleva al castillo. | Se han construido y colocado los andamios en sus lugares. | El maestro cantero ha confirmado que los cimientos de la ruina aún pueden aprovecharse, y se han rellenado las grietas más importantes. |
-| 0.2 | Se ha marcado el trazado de los edificios a construir y se han establecido los almacenes de material. | Se han tallado las vigas principales de la torre de homenaje. | Se han retirado toneladas de escombros del patio interior. |
-| 0.3 | Se ha terminado de cavar el foso y se han colocado los paneles de refuerzo. | El puente levadizo ha sido construido y está listo para colocarse en su lugar. | Se ha completado el arco de entrada y los pilares de la puerta principal. |
-| 0.4 | Se ha limpiado y reforzado el pozo del antiguo castillo. | Se han tallado y colocado las estructuras de madera del gran salón. | Se han levantado los muros de piedra del primer nivel de la torre de homenaje. |
-| 0.5 | Se ha acabado de construir el mecanismo para levantar el puente levadizo y se ha colocado y anclado el puente. | Se han instalado las vigas de la primera planta de la torre de homenaje. | La muralla oriental ha alcanzado la altura del primer nivel. |
-| 0.6 | La reja del rastrillo (portcullis) está montada y el sistema de contrapesos funciona. | Se ha construido el establo contra la muralla oriental. | Se ha acabado de poner las paredes de piedra de la muralla norte y sus torres. |
-| 0.7 | Se han construido los hornos de la cocina y los estantes de la bodega y almacenes. | Se han construido las escaleras interiores de las torres exteriores y de acceso al camino de ronda. | Se han levantado los muros de la ultima planta de la torre de homenaje. |
-| 0.8 | Se han colocado las losas de piedra en los suelos de los interiores. | Se han instalado las vigas de la ultima planta de la torre de homenaje. | Los muros de piedra de todas las murallas han sido levantados. |
-| 0.9 | Se ha construido el techo de la torre de homenaje. | Se han instalado las letrinas en los exteriores de los muros. | Se ha colocado las almenas y reforzado los ultimos tramos de muralla y baluartes. |
-| 1 | Se han instalado y reforzado las puertas de la torre de homenaje. | Se han construido y colocado los muebles, antorcheras y decoraciones interiores. | Se han construido las bovedas restantes de las salas interiores. |

@@ -31,6 +31,11 @@ traits:
   Autocontrol: 4
   Coraje: 3
   Fuerza de Voluntad: 10
+weapons:
+  - name: Daga
+    kind: melee
+    bonus: 1
+    penetration: 1
 hiddenCombatPowers:
   - Animar lo Inmóvil
   - Leer el alma

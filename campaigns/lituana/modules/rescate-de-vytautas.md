@@ -3,6 +3,13 @@ id: rescate-de-vytautas
 title: Rescate de Vytautas
 ---
 
+
+
+
+
+
+[Ambience](song:song-d8rfvrdks6q)
+
 ## Plot
 
 Los jugadores rescatan a Vytautas de las mazmorras del castillo de Vilnius, siguiendo un plan organizado por Anna.

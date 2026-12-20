@@ -1,0 +1,6 @@
+id: sastrija-tremere
+title: Sastrija Tremere
+enemies:
+  - npc: mikova
+  - npc: tarvydas
+  - npc: dannila

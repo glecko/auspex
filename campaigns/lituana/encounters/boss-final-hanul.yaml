@@ -4,6 +4,7 @@ enemies:
   - npc: hanul-de-riga
   - npc: kara-vlashi
   - npc: skomantas-el-yotvingio
+    reinforcement: true
   - npc: sergius-radvila
     ally: true
     visibility: nameless
@@ -16,3 +17,4 @@ enemies:
     ally: true
     visibility: nameless
     reinforcement: true
+  - npc: bocek-de-kunstat

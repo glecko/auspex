@@ -3,13 +3,20 @@ id: catacumba-de-trakai
 title: Catacumba de Trakai
 ---
 
+
+
+
+[Soundtrack](song:song-gzqbvv2rgie)
+
 ## Plot
 
 Los Tzimisce (Boček & Hanul) han secuestrado a Bela y lo han escondido en una catacumba estilo dungeon que simula ser obra de los Tremere. Hay pistas falsas que apuntan a ellos que llevan a la catacumba.
 
 ## (Investigation check) Acceso a la catacumba
 
-La entrada a la catacumba está en un santuario pagano, en una colina en medio de Trakai ([hay imagen](image:img-santuario-pagano-de-trakai)). Un símbolo pagano en uno de los postes está incorrectamente rotado y se puede rotar a su posición correcta, accionando un mecanismo. Tras moverla, se revela una puerta en el altar central, que conduce a una escalera que desciende a una catacumba.
+[Santuario](image:img-santuario-pagano-de-trakai)
+
+La entrada a la catacumba está en un santuario pagano, en una colina en medio de Trakai. Un símbolo pagano en uno de los postes está incorrectamente rotado y se puede rotar a su posición correcta, accionando un mecanismo. Tras moverla, se revela una puerta en el altar central, que conduce a una escalera que desciende a una catacumba.
 
 [Símbolo del sol y la luna](image:img-simbolo-del-sol-y-la-luna)
 

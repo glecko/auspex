@@ -6,6 +6,42 @@ clan: Tremere
 generation: 7
 city: Platelai
 portrait: img-tr-tarvydas
+resolucion: 3
+traits:
+  Fuerza: 3
+  Destreza: 3
+  Resistencia: 5
+  Carisma: 6
+  Manipulación: 5
+  Apariencia: 3
+  Percepción: 4
+  Inteligencia: 3
+  Astucia: 5
+  Intimidación: 6
+  Liderazgo: 5
+  Subterfugio: 4
+  Armas C.C.: 4
+  Ocultismo: 5
+  Potestas Tempestarum: 5
+  Dominación: 6
+  Auspex: 1
+  Conciencia: 5
+  Autocontrol: 5
+  Coraje: 3
+  Fuerza de Voluntad: 10
+weapons:
+  - name: Daga
+    kind: melee
+    bonus: 1
+    penetration: 1
+hiddenCombatPowers:
+  - Lluvia o nieve
+  - Mente Olvidadiza
+  - Niebla o brisa ligera
+  - Sentidos Agudizados
+  - Subyugación
+  - Tormenta
+  - Viento fuerte
 ---
 
 - Principe de Platelai.
