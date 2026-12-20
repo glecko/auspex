@@ -8,9 +8,8 @@ import { es } from '../../ui/strings'
 import { useApp } from './app'
 import { Segments } from './Fields'
 
-const FIGHTS = 10_000
-/** How many more it takes to show the figures again. After the first they hardly move. */
-const LOOK = 1000
+/** Enough for the chances to be right to within some three points. */
+const FIGHTS = 1000
 /** Milliseconds of work before letting the window breathe. */
 const BATCH = 10
 /** How many players falling are told apart. */
@@ -21,7 +20,8 @@ const UNLIKELY = 0.01
 interface Found {
   sim: Simulation
   report: Report
-  done: number
+  /** Of what was asked before, until there is something new. */
+  old: boolean
   busy: boolean
 }
 
@@ -35,8 +35,8 @@ function useSimulation(entrants: Entrant[], together: boolean): Found | undefine
     // Unlike a timer, which would wait for some milliseconds every time.
     const { port1, port2 } = new MessageChannel()
     let done = 0
-    let shown = 0
-    let known = 0
+    /** Sides whose advice has been shown, once the chances have. */
+    let shown = -1
     const step = () => {
       const until = performance.now() + BATCH
       let busy = true
@@ -46,16 +46,17 @@ function useSimulation(entrants: Entrant[], together: boolean): Found | undefine
           done++
         } else busy = sim.seek()
       } while (busy && performance.now() < until)
-      const report = sim.report()
-      const advised = report.first.filter((f) => f.advice).length
-      if (!busy || done >= shown + LOOK || advised > known) {
-        shown = done
-        known = advised
-        setFound({ sim, report, done, busy })
+      if (done === FIGHTS) {
+        const report = sim.report()
+        const advised = report.first.filter((f) => f.advice).length
+        if (!busy || advised > shown) {
+          shown = advised
+          setFound({ sim, report, old: false, busy })
+        }
       }
       if (busy) port2.postMessage(null)
     }
-    setFound((before) => before && { ...before, done: 0, busy: true })
+    setFound((before) => before && { ...before, old: true, busy: true })
     port1.onmessage = step
     port2.postMessage(null)
     return () => port1.close()
@@ -107,7 +108,7 @@ export function FightSimulation({ fight }: { fight: Fight }) {
         )}
       </div>
       {!able ? <p className="hint">{es.simulation.noEnemies}</p> : !found ? <p className="hint">{es.simulation.working}</p> : (
-        <div className="simulation-found" data-old={found.done === 0}>
+        <div className="simulation-found" data-old={found.old}>
           <ul className="simulation-chances">
             <li><b>{es.simulation.chance(found.report.wins)}</b> {allies ? es.simulation.oursWin : es.simulation.playersWin}</li>
             {found.report.fallen.slice(0, MOST_FALLEN).map((chance, i) => (i === 0 || chance > UNLIKELY) && (

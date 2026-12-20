@@ -63,8 +63,8 @@ const SEED = 1230
 export const MOST_ROUNDS = 60
 
 /** Fights between one look and the next at which enemies are clearly not the ones to go for first, and those that settle it. */
-const ROUND = 250
-const SETTLED = 4000
+const ROUND = 100
+const SETTLED = 1000
 /** What everybody on a side still standing at the end counts for, beside winning. It decides where winning does not. */
 const STANDING = 0.1
 /** Nobody would notice less of a difference than this. */
