@@ -43,6 +43,7 @@ powers:
       type: l
       traits: [Fuerza, Potencia]
       bonus: 3
+    melee: true
     effect: Mitad exitos (rounding up) daño letal, resto daño contundente
 ---
 

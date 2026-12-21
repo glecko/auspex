@@ -14,6 +14,8 @@
 #                {Trait: a, b, c} shows what that score picks: a at 1, b at 2, c at 3 or more.
 #   bookText:    full reference passage in a YAML literal block (|-), without the power's title; use Markdown emphasis, headings, lists and pipe tables.
 #   damage:      type (c/l/a), optional traits and bonus, added together before extra attack successes.
+#   melee:       true for a blow of the body, such as claws or fangs: shields stop it, and Resistencia absorbs it even when it
+#                is aggravated. Weapons and the bite always are; nothing else is unless it says so.
 #   combat:      what it takes from its victim, for working out fights. It is never shown. Only for what is simple to count.
 #                perSuccess (once for each success) and onSuccess (once, whatever the successes) take any of:
 #                wounds (c/l/a, one unless amount says how many), dice (of every roll, such as -1), physicalDice (of those with
@@ -3496,6 +3498,8 @@ Potestas Vitae:
     action: main
     combat: { perSuccess: { wounds: a }, multipliers: { mortal: 99, garou: 0.5 } }
     effect: 1 éxito = 1 agravado. A un humano, 1 éxito lo mata. A un garou, 1 agravado por cada 2 éxitos
+    customRules: |-
+      No destruye puntos de Sangre contra cainitas.
 
 Presencia:
   - name: Fascinación
@@ -3792,6 +3796,7 @@ Protean:
       Las garras causan Fuerza +1 de daño agravado. La reserva de dados para las tiradas de escalada aumenta en 2 cuando se usan Armas Salvajes en manos y pies.
     level: 2
     traits: [Destreza, Pelea]
+    melee: true
     difficulty: 6
     damage: { type: a, traits: [Fuerza], bonus: 1 }
     effect: Con Armas salvajes
@@ -4185,6 +4190,7 @@ Serpentis:
       **Sistema:** Gasta un punto de Sangre para activar de forma refleja Fauces Tifónicas. Los latigazos de la lengua causan daño agravado (dificultad 7 para atacar, Fuerza de daño) y puede usarse como un ataque adicional con el propósito de las acciones múltiples (ver pág. 322). Además, si hiere al enemigo, la probóscide de su lengua le permite alimentarse de su víctima como si lo hubiese mordido. Esto causa un Beso similar a un mordisco. Además, no sufre penalización por la oscuridad cuando su lengua esté extendida. Sus fauces le permiten hacer ataques de mordisco sin una presa. Los mordiscos con éxito causan un dado adicional de daño e inician una presa de forma automática. Cuando muerde a un oponente, su garganta alargada puede consumir cinco puntos de Sangre por turno en lugar de tres.
     level: 2
     traits: [Destreza, Pelea]
+    melee: true
     difficulty: 7
     cost: { blood: 1 }
     action: main
@@ -4390,11 +4396,13 @@ Spiritus:
         - name: Colmillos de la bestia
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: l, traits: [Fuerza], bonus: 1 }
         - name: Garras de la bestia
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: a, traits: [Fuerza] }
   - name: La Bestia Espiritual
@@ -4945,6 +4953,7 @@ Vicisitud:
         - name: Colmillos del quiróptero
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: a, traits: [Fuerza], bonus: 2 }
   - name: Sangre de la Tierra

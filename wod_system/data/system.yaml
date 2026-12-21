@@ -56,15 +56,16 @@ traitMaximumByGeneration: { "3": 10, "4": 9, "5": 8, "6": 7, "7": 6, "8": 5 }
 bloodByGeneration: { "4": 50, "5": 40, "6": 30, "7": 20, "8": 15, "9": 14, "10": 13, "11": 12, "12": 11, "13": 10 }
 
 # Most blood a cainite can spend in one turn, on everything together: healing, attributes, Celeridad, forms and other powers.
-# Each point of blood can raise any attribute by one until the fight ends, even above the maximum of the generation.
+# Each point of blood can raise a physical attribute by one until the fight ends, even above the maximum of the generation.
 # All the points raised in a fight, together, can be as many as this too.
 bloodPerTurnByGeneration: { "4": 10, "5": 8, "6": 6, "7": 4, "8": 3, "9": 2, "10": 1, "11": 1, "12": 1, "13": 1 }
 
 # Fuerza de Voluntad does not depend on the generation.
 willpowerMaximum: 10
 
-# A discipline that adds its score to every pool with this trait, attack, damage or initiative, unless the pool already names it.
-boosts: { Destreza: Celeridad, Fuerza: Potencia }
+# A discipline that adds its score to every pool with this trait, attack, damage, initiative or resisting a power, unless the
+# pool already names it. Absorbing is apart: Resistencia and Fortaleza are always counted on their own there.
+boosts: { Destreza: Celeridad, Fuerza: Potencia, Resistencia: Fortaleza }
 
 # The year changes on this day, not on 1 January. Dates before it belong to the year before.
 yearBegins: { month: 3, day: 25 }

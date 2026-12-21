@@ -93,7 +93,10 @@ export function difficultyAgainst({ difficulty, discipline }: Used, user: Stats,
  */
 export function resistanceTo({ combat }: Used, user: Stats, victim: Stats): { dice: number; difficulty: number } | undefined {
   if (!combat?.resist) return undefined
-  const scores = combat.resist.traits.map((trait) => scoreOf(victim.traits, trait))
+  const named = combat.resist.traits.map(traitOf)
+  // Disciplines such as Fortaleza add to the pools of their attribute, as in any other roll.
+  const boosts = [...new Set(named.flatMap((t) => (t && rules.boosts[t]) || []))].filter((b) => !named.includes(b))
+  const scores = [...combat.resist.traits.map((trait) => scoreOf(victim.traits, trait)), ...boosts.map((b) => victim.traits[b] ?? 0)]
   // The other way round: in this roll it is the victim who faces the traits of whoever uses the power.
   const difficulty = difficultyAgainst({ name: '', difficulty: combat.resist.difficulty }, victim, user)
   if (difficulty === undefined || scores.includes(undefined)) return undefined

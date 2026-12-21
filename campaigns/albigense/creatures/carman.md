@@ -44,6 +44,7 @@ powers:
     damage:
       type: l
       bonus: 2
+    melee: true
 companions: [golem-de-madera, serpiente]
 ---
 

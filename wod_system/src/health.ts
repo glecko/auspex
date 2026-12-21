@@ -54,11 +54,11 @@ export function condition(
   if (kind === 'garou') return garouCondition(wounds, track, garou)
   if (wounds.length === 0) return { penalty: 0, out: false }
   if (wounds.length >= track.length) {
+    const grave = wounds.every((w) => w !== 'c')
+    // Mortals and others die of a track full of lethal or aggravated wounds; bashing ones knock them out.
+    if (kind !== 'cainita') return grave ? DIED : { word: 'Inconsciente', collapse: 'Inconsciente', penalty: 0, out: true }
     if (wounds.every((w) => w === 'a')) return DEAD
-    if (wounds.every((w) => w !== 'c')) return { word: 'Letargo', collapse: 'Letargo', penalty: 0, out: true }
-    return kind === 'cainita'
-      ? { word: 'Tullido', collapse: 'Tullido', penalty: -5, out: false }
-      : { word: 'Inconsciente', collapse: 'Inconsciente', penalty: 0, out: true }
+    return grave ? { word: 'Letargo', collapse: 'Letargo', penalty: 0, out: true } : { word: 'Tullido', collapse: 'Tullido', penalty: -5, out: false }
   }
   return levelOf(wounds, track)
 }
@@ -70,7 +70,7 @@ const levelOf = (wounds: readonly Wound[], track: readonly HealthLevel[]): Condi
 
 const DEAD: Condition = { word: 'Muerte definitiva', collapse: 'Muerte definitiva', penalty: 0, out: true }
 
-const GAROU_DEAD: Condition = { word: 'Muerto', collapse: 'Muerto', penalty: 0, out: true }
+const DIED: Condition = { word: 'Muerto', collapse: 'Muerto', penalty: 0, out: true }
 const KNOCKED_OUT: Condition = { word: 'Inconsciente', collapse: 'Inconsciente', penalty: 0, out: true, wakes: true }
 
 /**
@@ -79,12 +79,12 @@ const KNOCKED_OUT: Condition = { word: 'Inconsciente', collapse: 'Inconsciente',
  * and aggravated damage kills them. `fallen` keeps whatever the wounds alone no longer tell.
  */
 function garouCondition(wounds: readonly Wound[], track: readonly HealthLevel[], { fallen, channelled }: Pick<Vitals, 'fallen' | 'channelled'>): Condition {
-  if (fallen === 'dead') return GAROU_DEAD
+  if (fallen === 'dead') return DIED
   if (wounds.length >= track.length) {
     const lowest = leastSevere(wounds)
     if (lowest === 'c') return KNOCKED_OUT
     if (!channelled) return { word: 'Incapacitado', collapse: 'Incapacitado', penalty: 0, out: true }
-    return lowest === 'l' ? { word: 'Inconsciente', collapse: 'Inconsciente', penalty: 0, out: true, breedForm: true } : GAROU_DEAD
+    return lowest === 'l' ? { word: 'Inconsciente', collapse: 'Inconsciente', penalty: 0, out: true, breedForm: true } : DIED
   }
   if (fallen === 'knockedOut') return KNOCKED_OUT
   return wounds.length === 0 ? { penalty: 0, out: false } : levelOf(wounds, track)

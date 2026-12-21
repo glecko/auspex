@@ -63,6 +63,10 @@ Idea general del mínimo de éxitos: Es un bajón cuando un jugador gasta Resolu
 
 #### Daño
 
+**Letargo**: Un Cainita no sufre la Muerte Definitiva por recibir 1 unico punto de daño agravado estando en Letargo. La Muerte Definitiva solo la causa llenar todos sus puntos de saludo de daño agravado.
+
+**Daño sin penalizaciones por heridas**: Las penalizaciones por heridas no se aplican a las tiradas de daño.
+
 **Secuelas**: Cada vez que alguien se cura una herida agravada, tira un D10, si sale un 1, la herida deja secuelas permanentes (e.g. perder una mano). Si sale un 2-3, deja secuelas estéticas o menores (cicatrices etc.).
 
 **Absorción de daño agravado físico**: Los ataques físicos que hacen daño agravado también se absorben con Resistencia, no solo con Fortaleza. Ejemplos:
@@ -104,6 +108,8 @@ Los escudos permiten tirar al portador una cantidad de dados fija (la defensa) p
 No aplica la penetración de armadura de las armas contra paradas de defensa total.
 
 ## Turnos y acciones adicionales
+
+**Iniciativa**: Se tira una sola vez, al empezar el combate. Las penalizaciones por heridas no la reducen. Quien entra más tarde en el combate tira al entrar.
 
 Cada jugador (y NPC) en su turno tiene 2 acciones, que se tienen que hacer en orden:
 

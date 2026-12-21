@@ -604,7 +604,7 @@ export function planOf(who: Fighter, victim: Fighter, { fighters, threats }: Tab
         }
         let left = vitals.wounds
         for (const w of from.heal) left = removeWound(left, w)
-        const heal = from.heal.includes('a') ? undefined : nextHealing(who, left, budget - spent)
+        const heal = nextHealing(who, left, budget - spent)
         if (heal) consider({ ...from, heal: [...from.heal, heal] }, healingCost(sheet.kind, heal))
       }
       if (sheet.sureDamage && !from.potencia) consider({ ...from, potencia: true }, 1)

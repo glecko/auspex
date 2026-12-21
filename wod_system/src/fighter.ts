@@ -1,6 +1,6 @@
 import { breakingPoint, difficultyAgainst, powerHit, resistanceTo, traitsFaced, type PowerHit, type Used, type Victim } from './combat'
 import {
-  absorption, actionOf, boostedPool, characterState, conditionOf, formsOf, freshVitals, ownedPowers, powerDamage, rolledPool, shieldOf,
+  absorption, actionOf, boostedPool, characterState, isWeapon, conditionOf, formsOf, freshVitals, ownedPowers, powerDamage, rolledPool, shieldOf,
   startingResolucion, summonStats, trackOf, usualBoost, type FormChoice,
 } from './creatures'
 import { breedFormKey, woundGarou } from './garou'
@@ -27,7 +27,7 @@ export interface Entrant {
   summoned?: boolean
 }
 
-/** Every attribute. Blood can raise any of them, and the points it adds are listed in this order. */
+/** Every attribute, the order in which the points that blood adds are listed. Blood raises only the physical ones. */
 export const attributes = fromRules((r) => r.attributes.flatMap(({ traits }) => traits))
 export const staminaPlace = fromRules(() => attributes().indexOf('Resistencia'))
 
@@ -160,9 +160,7 @@ export interface Sheet extends Entrant {
   struck: Map<number, Map<number, number>>
 }
 
-const FIGHTING = ['Pelea', 'Armas C.C.', 'Tiro con Arco', 'Atletismo']
-const isPhysical = ({ traits = [], damage }: Power): boolean =>
-  Boolean(damage?.traits?.includes('Fuerza')) || traits.some((t) => t === 'Fuerza' || FIGHTING.includes(t))
+const isPhysical = (p: Power): boolean => Boolean(p.melee) || isWeapon(p)
 
 /** The powers they would use in a fight, other than forms. */
 export function usablePowers({ stats, hidden = [] }: Pick<Entrant, 'stats' | 'hidden'>) {
@@ -176,7 +174,7 @@ const isBodily = (pool: readonly string[]) => rules.attributes[0]!.traits.some((
 
 type State = ReturnType<typeof characterState>
 
-function attacksOf(powers: Power[], { form, stats }: State, { kind, stats: { weapons = [] } }: Entrant, slotOf: (name: string) => number): Attack[] {
+function attacksOf(powers: Power[], { form, stats }: State, { kind }: Entrant, slotOf: (name: string) => number): Attack[] {
   const drawn = powers.some((p) => p.name === CLAWS_OUT)
   const inForm = new Set((form?.powers ?? []).map((p) => p.name))
   return powers.flatMap((p): Attack[] => {
@@ -194,7 +192,7 @@ function attacksOf(powers: Power[], { form, stats }: State, { kind, stats: { wea
       potencia: boostedPool(hurting).includes(POTENCIA) ? (stats.traits[POTENCIA] ?? 0) : 0,
       type: damage.type, penetration: damage.penetration ?? 0, physical, reload: p.reload ?? 0, blood: p.cost?.blood ?? 0, cost: p.cost,
       claws: p.name === CLAWS && drawn && !inForm.has(CLAWS),
-      wild: kind === 'cainita' && damage.type === 'a' && physical && !weapons.some((w) => w.name === p.name),
+      wild: kind === 'cainita' && damage.type === 'a' && physical && !isWeapon(p),
     }]
   })
 }
@@ -307,8 +305,8 @@ export function meet(sheets: readonly Sheet[]): void {
     }
   }
   for (const sheet of sheets.filter((s) => s.mostRaised > 0)) {
-    // What is not on the sheet cannot be raised.
-    const worthRaising = (places: number[]) => [...new Set(places)].filter((i) => sheet.stats.traits[attributes()[i]!] !== undefined)
+    // Blood raises physical attributes only, and not what is missing from the sheet.
+    const worthRaising = (places: number[]) => [...new Set(places)].filter((i) => isBodily([attributes()[i]!]) && sheet.stats.traits[attributes()[i]!] !== undefined)
     const faced = sheets.filter((s) => s.ours !== sheet.ours).flatMap((s) => s.stances.flatMap(({ spells }) => spells))
       .flatMap(({ against }) => sheet.stances.flatMap(({ id }) => [...(against[id]?.raisedBy ?? []), ...(against[id]?.resist?.raisedBy ?? [])]))
     const used = sheet.stances.flatMap(({ attacks, spells }) => [...attacks.flatMap((a) => [...a.raisedBy, ...a.damageRaisedBy]), ...spells.flatMap((s) => s.raisedBy)])
@@ -434,9 +432,9 @@ export function setLosses(who: Fighter, losses: Loss[]): void {
   who.lostPhysical = losses.reduce((sum, l) => sum + l.physicalDice, 0)
 }
 
-/** Lethal wounds go first: they cost the same as bashing ones, and only they bring letargo. Aggravated ones cost the most. */
-export const HEALING_ORDER: readonly Wound[] = ['l', 'c', 'a']
+/** Lethal wounds go first: they cost the same as bashing ones, and only they bring letargo. Aggravated ones take a day of rest, never a fight. */
+export const HEALING_ORDER: readonly Wound[] = ['l', 'c']
 
-/** The next wound that somebody would heal with this much blood. */
+/** The next wound that somebody would heal in a fight with this much blood. */
 export const nextHealing = (who: Fighter, wounds: readonly Wound[], blood: number): Wound | undefined =>
-  HEALING_ORDER.find((w) => wounds.includes(w) && healingCost(who.sheet.kind, w) <= blood && !(w === 'a' && who.vitals.aggravatedHealed !== undefined))
+  HEALING_ORDER.find((w) => wounds.includes(w) && healingCost(who.sheet.kind, w) <= blood)

@@ -40,11 +40,13 @@ forms:
         - name: Mordisco
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 8
           damage: { type: l, traits: [Fuerza], bonus: -1 }
         - name: Garras
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: a, traits: [Fuerza], bonus: 2 }
   - name: Cambiar a Crinos
@@ -78,11 +80,13 @@ forms:
         - name: Mordisco
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 5
           damage: { type: l, traits: [Fuerza], bonus: 1 }
         - name: Garras
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: a, traits: [Fuerza], bonus: 2 }
   - name: Cambiar a Hispo
@@ -114,11 +118,13 @@ forms:
         - name: Mordisco
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 5
           damage: { type: l, traits: [Fuerza], bonus: 2 }
         - name: Garras
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: a, traits: [Fuerza], bonus: 2 }
   - name: Cambiar a Lupus
@@ -150,10 +156,12 @@ forms:
         - name: Mordisco
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 5
           damage: { type: l, traits: [Fuerza], bonus: 1 }
         - name: Garras
           action: main
           traits: [Destreza, Pelea]
+          melee: true
           difficulty: 6
           damage: { type: a, traits: [Fuerza], bonus: 2 }

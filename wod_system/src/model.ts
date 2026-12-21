@@ -23,6 +23,8 @@ export interface Power {
   action?: PowerAction
   /** Of a weapon: the turns that go by, reloading or taking aim, between one attack and the next. */
   reload?: number
+  /** A blow of the body, such as claws or fangs: shields stop it, and Resistencia absorbs it even when it is aggravated. Weapons always are. */
+  melee?: boolean
   combat?: PowerCombat
   effect: string
 }

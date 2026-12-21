@@ -35,6 +35,7 @@ powers:
       type: l
       traits: [Potestas Motus]
       bonus: 2
+    melee: true
   - name: Activar hachas
     traits: [Fuerza de Voluntad]
     difficulty: 5

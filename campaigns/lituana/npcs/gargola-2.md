@@ -41,6 +41,7 @@ powers:
       type: l
       traits: [Fuerza, Potencia]
       bonus: 4
+    melee: true
     effect: Mitad exitos (rounding up) daño letal, resto daño contundente
 hiddenCombatPowers: [Maniobras en vuelo, Vuelo ágil]
 ---

@@ -201,6 +201,7 @@ export const readPower = (r: Reader): Power =>
     damage: readDamage(r),
     cost: 'cost' in r.data ? r.numbers('cost') : undefined,
     action: r.oneOf('action', POWER_ACTIONS),
+    melee: r.flag('melee') || undefined,
     combat: readCombat(r),
     effect: r.text('effect') ?? '',
   })

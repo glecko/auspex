@@ -1,5 +1,5 @@
 import { condition, type Condition, type HealthLevel } from './health'
-import type { Boost, CreatureKind, Form, FormKey, Power, PowerAction, PowerCost, Stats, Summon, Vitals, Weapon } from './model'
+import { WEAPON_KINDS, type Boost, type CreatureKind, type Form, type FormKey, type Power, type PowerAction, type PowerCost, type Stats, type Summon, type Vitals, type Weapon } from './model'
 import { fold } from './names'
 import { FAITH, GAROU_POOLS, biteOf, weaponRulesKey, formPowerKey, namedPowerReference, powerKey, rules, type DisciplinePower, type GarouPool } from './rules'
 import { virtuesOf } from './traits'
@@ -64,6 +64,10 @@ export function weaponPower(weapon: Weapon): Power {
     reload: weapon.reload, effect: weapon.effect ?? '', reference: weaponRulesKey(weapon.kind),
   }
 }
+
+/** Whether an attack is a weapon or the bite, which are always blows: see `Power.melee`. */
+export const isWeapon = ({ reference }: Power): boolean =>
+  reference !== undefined && (reference === powerKey('attack', '', rules.weapons.bite.name) || WEAPON_KINDS.some((kind) => reference === weaponRulesKey(kind)))
 
 /** Weapons, and the bite of a cainite who knows how to fight, unless something of theirs has its name. */
 export function attacksOf({ weapons = [], powers, traits, cainite }: Stats): DisciplinePower[] {
@@ -156,7 +160,9 @@ export function ownPower(p: Power): OwnedPower {
   const combat = p.combat ?? entry.power.combat
   const known = { ...entry.power, action, combat, discipline: entry.kind === 'discipline' ? entry.group : undefined, reference: entry.key }
   if (!p.traits && p.dice === undefined && !p.damage && !p.effect) return known
-  return known.form ? { ...known, ...p, cost: p.cost ?? known.cost, action, combat, reference: entry.key } : { ...p, action, combat, discipline: known.discipline, reference: entry.key }
+  return known.form
+    ? { ...known, ...p, cost: p.cost ?? known.cost, action, combat, reference: entry.key }
+    : { ...p, action, combat, melee: p.melee ?? known.melee, discipline: known.discipline, reference: entry.key }
 }
 
 /** What is written in the character's file, and whatever their disciplines give. */
