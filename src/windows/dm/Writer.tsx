@@ -9,7 +9,7 @@ import { LinkedText } from './LinkedText'
  * The text as it is kept, filling the leaf. It is saved while writing.
  * The main process compares every version with the one it was written over, so a change made outside is never lost.
  */
-export function Writer({ page, onOpen }: { page: Page; onOpen: () => void }) {
+export function Writer({ page, notes = false, onOpen }: { page: Page; notes?: boolean; onOpen: () => void }) {
   const { dispatch, edit } = useApp()
   const area = useRef<HTMLTextAreaElement>(null)
 
@@ -19,24 +19,28 @@ export function Writer({ page, onOpen }: { page: Page; onOpen: () => void }) {
     el.focus({ preventScroll: true })
     // Opening the text must not lose the place where it was being read.
     const top = Math.max(0, el.closest('.leaf')!.scrollTop - el.offsetTop)
-    const line = Math.round((top / Math.max(1, el.scrollHeight)) * page.body.length)
-    const start = line === 0 ? 0 : page.body.lastIndexOf('\n', line) + 1
+    const text = el.value
+    const line = Math.round((top / Math.max(1, el.scrollHeight)) * text.length)
+    const start = line === 0 ? 0 : text.lastIndexOf('\n', line) + 1
     el.setSelectionRange(start, start)
   }, [])
 
   return (
     <div className="writer">
       <div className="heading-line">
-        <TextField
-          heading required label={es.plan.title} value={page.title}
-          onChange={(title) => dispatch({ type: 'page/change', page: page.id, patch: { title }, typing: true })}
-        />
+        {notes ? <h1>{es.notes.title}<small>{page.title}</small></h1> : (
+          <TextField
+            heading required label={es.plan.title} value={page.title}
+            onChange={(title) => dispatch({ type: 'page/change', page: page.id, patch: { title }, typing: true })}
+          />
+        )}
         <button className="primary" data-mark onClick={() => edit(null)}>{es.edit.done}</button>
       </div>
       <LinkedText
-        label={es.reading.markdown} placeholder={es.edit.writeHere} value={page.body} area={area} onLeave={() => edit(null)}
+        label={notes ? es.notes.label : es.reading.markdown} placeholder={notes ? es.notes.placeholder : es.edit.writeHere}
+        value={notes ? (page.notes ?? '') : page.body} area={area} onLeave={() => edit(null)}
         tag={page.kind === 'session' ? es.sessionTag(page.number!) : page.title}
-        onWrite={(body, from) => dispatch({ type: 'page/edit', page: page.id, body, from, typing: true })}
+        onWrite={(body, from) => dispatch({ type: 'page/edit', page: page.id, body, from, typing: true, ...(notes && { notes: true as const }) })}
       />
       <footer>
         <p className="hint">{es.edit.writerHint}</p>

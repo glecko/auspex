@@ -273,6 +273,14 @@ export const es = {
     playing: 'Sonando',
   },
 
+  notes: {
+    title: 'Notas',
+    label: 'Notas de la sesión',
+    placeholder: 'Lo que pasa en la mesa, en Markdown.',
+    script: 'Guion',
+    nothing: 'Sin notas de esta sesión.',
+  },
+
   odds: {
     atLeast: (n: number) => plural(n, 'éxito', 'éxitos'),
     limited: 'Limitada',
@@ -621,6 +629,7 @@ export const es = {
       ['Alt ← →', 'Atrás y adelante'],
       ['Ctrl 1 … 6', 'Pantallas del menú, en orden'],
       ['Ctrl M', 'Sesión o planificar'],
+      ['Ctrl N', 'Notas de la sesión: escribir en ellas desde la escena, o leerlas al planificar'],
       ['Ctrl D', 'Calendario'],
       ['T', 'A la tele, la imagen o retrato abierto'],
       ['Ctrl 0', 'Tele a negro'],

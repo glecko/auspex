@@ -18,6 +18,7 @@ import { InputBox } from './InputBox'
 import { Marks } from './Marks'
 import { MediaScreen } from './Media'
 import { FightScreen } from './Fights'
+import { focusNotes } from './Notes'
 import { NpcScreen } from './People'
 import { PlayerList } from './Players'
 import { QuickBar } from './Quick'
@@ -126,6 +127,23 @@ interface Commands {
 function useKeyboard({ showMarks, toggleHelp, help, closeReview }: Commands) {
   const app = useApp()
 
+  /** While playing, to the scene and into the notes, and out again. While planning, the notes of the session being read, or of the current one. */
+  const toggleNotes = () => {
+    if (app.mode === 'session') {
+      const area = document.querySelector<HTMLTextAreaElement>('.notes textarea')
+      if (area && document.activeElement === area) return area.blur()
+      focusNotes()
+      if (app.screen !== 'scene') app.go('scene')
+      return
+    }
+    const { pages, currentSession } = app.state.campaign
+    const page = pages[app.visit.page]
+    const session = page?.kind === 'session' ? page.id : currentSession
+    if (app.screen === 'texts' && session === page?.id) return app.readNotes(!app.notes)
+    app.open(session)
+    app.readNotes(true)
+  }
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const { state, dispatch } = app
@@ -142,6 +160,7 @@ function useKeyboard({ showMarks, toggleHelp, help, closeReview }: Commands) {
         if (key === 'm') return done(), app.setMode(app.mode === 'session' ? 'plan' : 'session')
         if (key === '0') return done(), dispatch({ type: 'tv/blank' })
         if (key === 'p') return done(), dispatch({ type: 'music/toggle' })
+        if (key === 'n') return done(), toggleNotes()
         return
       }
       if (e.altKey) {

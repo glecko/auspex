@@ -70,7 +70,7 @@ function typingKey(action: Action): string | null {
     case 'xp/adjust':
       return `${action.type}:${action.session}:${action.player}`
     case 'page/edit':
-      return action.typing ? `${action.type}:${action.page}` : null
+      return action.typing ? `${action.type}:${action.page}:${action.notes ? 'notes' : 'body'}` : null
     case 'page/change':
     case 'npc/change':
     case 'player/change':

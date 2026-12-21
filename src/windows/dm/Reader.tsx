@@ -3,32 +3,41 @@ import type { Check } from '../../../wod_system/src/dice'
 import { replaceBlock, splitBlocks } from '../../core/markdown'
 import type { Id, Page } from '../../core/model'
 import { es } from '../../ui/strings'
-import { useApp } from './app'
+import { notesKey, useApp } from './app'
 import { Icon } from './Icon'
 import { Odds } from './Odds'
 import { BlockView, type TextHandlers } from './Text'
 import { Writer } from './Writer'
 
 export function Reader() {
-  const { state, visit, mode, editing, leaf } = useApp()
+  const { state, visit, mode, editing, leaf, notes: wantsNotes } = useApp()
   const page = state.campaign.pages[visit.page]
   /** Coming back from writing, the text stays where it was. */
   const written = useRef(false)
   if (!page) return <p className="leaf hint nothing">{es.reading.empty}</p>
+  const notes = mode === 'plan' && wantsNotes && page.kind === 'session'
+  const writing = mode === 'plan' && editing === (notes ? notesKey(page.id) : page.id)
+  const key = `${notes ? 'notes' : 'page'}-${page.id}`
   return (
     <div className="leaf" ref={leaf}>
-      {mode === 'plan' && editing === page.id ? <Writer key={page.id} page={page} onOpen={() => (written.current = true)} /> : <PageView page={page} written={written} />}
+      {writing
+        ? <Writer key={key} page={page} notes={notes} onOpen={() => (written.current = true)} />
+        : <PageView key={key} page={page} notes={notes} written={written} />}
     </div>
   )
 }
 
-function PageView({ page, written }: { page: Page; written: RefObject<boolean> }) {
+/** A text, or the notes of a session while planning. */
+function PageView({ page, notes, written }: { page: Page; notes: boolean; written: RefObject<boolean> }) {
   const article = useRef<HTMLElement>(null)
-  const { state, mode, visit, leaf, open, dispatch, say, edit, look } = useApp()
+  const { state, mode, visit, leaf, open, dispatch, say, edit, look, readNotes } = useApp()
   const [asked, setAsked] = useState<{ check: Check; line: DOMRect } | null>(null)
   /** The text is held as it was when the editor opened, so that a file that changes meanwhile does not move it. */
   const [editing, setEditing] = useState<{ index: number; body: string } | null>(null)
-  const blocks = splitBlocks(editing?.body ?? page.body)
+  const body = notes ? (page.notes ?? '') : page.body
+  const blocks = splitBlocks(editing?.body ?? body)
+  const write = (to: string, from: string) => dispatch({ type: 'page/edit', page: page.id, body: to, from, ...(notes && { notes: true as const }) })
+  const editAll = () => edit(notes ? notesKey(page.id) : page.id)
 
   // Return to the exact place, and point at the link that was followed.
   useLayoutEffect(() => {
@@ -36,7 +45,7 @@ function PageView({ page, written }: { page: Page; written: RefObject<boolean> }
     setEditing(null)
     const el = article.current!.closest('.leaf')!
     if (written.current) return void (written.current = false)
-    el.scrollTop = visit.scroll
+    el.scrollTop = notes ? 0 : visit.scroll
     const link = visit.link === null ? undefined : el.querySelectorAll('.to-page')[visit.link]
     if (!link) return
     link.classList.add('came-from')
@@ -61,14 +70,14 @@ function PageView({ page, written }: { page: Page; written: RefObject<boolean> }
   }
   const handlers: TextHandlers = {
     onPage: follow,
-    onChange: (change) => dispatch({ type: 'page/edit', page: page.id, body: change(page.body), from: page.body }),
+    onChange: (change) => write(change(body), body),
     onCheck: (check, at) => setAsked(asked?.check === check ? null : { check, line: at.getBoundingClientRect() }),
   }
   const save = (index: number, source: string) => {
     setEditing(null)
     const from = editing!.body
     if (source.trim() === (blocks[index]?.source.trim() ?? '')) return
-    dispatch({ type: 'page/edit', page: page.id, body: replaceBlock(from, index, source), from })
+    write(replaceBlock(from, index, source), from)
   }
   const play = () => {
     dispatch({ type: 'session/play', page: page.id })
@@ -88,13 +97,19 @@ function PageView({ page, written }: { page: Page; written: RefObject<boolean> }
               </button>
             )}
             {mode === 'plan' && (
-              <button className="quiet" data-mark data-edit title="E" onClick={() => edit(page.id)}>
+              <button className="quiet" data-mark data-edit title="E" onClick={editAll}>
                 <Icon name="pen" />
                 {es.reading.edit}
               </button>
             )}
           </div>
-          {page.kind === 'session' && page.id !== state.campaign.currentSession && (
+          {mode === 'plan' && page.kind === 'session' && (
+            <div className="segmented notes-switch" role="group" title="Ctrl N">
+              <button data-mark aria-pressed={!notes} onClick={() => readNotes(false)}>{es.notes.script}</button>
+              <button data-mark aria-pressed={notes} onClick={() => readNotes(true)}>{es.notes.title}</button>
+            </div>
+          )}
+          {!notes && page.kind === 'session' && page.id !== state.campaign.currentSession && (
             <button className="quiet play-session" data-mark onClick={play}>
               <Icon name="play" />
               {es.reading.play}
@@ -107,7 +122,7 @@ function PageView({ page, written }: { page: Page; written: RefObject<boolean> }
             <BlockEditor key={`edit-${i}`} source={block.source} onDone={(source) => save(i, source)} />
           ) : (
             <section key={i} className="block">
-              {mode === 'session' && <button className="edit" data-edit title={es.reading.edit} aria-label={es.reading.edit} tabIndex={-1} onClick={() => setEditing({ index: i, body: page.body })}>
+              {mode === 'session' && <button className="edit" data-edit title={es.reading.edit} aria-label={es.reading.edit} tabIndex={-1} onClick={() => setEditing({ index: i, body })}>
                 <Icon name="pen" />
               </button>}
               <BlockView block={block} handlers={handlers} />
@@ -119,7 +134,7 @@ function PageView({ page, written }: { page: Page; written: RefObject<boolean> }
           (editing ? (
             <BlockEditor source="" onDone={(source) => save(0, source)} />
           ) : (
-            <button className="quiet" data-mark data-edit onClick={() => (mode === 'plan' ? edit(page.id) : setEditing({ index: 0, body: page.body }))}>
+            <button className="quiet" data-mark data-edit onClick={() => (mode === 'plan' ? editAll() : setEditing({ index: 0, body }))}>
               <Icon name="pen" />
               {es.reading.write}
             </button>

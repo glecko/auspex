@@ -55,9 +55,10 @@ const SINGLE = [CAMPAIGN, STATE, CALENDAR, XP, MEDIA]
 const IMAGES = /\.(jpe?g|png|webp|gif|avif|bmp|svg|mp4)$/i
 const SONGS = /\.(mp3|ogg|oga|opus|m4a|aac|wav|flac)$/i
 
-type FileKind = Page['kind'] | 'npc' | 'creature' | 'player' | 'fight'
+type FileKind = Page['kind'] | 'notes' | 'npc' | 'creature' | 'player' | 'fight'
 const FOLDERS: [RegExp, FileKind][] = [
   [/^sessions\/.+\.md$/, 'session'],
+  [/^notes\/.+\.md$/, 'notes'],
   [/^modules\/.+\.md$/, 'module'],
   [/^places\/.+\.md$/, 'place'],
   [/^reference\/.+\.md$/, 'reference'],
@@ -505,14 +506,16 @@ export function readCampaign(texts: ReadonlyMap<string, string>, mediaFiles: rea
   const npcs: Record<Id, Npc> = {}
   const players: Player[] = []
   const fights: Record<Id, Fight> = {}
+  /** By session, which may come later. */
+  const notes: Record<Id, string> = {}
 
   for (const path of [...texts.keys()].sort()) {
     const kind = kindOf(path)
     if (!kind) continue
     open(path, (doc) => {
-      const group = kind === 'npc' || kind === 'creature' ? 'npc' : kind === 'player' || kind === 'fight' ? kind : 'page'
+      const group = kind === 'npc' || kind === 'creature' ? 'npc' : kind === 'player' || kind === 'fight' || kind === 'notes' ? kind : 'page'
       const r = new Reader(doc.data)
-      const id = r.text('id') ?? slug(titleOf(path))
+      const id = (kind === 'notes' ? r.text('session') : r.text('id')) ?? slug(titleOf(path))
       const name = r.text('name') ?? r.text('title') ?? titleOf(path)
       const key = `${group}:${id}`
       const other = paths.get(key)
@@ -520,6 +523,7 @@ export function readCampaign(texts: ReadonlyMap<string, string>, mediaFiles: rea
       if (group === 'npc') npcs[id] = readNpc(id, r.text('name') ?? titleOf(path), kind, doc)
       else if (group === 'player') players.push(readPlayer(id, name, doc))
       else if (group === 'fight') fights[id] = readFight(id, name, doc)
+      else if (group === 'notes') notes[id] = doc.body ?? ''
       else {
         const page: Page = { id, kind: kind as Page['kind'], title: r.text('title') ?? titleOf(path), body: doc.body ?? '' }
         if (kind === 'session') page.number = r.number('number') ?? Number(/^\d+/.exec(fileName(path))?.[0] ?? 1)
@@ -529,6 +533,8 @@ export function readCampaign(texts: ReadonlyMap<string, string>, mediaFiles: rea
       paths.set(key, path)
     })
   }
+  // Notes of a session that is not there are left alone in their file.
+  for (const [id, body] of Object.entries(notes)) if (pages[id]?.kind === 'session' && body) pages[id].notes = body
 
   const { name = fallbackName, order, settings } = open(CAMPAIGN, (d) => readSettings(d.data)) ?? { ...readSettings({}), name: undefined }
   const seat = ({ id }: Player) => (order.includes(id) ? order.indexOf(id) : order.length)
@@ -578,6 +584,7 @@ export function assignPaths({ campaign }: AppState, known: Paths, taken: Iterabl
   }
   for (const page of Object.values(campaign.pages)) {
     const name = slug(page.title)
+    if (page.notes) give(`notes:${page.id}`, `notes/${pad(page.number ?? 0)}-${name}`)
     if (page.kind === 'session') give(`page:${page.id}`, `sessions/${pad(page.number ?? 0)}-${name}`)
     else give(`page:${page.id}`, `${{ place: 'places', reference: 'reference', module: 'modules', printable: 'printables' }[page.kind]}/${name}`)
   }
@@ -612,6 +619,8 @@ export function writeCampaign(state: AppState, paths: Paths): Map<string, Doc> {
   docs.set(XP, once(campaign.xp, writeXp))
   docs.set(MEDIA, once(campaign.media, writeMedia))
   for (const page of Object.values(campaign.pages)) add(`page:${page.id}`, once(page, writePage))
+  // A file only once something is written in it.
+  for (const page of Object.values(campaign.pages)) if (page.notes) add(`notes:${page.id}`, { data: { session: page.id }, body: page.notes })
   for (const npc of ownNpcs(campaign)) add(`npc:${npc.id}`, once(npc, writeNpc))
   for (const player of campaign.players) add(`player:${player.id}`, once(player, writePlayer))
   for (const fight of Object.values(campaign.fights)) add(`fight:${fight.id}`, once(fight, writeFight))

@@ -155,11 +155,12 @@ export class Store {
   dispatch(action: Action): void {
     if (action.type === 'page/edit' && action.from !== undefined) {
       const page = this.state.campaign.pages[action.page]
+      const now = page && (action.notes ? (page.notes ?? '') : page.body)
       // The paragraph was open while its file changed: my version waits until one of both is chosen.
-      if (page && page.body !== action.from && page.body !== action.body) {
-        const path = this.#paths.get(`page:${page.id}`)!
-        const saved = this.#saved.get(path)
-        if (saved) this.#conflict(path, renderFile(path, this.#good.get(path), saved, { data: saved.data, body: action.body }))
+      if (page && now !== action.from && now !== action.body) {
+        const path = this.#paths.get(`${action.notes ? 'notes' : 'page'}:${page.id}`)
+        const saved = path === undefined ? undefined : this.#saved.get(path)
+        if (path !== undefined && saved) this.#conflict(path, renderFile(path, this.#good.get(path), saved, { data: saved.data, body: action.body }))
         return
       }
     }

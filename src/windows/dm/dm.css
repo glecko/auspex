@@ -241,6 +241,79 @@ kbd {
   grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
 }
 
+/* --- Notes of the session ------------------------------------------------------------------ */
+
+/* While playing, the lower part of the desk on the scene screen, whatever is looked at above it. */
+.desk:has(> .notes) {
+  grid-template-rows: minmax(0, 1fr) minmax(8rem, 28%);
+}
+
+.notes {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  border-top: 1px solid var(--line);
+}
+
+.notes header {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.6rem 1.2rem 0.1rem;
+}
+
+.notes h2 {
+  font-size: 1.3rem;
+  transition: color 0.16s;
+}
+
+.notes:focus-within h2 {
+  color: var(--link);
+}
+
+/* The text fills the space and scrolls inside it. */
+.notes .linked-text {
+  grid-auto-rows: minmax(100%, auto);
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+.notes .linked-text > :is(.linked-shadow, textarea) {
+  padding: 0.3rem 1rem 2rem 1.2rem;
+  font-family: var(--notes);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+
+.notes .linked-text textarea {
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  cursor: text;
+}
+
+.notes .linked-text textarea:focus {
+  outline: 0;
+}
+
+.notes .linked-text textarea::placeholder {
+  color: var(--dim);
+  font-style: italic;
+}
+
+/* While planning, a session is what was prepared or what happened. */
+.notes-switch {
+  margin: -0.5rem 0 1.1rem;
+  font-size: 1rem;
+}
+
+.writer h1 small {
+  margin-left: 0.7rem;
+  font-family: var(--notes);
+  font-size: 0.45em;
+}
+
 /* The left side when it is not text. */
 .pane {
   container: pane / inline-size;

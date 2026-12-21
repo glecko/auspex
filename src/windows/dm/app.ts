@@ -11,6 +11,9 @@ import type { Check } from '../../../wod_system/src/dice'
 import { exceedsAggravatedLimit } from '../../../wod_system/src/health'
 
 export type Mode = 'session' | 'plan'
+
+/** What `editing` holds while the notes of a session are written. */
+export const notesKey = (session: Id): string => `notes:${session}`
 export type Screen = 'scene' | 'players' | 'combat' | 'texts' | 'npcs' | 'media' | 'calendar' | 'fights'
 
 /** The menu of each mode. The first screen is the one with the text. */
@@ -95,7 +98,11 @@ export interface App {
   fight: Id
   openFight(fight: Id): void
 
-  /** The text or NPC being changed while planning. */
+  /** While planning, a session shows what happened at the table instead of what was prepared. */
+  notes: boolean
+  readNotes(on: boolean): void
+
+  /** The text or NPC being changed while planning. The notes of a session go by `notesKey`. */
   editing: Id | null
   edit(id: Id | null): void
   /** Each gives the id of what it makes. */
@@ -155,6 +162,7 @@ export function useCreateApp(snapshot: OpenSnapshot): App {
   const [chosenFight, setFight] = useState<Id>()
   const fight = campaign.fights[chosenFight ?? '']?.id ?? Object.keys(campaign.fights)[0] ?? ''
   const [editing, edit] = useState<Id | null>(null)
+  const [notes, readNotes] = useState(false)
   // An NPC is edited where it was opened: once something else is shown there, or elsewhere, it opens again as a card.
   const top = allLooks[screen]?.at(-1)
   const shown = `${mode} ${screen} ${top?.type === 'npc' ? top.id : top?.type ?? ''}`
@@ -193,6 +201,7 @@ export function useCreateApp(snapshot: OpenSnapshot): App {
   const open = (page: Id, link: number | null = null) => {
     if (!campaign.pages[page]) return say(es.missing)
     edit(null)
+    readNotes(false)
     const scroll = leaf.current?.scrollTop
     setTrails((old) => {
       const { visits, at } = old[mode]
@@ -312,6 +321,13 @@ export function useCreateApp(snapshot: OpenSnapshot): App {
       setFight(id)
       setLooks(() => [], 'fights')
       go('fights')
+    },
+    notes,
+    readNotes: (on) => {
+      // The place in what was prepared is kept for the way back; the notes always open at the top.
+      if (on && !notes) leaveText()
+      edit(null)
+      readNotes(on)
     },
     editing, edit,
     create: {

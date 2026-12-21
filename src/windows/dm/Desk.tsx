@@ -7,6 +7,7 @@ import { DayPlan } from './Calendar'
 import { CombatPanel } from './Combat'
 import { Icon } from './Icon'
 import { Ledger } from './Ledger'
+import { SessionNotes } from './Notes'
 import { MediaBrowser } from './Media'
 import { FightRecruit } from './Fights'
 import { TextIndex } from './Index'
@@ -15,7 +16,7 @@ import { Sheet } from './Players'
 
 /** The right side: what belongs to the screen, or whatever was looked up, on top of it until closed. */
 export function Desk() {
-  const { state, screen, looks, unlook, player, ledger } = useApp()
+  const { state, mode, screen, looks, unlook, player, ledger } = useApp()
   const { campaign } = state
 
   const own = (): { panel: ReactNode } | { first: Look | undefined } => {
@@ -70,6 +71,7 @@ export function Desk() {
           <LookCard item={power} />
         </div>
       )}
+      {mode === 'session' && screen === 'scene' && <SessionNotes />}
     </aside>
   )
 }

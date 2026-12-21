@@ -70,7 +70,7 @@ export type Action =
   | { type: 'calendar/sentence'; day: number; text: string }
   | { type: 'calendar/festivity'; day: number; text: string; yearly: boolean }
   /** `from` is the text the edit was based on. While `typing`, all the changes to one thing are a single step to undo. */
-  | { type: 'page/edit'; page: Id; body: string; from?: string; typing?: boolean }
+  | { type: 'page/edit'; page: Id; body: string; from?: string; typing?: boolean; notes?: true }
   /** Ids are chosen by whoever asks, so that what was just made can be opened. */
   | { type: 'page/create'; id: Id; kind: PageKind; title: string }
   | { type: 'page/change'; page: Id; patch: Partial<Pick<Page, 'title' | 'number' | 'print'>>; typing?: boolean }
@@ -346,8 +346,9 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
 
     case 'page/edit': {
       const page = campaign.pages[action.page]
-      if (!page || page.body === action.body) return state
-      return withCampaign({ pages: { ...campaign.pages, [page.id]: { ...page, body: action.body } } })
+      const field = action.notes ? 'notes' : 'body'
+      if (!page || (page[field] ?? '') === action.body || (action.notes && page.kind !== 'session')) return state
+      return withCampaign({ pages: { ...campaign.pages, [page.id]: { ...page, [field]: action.body } } })
     }
     case 'page/create': {
       const { id, kind, title } = action

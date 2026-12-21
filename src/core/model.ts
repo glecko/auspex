@@ -18,6 +18,8 @@ export interface Page {
   /** Printables only. */
   print?: PrintSettings
   body: string
+  /** Sessions only: what happened at the table, in the DM's own words. Kept in a file of its own. */
+  notes?: string
 }
 
 export interface CampaignForm extends Form {
