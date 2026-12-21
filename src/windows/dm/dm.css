@@ -206,6 +206,11 @@ kbd {
   overflow: hidden;
 }
 
+/* Playing, the text leads; what goes on the TV and the notes need less room. */
+.screen[data-screen='scene'] {
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+}
+
 .screen[data-screen='players'] {
   grid-template-columns: 15.5rem minmax(0, 1fr);
 }
@@ -282,8 +287,8 @@ kbd {
 .notes .linked-text > :is(.linked-shadow, textarea) {
   padding: 0.3rem 1rem 2rem 1.2rem;
   font-family: var(--notes);
-  font-size: 1.02rem;
-  line-height: 1.5;
+  font-size: max(1rem, 16px);
+  line-height: 1.45;
 }
 
 .notes .linked-text textarea {
@@ -535,13 +540,14 @@ kbd {
   scrollbar-gutter: stable;
 }
 
+/* About as much on screen as a page of a document: a modest face, and long lines while the leaf allows them. */
 .leaf article {
   position: relative;
-  max-width: 43rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: 1.1rem 1.4rem 45vh 2.7rem;
-  font-size: 1.28rem;
-  line-height: 1.48;
+  font-size: max(1rem, 16px);
+  line-height: 1.45;
 }
 
 .over {
@@ -549,21 +555,21 @@ kbd {
 }
 
 .leaf h1 {
-  margin-bottom: 1.1rem;
-  font-size: 2.5rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.9rem;
   line-height: 1.08;
   text-wrap: balance;
 }
 
 .leaf h2 {
-  margin: 2.1rem 0 0.5rem;
-  font-size: 1.65rem;
+  margin: 1.3em 0 0.35em;
+  font-size: 1.35rem;
   line-height: 1.15;
 }
 
 .block {
   position: relative;
-  margin-bottom: 0.85rem;
+  margin-bottom: 0.7em;
 }
 
 .block ul,
@@ -674,7 +680,7 @@ kbd {
   display: block;
   field-sizing: content;
   width: 100%;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.7em;
   padding: 0.5rem 0.8rem;
   border: 1px solid var(--link);
   border-radius: 5px;
@@ -685,7 +691,7 @@ kbd {
 
 /* Words to say aloud: another face, larger and brighter, with a penwork initial. */
 blockquote {
-  margin: 1.3rem 0 1.4rem;
+  margin: 1em 0 1.1em;
   padding: 0.1rem 0 0.1rem 1.2rem;
   border-left: 4px double #66749f;
   font-family: var(--voice-face);
@@ -1561,10 +1567,17 @@ input::placeholder {
 
 /* --- Scene --------------------------------------------------------------------------------- */
 
+/* The choice of where to look goes under the filter when they do not fit side by side. */
 .scene-filter {
   display: flex;
-  gap: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.8rem;
   margin: 0 0 0.9rem;
+}
+
+.scene-filter input {
+  flex: 1 1 20.5rem;
+  min-width: 0;
 }
 
 .songs {
@@ -4697,14 +4710,15 @@ button.add-by-name:hover {
   margin: -0.6rem 0 1rem -0.5rem;
 }
 
+/* As wide as the text it writes. */
 .writer {
-  max-width: 50rem;
+  max-width: 52rem;
   margin: 0 auto;
   padding: 1.1rem 1.6rem 1.4rem;
 }
 
 .writer .heading-field input {
-  font-size: 2.3rem;
+  font-size: 1.9rem;
 }
 
 /* Filling the leaf. */
@@ -4714,8 +4728,8 @@ button.add-by-name:hover {
 
 .writer .linked-text > :is(.linked-shadow, textarea) {
   padding: 0.9rem 1.1rem 2rem;
-  font-size: 1.16rem;
-  line-height: 1.55;
+  font-size: max(1rem, 16px);
+  line-height: 1.5;
 }
 
 .writer .linked-text textarea {
