@@ -9,8 +9,6 @@ Los jugadores van a dar caza a la tribu de Lhiannan, cuyo refugio principal en L
 
 [Arboleda Lhiannan](image:img-arboleda-lhiannan)
 
-[La tribu de Lhiannan](image:img-lhiannan)
-
 ## Layout
 
 En las profundidades de un bosque, una colina cubierta de árboles enormes que tapan la luz del sol completamente. Son árboles milenarios, sobrenaturalmente altos.
@@ -123,13 +121,17 @@ output [final outcome DADOS_IMPACTAR d NORMAL]
 
 ## (Puzzle) Orden de imágenes
 
-El camino está bloqueado por un entramado vegetal de árboles. Los PJs encuentran 4 dibujos rupestres que tienen que ordenar. Un árbol con cara les habla, y les dice que hablen con él cuando hayan ordenado las escenas. [Hay imagen](image:img-dibujos-rupestres).
+El camino está bloqueado por un entramado vegetal de árboles. Los PJs encuentran 4 dibujos rupestres que tienen que ordenar. Un árbol con cara les habla, y les dice que hablen con él cuando hayan ordenado las escenas.
+
+[Dibujos](image:img-dibujos-rupestres)
 
 **Solución:** Amanecer → Mediodía → Atardecer → Noche
 
 **Si se equivocan:** El jugador que ha hablado con el árbol recibe 1A de una cerbatana envenenada que se dispara de entre los árboles.
 
 ## (Boss final) Matriarca & tribu
+
+[La tribu de Lhiannan](image:img-lhiannan)
 
 La tribu entera les espera en el centro de la arboleda. Cada uno se ha preparado para el combate con un ritual de Ogham.
 

@@ -72,7 +72,9 @@ Arnau
 
 ## Investigación
 
-**Refugio de Bela:** El castillo de Křivoklát, justo a las afueras de Praga, al oeste. En él residía con sus 4 sirvientes ghouls. ([Imagen](image:img-castillo-de-krivoklat-refugio-de-bela))
+**Refugio de Bela:** El castillo de Křivoklát, justo a las afueras de Praga, al oeste. En él residía con sus 4 sirvientes ghouls.
+
+[Imagen](image:img-castillo-de-krivoklat-refugio-de-bela)
 
 ### Entrada al castillo
 

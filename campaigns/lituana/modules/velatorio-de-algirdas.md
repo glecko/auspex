@@ -37,6 +37,8 @@ Hanul les recibe en persona, en la puerta de su castillo.
 
 Sembla un ritual de vigilia paga. Una única cadira buida, representant al mort que ja no hi es, está de cara a una llar de foc encesa. Als seus peus hi ha ofrenes, i una copa de vi.
 
+[Velatorio](image:img-vela)
+
 Asistentes (y primera impresión):
 
 1. Hanul y Kernius

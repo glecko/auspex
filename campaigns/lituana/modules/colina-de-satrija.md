@@ -18,7 +18,7 @@ Es la colina más alta de Samogitia, con un gran altar pagano. Está rodeada por
 
 Al mediodía del día de Sambariai (intentionally vague date para que sea justo cuando llegan los PJs) habrá un eclipse total, cuyo centro pasará por la colina de Šatrija.
 
-**Time pressure:** Gracias al eclipse, completaran el Sellisternium. El eclipse durará 2**2 minutos**, es el tiempo que tendrán los PJs para derrotar a los Tremere, antes de que salga el sol y mueran calcinados.
+**Time pressure:** Gracias al eclipse, completaran el Sellisternium. El eclipse durará **22 minutos**, es el tiempo que tendrán los PJs para derrotar a los Tremere, antes de que salga el sol y mueran calcinados.
 
 Este eclipse no se repetirá hasta dentro de 70 años, es la única oportunidad de los Tremere de completar el ritual.
 

@@ -44,7 +44,9 @@ En el centro de la sala, una maqueta hecha de arena levitando muestra una prósp
 
 ## (Puzzle) Idiomas arcaicos
 
-En la sala hay [5 estatuas](image:img-estatuas-de-la-edad-del-bronce) pequeñas que representan a hombres y mujeres vestidos con extrañas vestimentas. Cada estatua tiene una inscripción en los pies, una sola palabra, en idiomas que los jugadores (a priori) no reconocen. Cada estatua se puede rotar a sus 4 posiciones cardinales. Al fondo de la habitación hay una puerta de roble con un pomo de bronce.
+En la sala hay 5 estatuas pequeñas que representan a hombres y mujeres vestidos con extrañas vestimentas. Cada estatua tiene una inscripción en los pies, una sola palabra, en idiomas que los jugadores (a priori) no reconocen. Cada estatua se puede rotar a sus 4 posiciones cardinales. Al fondo de la habitación hay una puerta de roble con un pomo de bronce.
+
+[Estatuas](image:img-estatuas-de-la-edad-del-bronce)
 
 Cada estatua representa a una persona de una civilización de la Edad del Bronce. Las palabras indican la dirección a la que se debe rotar la estatua.
 
@@ -91,7 +93,7 @@ En el siglo 13 a.C. (un milenio después del Gran Diluvio, edad del Bronce), la 
 
 ## (Puzzle) Puerta de gemas
 
-Hay una puerta con varias gemas ([hay imagen](image:img-puerta-de-gemas) para no tener que decir los nombres):
+Hay una puerta con varias gemas para no tener que decir los nombres):
 
 1. Berilo
 2. Rubi
@@ -99,6 +101,8 @@ Hay una puerta con varias gemas ([hay imagen](image:img-puerta-de-gemas) para no
 4. Amatista
 5. Topacio
 6. Esmeralda
+
+[Puerta](image:img-puerta-de-gemas)
 
 Para abrirla, tienen que tocar, en orden, las gemas para escribir la palabra **abrete** (se puede aceptar **abre**).
 

@@ -296,3 +296,11 @@ song-kya8xgxshsm:
   url: https://www.youtube.com/watch?v=KYA8XGxSHSM
   title: Medieval RPG Music & Game Music - Knights & Maidens
   tags: [Reconstrucción del castillo de Kaunas]
+img-kernius:
+  file: images/kernius.jpg
+  title: Kernius
+  tags: [retrato]
+img-vela:
+  file: images/vela.jpg
+  title: velatorio alrgirdas
+  tags: [Velatorio de Algirdas]

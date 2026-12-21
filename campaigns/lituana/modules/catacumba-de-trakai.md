@@ -124,7 +124,9 @@ Encima de un altar de piedra hay una vela negra casi consumida del todo y varias
 
 ## (Puzzle)
 
-Sala con varios cuencos con números romanos ([hay imagen](image:img-cuencos-con-numeros-romanos)). Es el [teorema chino del resto](https://es.wikipedia.org/wiki/Teorema_chino_del_resto), very easy mode. Generator: [https://www.omnicalculator.com/math/chinese-remainder](https://www.omnicalculator.com/math/chinese-remainder)
+Sala con varios cuencos con números romanos. Es el [teorema chino del resto](https://es.wikipedia.org/wiki/Teorema_chino_del_resto), very easy mode. Generator: [https://www.omnicalculator.com/math/chinese-remainder](https://www.omnicalculator.com/math/chinese-remainder)
+
+[Cuencos](image:img-cuencos-con-numeros-romanos)
 
 “*Una fuente sagrada se alza en las profundidades de Samogitia. Cada día, al anochecer, vuelve a estar llena de Vitae. No sabemos cuántos puntos contiene. El primer día, dos cainitas se repartieron la fuente a medias, y les sobró un punto. El segundo día, cinco cainitas bebieron de la fuente a partes iguales, pero les sobraron dos puntos. El tercer día, siete cainitas disfrutaron ecuánimemente de la Vitae de la fuente, y les sobraron cuatro puntos.*”
 
