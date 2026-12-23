@@ -9,7 +9,7 @@ import { LinkedText } from './LinkedText'
  * The text as it is kept, filling the leaf. It is saved while writing.
  * The main process compares every version with the one it was written over, so a change made outside is never lost.
  */
-export function Writer({ page, notes = false, onOpen }: { page: Page; notes?: boolean; onOpen: () => void }) {
+export function Writer({ page, notes = false, finding, onOpen }: { page: Page; notes?: boolean; finding: boolean; onOpen: () => void }) {
   const { dispatch, edit } = useApp()
   const area = useRef<HTMLTextAreaElement>(null)
 
@@ -34,11 +34,11 @@ export function Writer({ page, notes = false, onOpen }: { page: Page; notes?: bo
             onChange={(title) => dispatch({ type: 'page/change', page: page.id, patch: { title }, typing: true })}
           />
         )}
-        <button className="primary" data-mark onClick={() => edit(null)}>{es.edit.done}</button>
+        <button className="primary" onClick={() => edit(null)}>{es.edit.done}</button>
       </div>
       <LinkedText
         label={notes ? es.notes.label : es.reading.markdown} placeholder={notes ? es.notes.placeholder : es.edit.writeHere}
-        value={notes ? (page.notes ?? '') : page.body} area={area} onLeave={() => edit(null)}
+        value={notes ? (page.notes ?? '') : page.body} area={area} onLeave={() => edit(null)} mirrored={finding}
         tag={page.kind === 'session' ? es.sessionTag(page.number!) : page.title}
         onWrite={(body, from) => dispatch({ type: 'page/edit', page: page.id, body, from, typing: true, ...(notes && { notes: true as const }) })}
       />

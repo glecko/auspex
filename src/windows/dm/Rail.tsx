@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { startOf } from '../../core/media'
+import { actingIn } from '../../core/creatures'
 import { TV_PLAYER_ITEMS } from '../../core/model'
 import { imageOf } from '../../core/summons'
 import { rules } from '../../../wod_system/src/rules'
@@ -12,7 +13,7 @@ import { Icon, type IconName } from './Icon'
 import { useMusic } from './music'
 
 const ICONS: Record<Screen, IconName> = {
-  scene: 'book', players: 'people', combat: 'swords', texts: 'book', npcs: 'present', media: 'picture', calendar: 'calendar', fights: 'swords',
+  scene: 'book', players: 'people', combat: 'swords', texts: 'book', npcs: 'present', media: 'picture', calendar: 'calendar', fights: 'swords', statistics: 'bars',
 }
 const MODES: Mode[] = ['session', 'plan']
 
@@ -20,12 +21,12 @@ const MODES: Mode[] = ['session', 'plan']
 export function Rail({ onHelp, onReview }: { onHelp: () => void; onReview: () => void }) {
   const { state, mode, setMode, screen, go } = useApp()
   const { combat } = state.live
-  const acting = combat?.phase === 'running' ? combat.combatants[combat.order.find((t) => t.id === combat.current)?.combatant ?? ''] : undefined
+  const acting = combat?.phase === 'running' ? actingIn(combat) : undefined
   return (
     <nav className="rail">
       <div className="segmented modes" role="group" title="Ctrl M">
         {MODES.map((m) => (
-          <button key={m} data-mark aria-pressed={mode === m} onClick={() => setMode(m)}>
+          <button key={m} aria-pressed={mode === m} onClick={() => setMode(m)}>
             {es.modes[m]}
           </button>
         ))}
@@ -33,7 +34,7 @@ export function Rail({ onHelp, onReview }: { onHelp: () => void; onReview: () =>
       <ul className="screens">
         {SCREENS[mode].map((s, i) => (
           <li key={s}>
-            <button data-mark aria-current={screen === s} data-live={s === 'combat' && combat !== null} title={`Ctrl ${i + 1}`} onClick={() => go(s)}>
+            <button aria-current={screen === s} data-live={s === 'combat' && combat !== null} title={`${i + 1}`} onClick={() => go(s)}>
               <Icon name={ICONS[s]} />
               <span>
                 {es.screens[s]}
@@ -52,7 +53,7 @@ export function Rail({ onHelp, onReview }: { onHelp: () => void; onReview: () =>
 
 /** Exactly what the players see, and what is playing. */
 function Stage() {
-  const { state, snapshot, dispatch, mediaUrl, look, volume, setVolume } = useApp()
+  const { state, snapshot, dispatch, mediaUrl, look, mode, go, volume, setVolume } = useApp()
   const { tv, music, combat } = state.live
   const fighting = combat?.phase === 'running'
   const imageId = fighting ? combat.image : tv.image
@@ -62,14 +63,14 @@ function Stage() {
   const { tvView, tvConnected, tvShape } = snapshot
   const rule = tvView.mode === 'rule' ? tv.rule : undefined
   const [rulePages, setRulePages] = useState(1)
-  const showing = tvView.mode === 'rule' ? tvView.title : tv.blank ? es.tv.black : fighting ? es.tv.order : (image?.title ?? es.tv.nothing)
+  const showing = tvView.mode === 'rule' ? tvView.title : tvView.mode === 'statistics' ? es.screens.statistics : tv.blank ? es.tv.black : fighting ? es.tv.order : (image?.title ?? es.tv.nothing)
   const page = rule && Math.min(rule.page, rulePages - 1)
   return (
     <div className="stage">
       <section className="stage-tv">
         <button
           className="monitor" data-live={tvConnected && tvView.mode !== 'black'} title={showing}
-          onClick={() => rule ? look({ type: 'power', key: rule.key }, true) : imageId && look({ type: 'image', id: imageId })}
+          onClick={() => tvView.mode === 'statistics' ? mode === 'session' && go('statistics') : rule ? look({ type: 'power', key: rule.key }, true) : imageId && look({ type: 'image', id: imageId })}
           style={{ aspectRatio: tvShape, maxWidth: `${9 * tvShape}rem` }}
         >
           <TvStage view={tvView} shape={tvShape} onRulePages={setRulePages} />
@@ -79,12 +80,12 @@ function Stage() {
         <span className="stage-actions">
           {rule && page !== undefined && rulePages > 1 && (
             <span className="stage-rule-pages">
-              <button className="tool" data-mark disabled={page === 0} title={es.tv.rulePrevious} aria-label={es.tv.rulePrevious}
+              <button className="tool" disabled={page === 0} title={es.tv.rulePrevious} aria-label={es.tv.rulePrevious}
                 onClick={() => dispatch({ type: 'tv/rulePage', key: rule.key, page: page - 1 })}>
                 <Icon name="back" />
               </button>
               <small>{page + 1} / {rulePages}</small>
-              <button className="tool" data-mark disabled={page >= rulePages - 1} title={es.tv.ruleNext} aria-label={es.tv.ruleNext}
+              <button className="tool" disabled={page >= rulePages - 1} title={es.tv.ruleNext} aria-label={es.tv.ruleNext}
                 onClick={() => dispatch({ type: 'tv/rulePage', key: rule.key, page: page + 1 })}>
                 <Icon name="forward" />
               </button>
@@ -92,17 +93,17 @@ function Stage() {
           )}
           {tvConnected ? (
             (tv.blank || tvView.mode !== 'black') && (
-              <button className="quiet" data-mark onClick={() => dispatch({ type: 'tv/blank' })}>
+              <button className="quiet" onClick={() => dispatch({ type: 'tv/blank' })}>
                 {tv.blank ? es.tv.unblank : es.tv.blank}
               </button>
             )
           ) : (
-            <button className="quiet connect" data-mark onClick={() => void window.auspex.toggleTv()}>
+            <button className="quiet connect" onClick={() => void window.auspex.toggleTv()}>
               {es.tv.connect}
             </button>
           )}
-          {(rule || imageId) && !tv.blank && (
-            <button className="quiet" data-mark onClick={() => dispatch({ type: 'tv/clear' })}>
+          {(rule || tv.statistics || imageId) && !tv.blank && (
+            <button className="quiet" onClick={() => dispatch({ type: 'tv/clear' })}>
               {es.tv.remove}
             </button>
           )}
@@ -110,7 +111,7 @@ function Stage() {
       </section>
       <section className="stage-music" data-live={music.playing}>
         <button
-          className="stage-play" data-mark disabled={!song} title={music.playing ? es.music.pause : es.music.play} aria-label={music.playing ? es.music.pause : es.music.play}
+          className="stage-play" disabled={!song} title={music.playing ? es.music.pause : es.music.play} aria-label={music.playing ? es.music.pause : es.music.play}
           onClick={() => dispatch({ type: 'music/toggle' })}
         >
           <Icon name={music.playing ? 'pause' : 'play'} />
@@ -149,11 +150,11 @@ function Settings({ onHelp }: { onHelp: () => void }) {
 
   return (
     <div className="rail-end" ref={box}>
-      <button className="quiet" data-mark aria-expanded={open} onClick={() => setOpen(!open)}>
+      <button className="quiet" aria-expanded={open} onClick={() => setOpen(!open)}>
         <Icon name="gear" />
         {es.settings.title}
       </button>
-      <button className="quiet" data-mark title={es.keys.title} aria-label={es.keys.title} onClick={onHelp}>
+      <button className="quiet" title={es.keys.title} aria-label={es.keys.title} onClick={onHelp}>
         <Icon name="keyboard" />
       </button>
       {open && (
@@ -187,7 +188,7 @@ function Settings({ onHelp }: { onHelp: () => void }) {
             {es.settings.limitStartingAbilities(rules.creation.abilityBeforeFreebies)}
           </label>
           <button
-            className="quiet settings-rules" data-mark
+            className="quiet settings-rules"
             onClick={() => {
               setOpen(false)
               look({ type: 'rules' }, true)

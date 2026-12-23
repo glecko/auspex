@@ -43,7 +43,7 @@ export function FightScreen() {
         <ul>
           {Object.values(fights).map(({ id, title, enemies }) => (
             <li key={id}>
-              <button data-mark aria-current={id === fight?.id} onClick={() => openFight(id)}>
+              <button aria-current={id === fight?.id} onClick={() => openFight(id)}>
                 <b>{title}</b>
                 <small>{sidesOf(enemies)}</small>
               </button>
@@ -62,7 +62,7 @@ export function FightScreen() {
             <Roster fight={fight} />
             <FightSimulation fight={fight} />
           </div>
-          <button className="quiet remove" data-mark onClick={() => remove('fight', fight.id, fight.title)}>
+          <button className="quiet remove" onClick={() => remove('fight', fight.id, fight.title)}>
             <Icon name="trash" />
             {es.plan.removeFight}
           </button>
@@ -91,7 +91,7 @@ function Roster({ fight }: { fight: Fight }) {
         const usual = forms.find((f) => f.key === startingForm(forms))?.name ?? NATURAL
         return (
           <li key={i} data-away={enemy.visibility === 1}>
-            <button className="roster-npc" data-mark disabled={!npc} onClick={() => look({ type: 'npc', id: enemy.npc })}>
+            <button className="roster-npc" disabled={!npc} onClick={() => look({ type: 'npc', id: enemy.npc })}>
               <span className="face">{npc?.portrait && <img src={thumbUrl(npc.portrait)} alt="" />}</span>
               <span>
                 <b>{name}</b>
@@ -100,7 +100,7 @@ function Roster({ fight }: { fight: Fight }) {
             </button>
             <Stepper label={es.edit.howMany(name)} value={n} min={1} max={30} onChange={(to) => become(enemy, to ?? 1)} />
             <button
-              className="toggle ally" data-mark aria-pressed={!!enemy.ally} title={es.plan.allyHint}
+              className="toggle ally" aria-pressed={!!enemy.ally} title={es.plan.allyHint}
               onClick={() => become({ ...enemy, ally: enemy.ally ? undefined : true })}
             >
               {es.plan.ally}

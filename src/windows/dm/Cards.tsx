@@ -63,7 +63,7 @@ function WhoCard({ item: { label, among, settle } }: { item: Look & { type: 'who
         {among.flatMap((id) => npcs[id] ?? []).map((npc) => (
           <li key={npc.id}>
             <button
-              data-mark
+             
               onClick={() => {
                 settle?.(npc.id)
                 if (settle) say(es.npc.settled(npc.name), true)
@@ -129,7 +129,7 @@ function NpcCard({ id }: { id: Id }) {
       <p className="person-links">
         <span>{label}</span>
         {known.map((other) => (
-          <a key={other} data-mark role="link" tabIndex={0} onClick={() => look({ type: 'npc', id: other }, true)}>{all[other]!.name}</a>
+          <a key={other} role="link" tabIndex={0} onClick={() => look({ type: 'npc', id: other }, true)}>{all[other]!.name}</a>
         ))}
       </p>
     )
@@ -151,7 +151,7 @@ function NpcCard({ id }: { id: Id }) {
             <h1>{npc.name}</h1>
             {mode === 'plan' && !npc.summon && (
               <button
-                className="quiet" data-mark data-edit title="E"
+                className="quiet" data-edit title="E"
                 onClick={() => {
                   setForm(undefined)
                   edit(id)
@@ -169,9 +169,9 @@ function NpcCard({ id }: { id: Id }) {
           {links(es.npc.companionOf, leaders)}
           {forms.length > 0 && (
             <div className="segmented" role="group">
-              <button data-mark aria-pressed={!active} onClick={() => setForm(undefined)}>{es.npc.ownForm}</button>
+              <button aria-pressed={!active} onClick={() => setForm(undefined)}>{es.npc.ownForm}</button>
               {forms.map(({ key, name }) => (
-                <button key={key} data-mark aria-pressed={active?.key === key} onClick={() => setForm(key)}>{name}</button>
+                <button key={key} aria-pressed={active?.key === key} onClick={() => setForm(key)}>{name}</button>
               ))}
             </div>
           )}
@@ -186,7 +186,7 @@ function NpcCard({ id }: { id: Id }) {
         <p className="person-links">
           <span>{es.npc.mentions}</span>
           {mentions.map(({ kind, id }) => (
-            <a key={`${kind}:${id}`} data-mark role="link" tabIndex={0} onClick={() => (kind === 'page' ? open(id) : look({ type: 'npc', id }, true))}>
+            <a key={`${kind}:${id}`} role="link" tabIndex={0} onClick={() => (kind === 'page' ? open(id) : look({ type: 'npc', id }, true))}>
               {kind === 'page' ? state.campaign.pages[id]!.title : all[id]!.name}
             </a>
           ))}
@@ -195,7 +195,7 @@ function NpcCard({ id }: { id: Id }) {
       {(npc.stats || active || stats.faith || ownedPowers(stats).length > 0) && (
         <div className="person-stats">
           {!fighting && (
-            <button className="quiet disclosure" data-mark aria-expanded={showStats} onClick={() => setShowStats(!showStats)}>
+            <button className="quiet disclosure" aria-expanded={showStats} onClick={() => setShowStats(!showStats)}>
               <Icon name={showStats ? 'up' : 'down'} />
               {es.npc.stats}
             </button>
@@ -210,7 +210,7 @@ function NpcCard({ id }: { id: Id }) {
       )}
       {fighting && npc.notes.trim() && (
         <div className="person-stats">
-          <button className="quiet disclosure" data-mark aria-expanded={showNotes} onClick={() => setShowNotes(!showNotes)}>
+          <button className="quiet disclosure" aria-expanded={showNotes} onClick={() => setShowNotes(!showNotes)}>
             <Icon name={showNotes ? 'up' : 'down'} />
             {es.npc.description}
           </button>

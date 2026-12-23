@@ -17,6 +17,8 @@ export interface OpenSnapshot {
   state: AppState
   /** Media id to the token that serves its file. */
   media: Record<Id, string>
+  /** How long the current turn has taken, in milliseconds, at the moment of sending this. */
+  turnTime?: number
   /** Exactly what the TV receives, for the monitor. */
   tvView: TvView
   tvConnected: boolean

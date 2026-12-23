@@ -29,6 +29,8 @@ export function Desk() {
         return { panel: <CombatPanel /> }
       case 'fights':
         return { panel: <FightRecruit /> }
+      case 'statistics':
+        return { panel: null }
       case 'texts':
         return { panel: <TextIndex /> }
       case 'calendar':
@@ -55,7 +57,7 @@ export function Desk() {
     <aside className="desk" data-own={!top && !power}>
       <div className="desk-body" hidden={Boolean(power)} key={top ? ('id' in top ? top.id : JSON.stringify(top)) : `${screen}-${ledger || player}`}>
         {canClose && (
-          <button className="quiet look-back" data-mark onClick={unlook}>
+          <button className="quiet look-back" onClick={unlook}>
             <Icon name="back" />
             <LookName item={underlying.at(-2)} />
           </button>
@@ -64,7 +66,7 @@ export function Desk() {
       </div>
       {power && (
         <div className="desk-body" key={power.key}>
-          <button className="quiet look-back" data-mark onClick={unlook}>
+          <button className="quiet look-back" onClick={unlook}>
             <Icon name="back" />
             <LookName item={top} />
           </button>

@@ -14,11 +14,11 @@ export type Mode = 'session' | 'plan'
 
 /** What `editing` holds while the notes of a session are written. */
 export const notesKey = (session: Id): string => `notes:${session}`
-export type Screen = 'scene' | 'players' | 'combat' | 'texts' | 'npcs' | 'media' | 'calendar' | 'fights'
+export type Screen = 'scene' | 'players' | 'combat' | 'texts' | 'npcs' | 'media' | 'calendar' | 'fights' | 'statistics'
 
 /** The menu of each mode. The first screen is the one with the text. */
 export const SCREENS: Record<Mode, Screen[]> = {
-  session: ['scene', 'players', 'combat'],
+  session: ['scene', 'players', 'combat', 'statistics'],
   plan: ['texts', 'npcs', 'media', 'calendar', 'players', 'fights'],
 }
 

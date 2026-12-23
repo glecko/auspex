@@ -84,7 +84,7 @@ export function PrintCard({ id }: { id: Id }) {
         <Field label={es.print.size} wide>
           <span className="print-size">
             <select
-              data-mark aria-label={es.print.size} value={size ?? CUSTOM}
+              aria-label={es.print.size} value={size ?? CUSTOM}
               onChange={(e) => {
                 const known = SIZES[e.target.value]
                 setCustom(!known)
@@ -102,12 +102,12 @@ export function PrintCard({ id }: { id: Id }) {
                 mm
               </>
             )}
-            <button className="quiet" data-mark onClick={() => change({ width: print.height, height: print.width })}>{es.print.turn}</button>
+            <button className="quiet" onClick={() => change({ width: print.height, height: print.width })}>{es.print.turn}</button>
           </span>
         </Field>
         <Field label={es.print.font} wide>
           <span className="print-size">
-            <select data-mark aria-label={es.print.font} value={print.font} onChange={(e) => change({ font: e.target.value === DEFAULT_FONT ? undefined : e.target.value })}>
+            <select aria-label={es.print.font} value={print.font} onChange={(e) => change({ font: e.target.value === DEFAULT_FONT ? undefined : e.target.value })}>
               {OWN_FONTS.map((f) => <option key={f}>{f}</option>)}
               {unknownFont && <option>{print.font}</option>}
               {others.length > 0 && <optgroup label={es.print.installed}>{others.map((f) => <option key={f}>{f}</option>)}</optgroup>}
@@ -127,7 +127,7 @@ export function PrintCard({ id }: { id: Id }) {
               onChange={(to) => (to === 'image' ? setChoosing(true) : change({ background: to }))}
             />
             {ground === 'image' && (
-              <button className="quiet" data-mark onClick={() => setChoosing(true)}>{state.campaign.media[print.background]?.title ?? es.missing}</button>
+              <button className="quiet" onClick={() => setChoosing(true)}>{state.campaign.media[print.background]?.title ?? es.missing}</button>
             )}
           </span>
         </Field>
@@ -218,7 +218,7 @@ export function ExportCard() {
       {sources.length > 0 && (
         <label className="field">
           <small>{es.print.which}</small>
-          <select data-mark value={from} onChange={(e) => setFrom(e.target.value)}>
+          <select value={from} onChange={(e) => setFrom(e.target.value)}>
             <option value="">{es.print.everything}</option>
             {sources.map(({ page }) => <option key={page.id} value={page.id}>{nameOf(page)}</option>)}
           </select>
@@ -229,7 +229,7 @@ export function ExportCard() {
         {offered.map((page) => (
           <li key={page.id}>
             <input
-              type="checkbox" data-mark aria-label={page.title} checked={!left.has(page.id)}
+              type="checkbox" aria-label={page.title} checked={!left.has(page.id)}
               onChange={(e) => {
                 const next = new Set(left)
                 if (e.target.checked) next.delete(page.id)
@@ -237,7 +237,7 @@ export function ExportCard() {
                 setLeft(next)
               }}
             />
-            <a data-mark role="link" tabIndex={0} onClick={() => look({ type: 'print', id: page.id }, true)}>
+            <a role="link" tabIndex={0} onClick={() => look({ type: 'print', id: page.id }, true)}>
               {page.title}
               <small>{summary(page)}</small>
             </a>
@@ -246,7 +246,7 @@ export function ExportCard() {
       </ul>
       {printables.length > pending.length && <p className="hint">{es.print.already(printables.length - pending.length)}</p>}
       {offered.length > 0 && (
-        <button className="primary" data-mark disabled={working || chosen.length === 0} onClick={() => void send()}>
+        <button className="primary" disabled={working || chosen.length === 0} onClick={() => void send()}>
           {working ? es.print.working : es.print.send(chosen.length)}
         </button>
       )}
@@ -254,9 +254,9 @@ export function ExportCard() {
         <section className="print-done" ref={result}>
           <p>{es.print.done(done.result.files, done.result.folder)}</p>
           {done.result.troubles.map(({ title, kind }) => <p key={`${title}-${kind}`} className="print-trouble">{es.print.trouble[kind](title)}</p>)}
-          <button className="quiet" data-mark onClick={() => void window.auspex.openPrints()}>{es.print.openFolder}</button>
+          <button className="quiet" onClick={() => void window.auspex.openPrints()}>{es.print.openFolder}</button>
           {done.pages.some((id) => !campaign.pages[id]?.print?.printed) && (
-            <button className="quiet" data-mark onClick={() => dispatch({ type: 'print/done', pages: done.pages, printed: true })}>
+            <button className="quiet" onClick={() => dispatch({ type: 'print/done', pages: done.pages, printed: true })}>
               <Icon name="check" />
               {es.print.markPrinted}
             </button>

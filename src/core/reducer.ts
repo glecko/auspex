@@ -10,8 +10,9 @@ import { yearlyKey } from './calendar'
 import { fightStats, getActor, playerStats } from './creatures'
 import { reconcile } from './files/campaign'
 import type {
-  Alert, AppState, Called, Campaign, Combat, Combatant, Fight, Id, Live, Media, Npc, Page, PageKind, Player, TvPlayerItem, Visibility, XpAward,
+  Alert, AppState, Called, Campaign, Combat, Combatant, Fight, Id, Live, Media, Npc, Page, PageKind, Player, StatisticsChoice, TvPlayerItem, Visibility, XpAward,
 } from './model'
+import { NO_TALLY, endTurn, resetStatistics, resumeTurn, tallyChange, tallyWounds } from './statistics'
 import { currentSession } from './xp'
 
 /** A power can go to the TV with the manual's text, a house rule or both. */
@@ -24,6 +25,8 @@ export type Action =
   | { type: 'tv/show'; image: Id }
   | { type: 'tv/rule'; key: string }
   | { type: 'tv/rulePage'; key: string; page: number }
+  /** Only the figures of the players ever reach the TV. */
+  | ({ type: 'tv/statistics' } & StatisticsChoice)
   | { type: 'tv/clear' }
   | { type: 'tv/blank' }
   | { type: 'music/play'; song: Id }
@@ -65,6 +68,8 @@ export type Action =
   | { type: 'combat/endCondition'; combatant: Id; condition: Id }
   | { type: 'combat/dismiss'; notice: number }
   | { type: 'combat/end' }
+  /** Forgets every fight of the campaign. */
+  | { type: 'statistics/reset' }
   | { type: 'calendar/goTo'; day: number }
   | { type: 'calendar/start'; day: number }
   | { type: 'calendar/sentence'; day: number; text: string }
@@ -111,15 +116,23 @@ export type Action =
   | { type: 'settings/startingResolucion'; value: number }
 
 export type RollD10 = () => number
+/** Seconds of a clock that never goes back. */
+export type Clock = () => number
 
 const STAGE: readonly Action['type'][] = [
-  'tv/show', 'tv/rule', 'tv/rulePage', 'tv/clear', 'tv/blank', 'music/play', 'music/toggle', 'music/stop', 'scene', 'settings/tv', 'settings/startingAbilities', 'settings/startingResolucion',
+  'tv/show', 'tv/rule', 'tv/rulePage', 'tv/statistics', 'tv/clear', 'tv/blank', 'music/play', 'music/toggle', 'music/stop', 'scene', 'settings/tv', 'settings/startingAbilities', 'settings/startingResolucion',
 ]
 
 /** Undo never touches the TV image, the music or the settings: that could surprise the players. */
 export const isUndoable = (action: Action): boolean => !STAGE.includes(action.type)
 
-export function reduce(state: AppState, action: Action, d10: RollD10): AppState {
+export function reduce(state: AppState, action: Action, d10: RollD10, clock: Clock): AppState {
+  const next = change(state, action, d10, clock)
+  const who = 'target' in action ? action.target : action.type === 'combat/form' ? action.combatant : undefined
+  return who === undefined ? next : tallyChange(state, next, who)
+}
+
+function change(state: AppState, action: Action, d10: RollD10, clock: Clock): AppState {
   const { campaign, live } = state
   const { combat, calendar } = live
   const withLive = (patch: Partial<Live>): AppState => ({ ...state, live: { ...live, ...patch } })
@@ -148,14 +161,16 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
       return showImage(state, action.image)
     case 'tv/rule':
       return hasRuleText(action.key)
-        ? withLive({ tv: { ...live.tv, blank: false, rule: { key: action.key, page: 0 } } })
+        ? withLive({ tv: { image: live.tv.image, blank: false, rule: { key: action.key, page: 0 } } })
         : state
     case 'tv/rulePage':
       return live.tv.rule?.key === action.key && Number.isSafeInteger(action.page) && action.page >= 0
         ? withLive({ tv: { ...live.tv, rule: { key: action.key, page: action.page } } })
         : state
+    case 'tv/statistics':
+      return withLive({ tv: { image: live.tv.image, blank: false, statistics: { fight: action.fight, perTurn: action.perTurn } } })
     case 'tv/clear':
-      if (live.tv.rule && hasRuleText(live.tv.rule.key)) {
+      if (live.tv.statistics || (live.tv.rule && hasRuleText(live.tv.rule.key))) {
         return withLive({ tv: { image: live.tv.image, blank: live.tv.blank } })
       }
       return combat?.image ? withCombat({ image: null }) : withLive({ tv: { image: null, blank: false } })
@@ -175,11 +190,16 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
     case 'wound': {
       const actor = getActor(state, action.target)
       let next = state
+      let landed = 0
       for (let i = 0; i < (action.count ?? 1); i++) {
-        next = changeVitals(next, action.target, (v, boxes) =>
-          actor?.kind === 'garou' ? woundGarou(v, action.wound, boxes) : { wounds: addWound(v.wounds, action.wound, boxes) })
+        next = changeVitals(next, action.target, (v, boxes) => {
+          const harmed = actor?.kind === 'garou' ? woundGarou(v, action.wound, boxes) : { wounds: addWound(v.wounds, action.wound, boxes) }
+          // Nothing is left to hurt in a track full of aggravated wounds.
+          if (harmed.wounds && harmed.wounds.join('') !== v.wounds.join('')) landed++
+          return harmed
+        })
       }
-      return afterHarm(state, next, action.target)
+      return tallyWounds(state, afterHarm(state, next, action.target), action.target, action.wound, landed)
     }
     case 'heal': {
       let next = state
@@ -235,15 +255,18 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
       const order = Object.values(combat.combatants)
         .map((c) => ({ id: `t-${c.id}`, combatant: c.id, initiative: initiativeFor(state, c.id, action.dice[c.id], d10) }))
         .sort((a, b) => b.initiative - a.initiative)
-      const ready: Combat = { ...combat, phase: 'running', order }
+      const tallies = Object.fromEntries(Object.values(combat.combatants).map((c) => [c.ref, NO_TALLY]))
+      const ready: Combat = { ...combat, phase: 'running', order, began: clock(), tallies }
       const first = order.find((t) => !isSkipped(state, ready, t.combatant)) ?? order[0]
       const begun = begins({ ...ready, current: first?.id ?? '' }, first?.combatant, 1)
-      return withLive({ combat: first ? regenerate(state, begun, first.combatant) : begun })
+      // The fight is what the players have to see now.
+      const { statistics: _, ...tv } = live.tv
+      return withLive({ tv, combat: first ? regenerate(state, begun, first.combatant) : begun })
     }
     case 'combat/next':
-      return combat ? withLive({ combat: step(state, combat, 1) }) : state
+      return combat ? withLive({ combat: step(state, combat, 1, clock()) }) : state
     case 'combat/previous':
-      return combat ? withLive({ combat: step(state, combat, -1) }) : state
+      return combat ? withLive({ combat: step(state, combat, -1, clock()) }) : state
     case 'combat/move': {
       const from = combat?.order.findIndex((t) => t.id === action.turn) ?? -1
       if (!combat || from < 0) return state
@@ -275,7 +298,7 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
     case 'combat/remove': {
       const turn = combat?.order.find((t) => t.id === action.turn)
       if (!combat || !turn || combat.order.length < 2) return state
-      const base = combat.current === turn.id ? step(state, combat, 1) : combat
+      const base = combat.current === turn.id ? step(state, combat, 1, clock()) : combat
       const order = base.order.filter((t) => t.id !== turn.id)
       const combatants = { ...base.combatants }
       if (!order.some((t) => t.combatant === turn.combatant)) delete combatants[turn.combatant]
@@ -326,8 +349,15 @@ export function reduce(state: AppState, action: Action, d10: RollD10): AppState 
       return withCombatant(action.combatant, (c) => ({ conditions: c.conditions.filter((s) => s.id !== action.condition) }))
     case 'combat/dismiss':
       return combat ? withCombat({ notices: combat.notices.filter((n) => n.id !== action.notice) }) : state
-    case 'combat/end':
-      return withLive({ combat: null })
+    case 'combat/end': {
+      const over = withLive({ combat: null })
+      if (combat?.phase !== 'running') return over
+      const { title, tallies } = endTurn(combat, clock())
+      return { ...over, campaign: { ...campaign, fought: [...campaign.fought, { session: currentSession(campaign), title, tallies }] } }
+    }
+
+    case 'statistics/reset':
+      return resetStatistics(state)
 
     case 'calendar/goTo':
       return withLive({ calendar: { ...calendar, today: action.day } })
@@ -608,7 +638,7 @@ function emptyCombat({ campaign, live }: AppState): Combat {
   }))
   return {
     fight: null, title: '', phase: 'initiative', round: 1, combatants: Object.fromEntries(players.map((p) => [p.id, p])),
-    order: [], current: '', image: null, notices: [], nextId: 1,
+    order: [], current: '', began: 0, tallies: {}, image: null, notices: [], nextId: 1,
   }
 }
 
@@ -643,7 +673,7 @@ function isSkipped(state: AppState, combat: Combat, combatant: Id): boolean {
 }
 
 /** Moves to the next or previous combatant who can still act. Whoever begins a turn has one less of each condition. */
-function step(state: AppState, combat: Combat, direction: 1 | -1): Combat {
+function step(state: AppState, combat: Combat, direction: 1 | -1, now: number): Combat {
   const { order } = combat
   let at = order.findIndex((t) => t.id === combat.current)
   let { round } = combat
@@ -661,7 +691,8 @@ function step(state: AppState, combat: Combat, direction: 1 | -1): Combat {
   }
   // Going back undoes the beginning of the turn that is left, so conditions recover theirs.
   const counted = direction === 1 ? order[at]!.combatant : order.find((t) => t.id === combat.current)?.combatant
-  const moved = begins({ ...combat, round, current: order[at]!.id, notices: [] }, counted, direction)
+  const timed = direction === 1 ? { ...endTurn(combat, now), began: now } : resumeTurn(combat, combat.combatants[order[at]!.combatant]?.ref, now)
+  const moved = begins({ ...timed, round, current: order[at]!.id, notices: [] }, counted, direction)
   return direction === 1 ? regenerate(state, moved, order[at]!.combatant) : moved
 }
 

@@ -121,8 +121,8 @@ function Frame({ item, live, leaving, onSilent }: { item: Media; live: boolean; 
       <div>
         <b>{item.title}</b>
         {failed && <p className="hint">{es.music.failed[failed]}</p>}
-        <button className="quiet" data-mark onClick={() => void window.auspex.openLink(item.url!)}>{es.music.openOutside}</button>
-        <button className="quiet" data-mark onClick={() => dispatch({ type: 'music/stop' })}>{es.music.stop}</button>
+        <button className="quiet" onClick={() => void window.auspex.openLink(item.url!)}>{es.music.openOutside}</button>
+        <button className="quiet" onClick={() => dispatch({ type: 'music/stop' })}>{es.music.stop}</button>
       </div>
     </section>
   )

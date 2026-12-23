@@ -17,7 +17,7 @@ export function FilesNotice({ onOpen }: { onOpen: () => void }) {
         </p>
       )}
       {count > 0 && (
-        <button className="files-notice" data-mark onClick={onOpen}>
+        <button className="files-notice" onClick={onOpen}>
           <Icon name="alert" />
           {es.files.pending(count)}
         </button>
@@ -44,7 +44,7 @@ export function FilesReview({ onClose }: { onClose: () => void }) {
     <section className="files" aria-label={es.files.title}>
       <header>
         <h1>{es.files.title}</h1>
-        <button className="quiet" data-mark title={es.close} aria-label={es.close} onClick={onClose}>
+        <button className="quiet" title={es.close} aria-label={es.close} onClick={onClose}>
           <Icon name="close" />
         </button>
       </header>
@@ -52,7 +52,7 @@ export function FilesReview({ onClose }: { onClose: () => void }) {
         <ul className="files-list">
           {paths.map((p) => (
             <li key={p}>
-              <button data-mark aria-current={p === path} onClick={() => setChosen(p)}>
+              <button aria-current={p === path} onClick={() => setChosen(p)}>
                 {p}
               </button>
             </li>
@@ -97,7 +97,7 @@ function Version({ title, action, text, other, onKeep }: VersionProps) {
     <div>
       <div className="files-version">
         <h2>{title}</h2>
-        <button className="primary" data-mark onClick={onKeep}>
+        <button className="primary" onClick={onKeep}>
           {action}
         </button>
       </div>

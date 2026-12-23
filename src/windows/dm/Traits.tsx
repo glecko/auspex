@@ -124,7 +124,8 @@ export function TraitRow({ trait, score, max, price, used, onSet }: TraitRowProp
     const step = { ArrowRight: 1, '+': 1, ArrowLeft: -1, '-': -1 }[e.key]
     const move = { ArrowDown: 1, ArrowUp: -1 }[e.key]
     if (step) set(score + step)
-    else if (/^\d$/.test(e.key)) set(Math.min(limit, Number(e.key)))
+    // On the sheet of a player a number goes to a screen.
+    else if (/^\d$/.test(e.key) && e.currentTarget.closest('.npc-editor')) set(Math.min(limit, Number(e.key)))
     else if (move) {
       const rows = [...document.querySelectorAll<HTMLElement>('.trait')]
       rows[rows.indexOf(e.currentTarget) + move]?.focus()
@@ -133,7 +134,7 @@ export function TraitRow({ trait, score, max, price, used, onSet }: TraitRowProp
   }
   return (
     <div
-      className="trait" data-mark data-kind={traitKind(trait)} data-empty={score === 0} data-used={used || undefined} tabIndex={0} role="spinbutton"
+      className="trait" data-kind={traitKind(trait)} data-empty={score === 0} data-used={used || undefined} tabIndex={0} role="spinbutton"
       aria-label={trait} aria-valuenow={score} aria-valuemin={0} aria-valuemax={limit}
       onKeyDown={onKeyDown} onClick={(e) => e.currentTarget.focus()}
     >

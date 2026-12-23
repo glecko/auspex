@@ -246,6 +246,15 @@ kbd {
   grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
 }
 
+/* Nothing of its own goes on the right of the statistics, so they take the whole width. */
+.screen[data-screen='statistics']:has(> .desk[data-own='true']):not(:has(> .web-player)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.screen[data-screen='statistics']:not(:has(> .web-player)) > .desk[data-own='true'] {
+  display: none;
+}
+
 /* --- Notes of the session ------------------------------------------------------------------ */
 
 /* While playing, the lower part of the desk on the scene screen, whatever is looked at above it. */
@@ -1411,6 +1420,95 @@ input::placeholder {
   font-size: 0.98rem;
 }
 
+/* --- Search in the text --- */
+
+/* Over the text, which does not move to make room for it. */
+.find {
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  height: 0;
+}
+
+.find > div {
+  display: flex;
+  gap: 0.2rem;
+  align-items: center;
+  width: min(24rem, 100% - 1rem);
+  margin-left: auto;
+  padding: 0.25rem 0.3rem 0.25rem 0.7rem;
+  border-radius: 0 0 0 8px;
+  background: var(--raised-2);
+  box-shadow: 0 8px 30px #000a;
+}
+
+.find > div > .icon {
+  color: var(--dim);
+}
+
+.find input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.2rem 0.4rem;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--bright);
+}
+
+.find small {
+  white-space: nowrap;
+}
+
+.find .quiet {
+  padding-inline: 0.35rem;
+}
+
+::highlight(found) {
+  background: #5a4d1a;
+}
+
+::highlight(found-now) {
+  background: #8f6a10;
+}
+
+/* --- Statistics --- */
+
+.statistics > header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.9rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.statistics h1 {
+  font-size: 1.5rem;
+}
+
+.statistics header .segmented {
+  margin-left: auto;
+}
+
+.statistics select {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #4a5851;
+  border-radius: 5px;
+  background: #0f1513;
+}
+
+.statistics .statistics-table {
+  max-width: 60rem;
+  font-size: 1.1rem;
+}
+
+.statistics .face {
+  width: 1.9em;
+  height: 1.95em;
+}
+
 /* --- Desk ---------------------------------------------------------------------------------- */
 
 .desk {
@@ -1961,11 +2059,16 @@ input::placeholder {
 }
 
 .fight-head .round {
-  margin-right: auto;
   padding-left: 0.4rem;
   font-size: 1.3rem;
   color: var(--live);
   white-space: nowrap;
+}
+
+.turn-time {
+  margin-right: auto;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .fight-head .primary {
@@ -3412,6 +3515,12 @@ button.box:hover {
   gap: 1.1rem;
 }
 
+/* What is open already stands out, and moving with the arrows opens it. */
+.index:focus,
+.index [aria-current='true']:focus-visible {
+  outline: none;
+}
+
 .index h2 {
   font-size: 1.3rem;
 }
@@ -3476,25 +3585,6 @@ button.box:hover {
   color: #ffd9cc;
 }
 /* --- Over everything ------------------------------------------------------------------------ */
-
-.marks {
-  position: fixed;
-  z-index: 50;
-  inset: 0;
-  pointer-events: none;
-}
-
-.marks kbd {
-  position: absolute;
-  padding: 0 0.4em 0.1em;
-  border: 0;
-  background: var(--moon);
-  box-shadow: 0 2px 8px #000a;
-  color: #17130a;
-  font-size: 1.05rem;
-  font-weight: 700;
-  transform: translate(-45%, -35%);
-}
 
 /* --- Editors ------------------------------------------------------------------------------- */
 
@@ -3573,6 +3663,15 @@ button.box:hover {
   color: var(--bright);
   overflow: hidden;
   resize: none;
+}
+
+.linked-text[data-mirrored='true'] textarea {
+  background: none;
+}
+
+.linked-text[data-mirrored='true'] > .linked-shadow {
+  border-radius: 5px;
+  background: #0f1513;
 }
 
 .linked-text textarea:focus {

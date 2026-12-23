@@ -22,11 +22,13 @@ interface LinkedTextProps {
   tag: string
   /** With Escape. Otherwise it only leaves the field. */
   onLeave?: () => void
+  /** While something is searched in it, the copy underneath has all of the text and shows what was found. */
+  mirrored?: boolean
   area?: RefObject<HTMLTextAreaElement | null>
 }
 
 /** A text in Markdown, saved while writing, where links are found by name and images and songs are added in place. */
-export function LinkedText({ label, placeholder, value: kept, onWrite, tag, onLeave, area: given }: LinkedTextProps) {
+export function LinkedText({ label, placeholder, value: kept, onWrite, tag, onLeave, mirrored = false, area: given }: LinkedTextProps) {
   const { state, snapshot, dispatch, edit, create } = useApp()
   const addMedia = useAddMedia()
   const [draft, setDraft] = useState(kept)
@@ -153,13 +155,13 @@ export function LinkedText({ label, placeholder, value: kept, onWrite, tag, onLe
   }
 
   return (
-    <div className="linked-text">
+    <div className="linked-text" data-mirrored={mirrored}>
       {/* The same text underneath, unseen: it tells where the caret is. */}
       <div className="linked-shadow" aria-hidden>
-        {match && <>{draft.slice(0, match.index)}<span style={{ anchorName: '--caret' } as CSSProperties}>[</span></>}
+        {mirrored ? draft : match && <>{draft.slice(0, match.index)}<span style={{ anchorName: '--caret' } as CSSProperties}>[</span></>}
       </div>
       <textarea
-        ref={area} data-mark spellCheck={false} aria-label={label} placeholder={placeholder} value={draft}
+        ref={area} spellCheck={false} aria-label={label} placeholder={placeholder} value={draft}
         onChange={(e) => {
           write(e.target.value)
           setCaret(e.target.selectionStart)

@@ -37,7 +37,7 @@ export function TextField({ label, value, onChange, placeholder, required, headi
     draft.set(text)
     if (text.trim() || !required) onChange(text.trim())
   }
-  const shared = { 'data-mark': true, 'aria-label': label, placeholder, spellCheck: false, autoFocus, ...draft.field }
+  const shared = { 'aria-label': label, placeholder, spellCheck: false, autoFocus, ...draft.field }
   return (
     <label className={heading ? 'heading-field' : 'field'} data-wide={wide}>
       {!heading && <small>{label}</small>}
@@ -81,7 +81,7 @@ export function Stepper({ label, value, min = 0, max = 99, extra, usual, onChang
     <span className="stepper" role="group" aria-label={label} data-usual={value === undefined}>
       <button type="button" tabIndex={-1} aria-label={`${label}: ${es.vitals.less}`} onClick={() => step(-1)}>−</button>
       <input
-        data-mark inputMode="numeric" aria-label={label} placeholder={usual === undefined ? undefined : String(usual)} {...draft.field}
+        inputMode="numeric" aria-label={label} placeholder={usual === undefined ? undefined : String(usual)} {...draft.field}
         value={draft.editing || !value || !extra ? draft.field.value : signed(value)}
         onChange={(e) => {
           const text = e.target.value.replace('−', '-').replace(/[^\d+-]/g, '')
@@ -114,7 +114,7 @@ interface SegmentsProps<T extends string> {
 export const Segments = <T extends string>({ label, options, value, onChange }: SegmentsProps<T>) => (
   <span className="segmented" role="group" aria-label={label}>
     {options.map(([option, text]) => (
-      <button key={option} type="button" data-mark aria-pressed={option === value} onClick={() => option !== value && onChange(option)}>
+      <button key={option} type="button" aria-pressed={option === value} onClick={() => option !== value && onChange(option)}>
         {text}
       </button>
     ))}
@@ -167,7 +167,7 @@ export function Combo({ label, options, free, onPick }: ComboProps) {
     <span className="combo">
       <Icon name="plus" />
       <input
-        data-mark value={query} placeholder={label} aria-label={label} role="combobox" aria-expanded={open} spellCheck={false}
+        value={query} placeholder={label} aria-label={label} role="combobox" aria-expanded={open} spellCheck={false}
         style={{ anchorName: anchor } as CSSProperties}
         onFocus={() => setOpen(true)} onClick={() => setOpen(true)}
         onBlur={() => {
@@ -236,7 +236,7 @@ export function AddByName({ label, placeholder = es.edit.nameOf(label), onCreate
   const [name, setName] = useState<string | null>(null)
   if (name === null) {
     return (
-      <button className="add-by-name" data-mark onClick={() => setName('')}>
+      <button className="add-by-name" onClick={() => setName('')}>
         <Icon name="plus" />
         {label}
       </button>
@@ -333,7 +333,7 @@ export function FileButton({ label, accept, onFiles }: { label: string; accept: 
   const { choose, input } = useFileChooser(accept, onFiles)
   return (
     <>
-      <button type="button" className="quiet add-files" data-mark onClick={choose}>
+      <button type="button" className="quiet add-files" onClick={choose}>
         <Icon name="plus" />
         {label}
       </button>
@@ -429,7 +429,7 @@ export function PortraitPicker({ value, name, onChange }: { value?: Id; name: st
   }
   return (
     <>
-      <button type="button" className="portrait-pick" data-mark title={es.edit.changePortrait} aria-label={es.edit.changePortrait} onClick={() => setOpen(true)} {...dropFiles((files) => void drop(files))}>
+      <button type="button" className="portrait-pick" title={es.edit.changePortrait} aria-label={es.edit.changePortrait} onClick={() => setOpen(true)} {...dropFiles((files) => void drop(files))}>
         {value && state.campaign.media[value] ? <img src={thumbUrl(value)} alt="" /> : <Icon name="present" />}
         <span><Icon name="picture" /></span>
       </button>

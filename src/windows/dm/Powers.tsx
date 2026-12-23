@@ -60,7 +60,7 @@ export function Powers({ powers, actor, onPay }: { powers: Power[]; actor: Beare
             <PowerText power={power} actor={actor} />
             {cost &&
               (onPay ? (
-                <button className="pay" data-mark onClick={() => onPay(power)}>
+                <button className="pay" onClick={() => onPay(power)}>
                   −{cost}
                 </button>
               ) : (
@@ -114,7 +114,7 @@ export function PowersEditor({ powers, actor, onChange, given = [], hidden, onHi
         </div>
         <span className="power-cost">{costLabel(power.cost)}</span>
         {i !== undefined && (
-          <button type="button" className="tool power-edit" data-mark aria-expanded={open === i} title={es.edit.change(power.name)} aria-label={es.edit.change(power.name)} onClick={() => setOpen(open === i ? undefined : i)}>
+          <button type="button" className="tool power-edit" aria-expanded={open === i} title={es.edit.change(power.name)} aria-label={es.edit.change(power.name)} onClick={() => setOpen(open === i ? undefined : i)}>
             <Icon name="pen" />
           </button>
         )}
@@ -184,7 +184,7 @@ export function WeaponsEditor({ stats, actor, onChange }: { stats: Stats; actor:
                 <PowerText power={weaponPower(weapon)} actor={actor} />
               </div>
               <span className="power-cost">{es.weapon.kinds[weapon.kind]}</span>
-              <button type="button" className="tool power-edit" data-mark aria-expanded={open === i} title={es.edit.change(weapon.name)} aria-label={es.edit.change(weapon.name)} onClick={() => setOpen(open === i ? undefined : i)}>
+              <button type="button" className="tool power-edit" aria-expanded={open === i} title={es.edit.change(weapon.name)} aria-label={es.edit.change(weapon.name)} onClick={() => setOpen(open === i ? undefined : i)}>
                 <Icon name="pen" />
               </button>
             </div>
@@ -244,7 +244,7 @@ function WeaponForm({ weapon, onChange, onRemove }: { weapon: Weapon; onChange: 
         <Stepper label={es.weapon.reload} value={weapon.reload} usual={0} max={10} onChange={(reload) => change({ reload: reload || undefined })} />
       </Field>
       <TextField label={es.plan.powerEffect} value={weapon.effect ?? ''} lines wide onChange={(effect) => change({ effect: effect || undefined }, true)} />
-      <button type="button" className="quiet remove" data-mark onClick={onRemove}>
+      <button type="button" className="quiet remove" onClick={onRemove}>
         <Icon name="trash" />
         {es.weapon.remove}
       </button>
@@ -321,7 +321,7 @@ function PowerForm({ power, garou, onChange, onRemove }: { power: Power; garou?:
         return <Field key={pool} label={label}><Stepper label={label} value={cost?.[pool] ?? 0} onChange={(n) => pay({ [pool]: n })} /></Field>
       })}
       <TextField label={es.plan.powerEffect} value={power.effect} lines wide onChange={(effect) => change({ effect }, true)} />
-      <button type="button" className="quiet remove" data-mark onClick={onRemove}>
+      <button type="button" className="quiet remove" onClick={onRemove}>
         <Icon name="trash" />
         {es.edit.removePower}
       </button>

@@ -30,7 +30,7 @@ export function PlayerList() {
           const { vitals, stats, condition } = getActor(state, p.id)!
           return (
             <li key={p.id}>
-              <button data-mark aria-current={p.id === player && !ledger} onClick={() => openSheet(p.id)}>
+              <button aria-current={p.id === player && !ledger} onClick={() => openSheet(p.id)}>
                 <span className="face">
                   {p.portrait && <img src={thumbUrl(p.portrait)} alt="" />}
                 </span>
@@ -56,7 +56,7 @@ export function PlayerList() {
         })}
       </ul>
       {mode === 'plan' && <AddByName label={es.plan.newPlayer} onCreate={(name) => openSheet(create.player(name))} />}
-      <button className="ledger-link" data-mark aria-current={ledger} onClick={openLedger}>
+      <button className="ledger-link" aria-current={ledger} onClick={openLedger}>
         <Icon name="scroll" />
         <span>
           <b>{es.ledger.title}</b>
@@ -102,12 +102,12 @@ export function Sheet() {
           </>
         )}
         <div className="sheet-side">
-          <button className="sheet-xp" data-mark data-low={available < 0} title={es.player.available} onClick={openLedger}>
+          <button className="sheet-xp" data-low={available < 0} title={es.player.available} onClick={openLedger}>
             <b>{available < 0 ? signed(available) : available}</b> {es.player.xp}
           </button>
           <div className="segmented" role="group">
             {[false, true].map((start) => (
-              <button key={String(start)} data-mark aria-pressed={initial === start} onClick={() => setInitial(start)}>
+              <button key={String(start)} aria-pressed={initial === start} onClick={() => setInitial(start)}>
                 {start ? es.sheet.start : es.sheet.current}
               </button>
             ))}
@@ -161,12 +161,12 @@ export function Sheet() {
             />
           </section>
           <footer className="sheet-foot">
-            <button className="quiet" data-mark onClick={() => setGranting(true)}>
+            <button className="quiet" onClick={() => setGranting(true)}>
               <Icon name="plus" />
               {es.sheet.grant}
             </button>
             {planning && (
-              <button className="quiet remove" data-mark onClick={() => remove('player', player.id, player.name)}>
+              <button className="quiet remove" onClick={() => remove('player', player.id, player.name)}>
                 <Icon name="trash" />
                 {es.edit.remove(player.name)}
               </button>
@@ -194,7 +194,7 @@ function Identity({ player, generation }: { player: Player; generation: number }
         <TextField label={es.edit.playedBy} value={player.playedBy ?? ''} onChange={(playedBy) => change({ playedBy: playedBy || undefined }, true)} />
         <label className="field">
           <small>{es.plan.clan}</small>
-          <select data-mark value={player.clan} onChange={(e) => change({ clan: e.target.value })}>
+          <select value={player.clan} onChange={(e) => change({ clan: e.target.value })}>
             <option value="">{es.plan.noClan}</option>
             {clans.map((name) => <option key={name}>{name}</option>)}
           </select>

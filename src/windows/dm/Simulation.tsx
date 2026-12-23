@@ -140,7 +140,7 @@ export function FightSimulation({ fight }: { fight: Fight }) {
           )}
           {uncounted.length + missing.length + unknown.length > 0 && (
             <details className="simulation-uncounted">
-              <summary data-mark>{es.simulation.uncounted}</summary>
+              <summary>{es.simulation.uncounted}</summary>
               <ul className="simulation-notes">
                 {missing.map(({ name, traits }) => <li key={name}>{es.simulation.missing(name, traits)}</li>)}
                 {unknown.map(({ name, traits }) => <li key={name}>{es.simulation.unknown(name, traits)}</li>)}

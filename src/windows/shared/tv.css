@@ -335,6 +335,45 @@
   animation: tv-appear 0.8s ease both;
 }
 
+.tv-turn-time {
+  position: absolute;
+  right: 40px;
+  bottom: 10px;
+  left: 30px;
+  font-size: 30px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: #a9ad9f;
+  text-align: center;
+}
+
+.tv-statistics {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 30px;
+  align-items: start;
+  padding: 52px clamp(50px, 7cqw, 320px);
+  background: #101612;
+}
+
+.tv-statistics .tv-rule-title small {
+  margin-left: 0.4em;
+  color: #948358;
+  font-size: 0.62em;
+}
+
+.tv-statistics .statistics-table {
+  font-size: min(var(--letters), 2.7cqw);
+}
+
+.tv-statistics .tv-face {
+  display: block;
+  width: 1.5em;
+  height: 1.55em;
+}
+
 .tv-party {
   --row: 118px;
   position: absolute;

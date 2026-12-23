@@ -97,16 +97,16 @@ export function MediaBrowser({ all = false }: { all?: boolean }) {
         <input value={filter} placeholder={es.scene.filter} aria-label={es.scene.filter} spellCheck={false} onChange={(e) => setFilter(e.target.value)} />
         {!all && (
           <div className="segmented" role="group">
-            <button data-mark aria-pressed={!widened} onClick={() => setWidened(false)}>
+            <button aria-pressed={!widened} onClick={() => setWidened(false)}>
               {es.scene.here}
             </button>
-            <button data-mark aria-pressed={widened} onClick={() => setWidened(true)}>
+            <button aria-pressed={widened} onClick={() => setWidened(true)}>
               {es.scene.everywhere}
             </button>
           </div>
         )}
         {all && searching && media.length > 1 && (
-          <button className="quiet" data-mark onClick={() => show(inOrder)}>{es.scene.chooseAll(media.length)}</button>
+          <button className="quiet" onClick={() => show(inOrder)}>{es.scene.chooseAll(media.length)}</button>
         )}
       </div>
       {media.length === 0 && <p className="hint">{es.scene.empty}</p>}
@@ -115,7 +115,7 @@ export function MediaBrowser({ all = false }: { all?: boolean }) {
           {songs.map((s) => all ? (
             <span key={s.id} className="song-row" aria-current={chosen.includes(s.id)}>
               <SongButton id={s.id} label="" />
-              <a data-mark role="link" tabIndex={0} title={s.title} onClick={(e) => choose(e, s.id)}>{s.title}</a>
+              <a role="link" tabIndex={0} title={s.title} onClick={(e) => choose(e, s.id)}>{s.title}</a>
             </span>
           ) : <SongButton key={s.id} id={s.id} label={s.title} />)}
         </section>
@@ -124,7 +124,7 @@ export function MediaBrowser({ all = false }: { all?: boolean }) {
         <section key={i} className="images" data-portraits={i === 1} aria-label={es.scene.images}>
           {group.map((m) => (
             <figure key={m.id} data-live={onTv === m.id} aria-current={chosen.includes(m.id)}>
-              <a data-mark role="link" tabIndex={0} title={m.title} onClick={(e) => choose(e, m.id)}>
+              <a role="link" tabIndex={0} title={m.title} onClick={(e) => choose(e, m.id)}>
                 <img src={thumbUrl(m.id)} alt={m.title} loading="lazy" />
                 {isVideo(m) && <span className="is-video"><Icon name="play" /></span>}
               </a>
@@ -182,7 +182,7 @@ export function SongCard({ id }: { id: Id }) {
         <SongButton id={id} label={music.song === id && music.playing ? es.music.pause : es.music.play} />
       </div>
       {song.url && (
-        <p><a className="to-web" data-mark role="link" tabIndex={0} onClick={() => void window.auspex.openLink(song.url!)}>{song.url}</a></p>
+        <p><a className="to-web" role="link" tabIndex={0} onClick={() => void window.auspex.openLink(song.url!)}>{song.url}</a></p>
       )}
       {song.url && !youtubeOf(song.url) && <p className="hint">{es.edit.notYoutube}</p>}
       <div className="fields">
@@ -222,7 +222,7 @@ export function SeveralCard({ ids }: { ids: Id[] }) {
           <h2 className="band-title">{es.scene.together}</h2>
           <SceneCard id={scene} label={image.title} handlers={{ stacked: true, onPage: () => {}, onCheck: () => {} }} />
           <button
-            className="quiet" data-mark
+            className="quiet"
             onClick={() => void navigator.clipboard.writeText(`[${image.title.replace(/[\[\]\n]/g, ' ')}](scene:${scene})`).then(() => say(es.scene.copied))}
           >
             <Icon name="copy" />

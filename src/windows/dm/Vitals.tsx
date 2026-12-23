@@ -67,7 +67,7 @@ export function MiniButton({ actor }: { actor: Pick<Actor, 'id' | 'vitals'> }) {
   const { dispatch } = useApp()
   const count = actor.vitals.mini ?? 0
   return (
-    <button className="mini-button" data-mark title={es.vitals.mini(count, rules.resolucion.mini)} onClick={() => dispatch({ type: 'mini', target: actor.id, delta: 1 })}>
+    <button className="mini-button" title={es.vitals.mini(count, rules.resolucion.mini)} onClick={() => dispatch({ type: 'mini', target: actor.id, delta: 1 })}>
       <MiniMarks count={count} />
     </button>
   )

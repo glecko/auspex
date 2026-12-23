@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type KeyboardEvent } from 'react'
 import { PAGE_KINDS, type Id, type PageKind } from '../../core/model'
 import { es } from '../../ui/strings'
 import { useApp } from './app'
@@ -35,18 +35,29 @@ export function TextIndex() {
       say(es.reading.copyFailed)
     }
   }
+  /** The arrows open the text before or after the one that has the focus, or that is being read. */
+  const onArrow = (e: KeyboardEvent<HTMLElement>) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+    if (!step || e.defaultPrevented || e.altKey || e.ctrlKey || (e.target as HTMLElement).matches('input')) return
+    e.preventDefault()
+    const links = [...e.currentTarget.querySelectorAll<HTMLElement>('li a')]
+    const focused = links.findIndex((a) => a === e.target)
+    const next = links[(focused < 0 ? links.findIndex((a) => a.ariaCurrent === 'true') : focused) + step]
+    next?.focus()
+    next?.click()
+  }
   return (
-    <div className="index">
+    <div className="index" tabIndex={-1} onKeyDown={onArrow}>
       {PAGE_KINDS.map((kind) => (
         <section key={kind}>
           <header>
             <h2>{es.input.index[kind]}</h2>
             {kind === 'printable' && pages.some((p) => p.kind === kind) && (
-              <button className="tool" data-mark title={es.print.export} aria-label={es.print.export} onClick={() => look({ type: 'export' })}>
+              <button className="tool" title={es.print.export} aria-label={es.print.export} onClick={() => look({ type: 'export' })}>
                 <Icon name="print" />
               </button>
             )}
-            <button className="tool" data-mark title={es.plan.createPage[kind]} aria-label={es.plan.createPage[kind]} onClick={() => setAdding(kind)}>
+            <button className="tool" title={es.plan.createPage[kind]} aria-label={es.plan.createPage[kind]} onClick={() => setAdding(kind)}>
               <Icon name="plus" />
             </button>
           </header>
@@ -75,7 +86,7 @@ export function TextIndex() {
             {pages.filter((p) => p.kind === kind).sort((a, b) => (b.number ?? 0) - (a.number ?? 0)).map((page) => (
               <li key={page.id}>
                 <a
-                  data-mark role="link" tabIndex={0} aria-current={visit.page === page.id} aria-haspopup="menu"
+                  role="link" tabIndex={0} aria-current={visit.page === page.id} aria-haspopup="menu"
                   onClick={() => open(page.id)}
                   onContextMenu={(e) => {
                     e.preventDefault()

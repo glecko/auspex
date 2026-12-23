@@ -44,7 +44,7 @@ export function NpcScreen() {
     <section className="pane">
       <div className="pane-tools">
         <input
-          data-mark value={filter} placeholder={es.npc.filter} aria-label={es.npc.filter} spellCheck={false}
+          value={filter} placeholder={es.npc.filter} aria-label={es.npc.filter} spellCheck={false}
           onChange={(e) => setFilter(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && shown[0] && look({ type: 'npc', id: shown[0].id })}
         />
@@ -60,7 +60,7 @@ export function NpcScreen() {
       <ul className="people">
         {shown.map((n) => (
           <li key={n.id}>
-            <button data-mark aria-current={n.id === chosen} onClick={() => look({ type: 'npc', id: n.id })}>
+            <button aria-current={n.id === chosen} onClick={() => look({ type: 'npc', id: n.id })}>
               <span className="face">{n.portrait && <img src={thumbUrl(n.portrait)} alt="" />}</span>
               <span>
                 <b>{n.name}</b>
@@ -118,7 +118,7 @@ function Boosts({ name, boosting: { traits, by, blood, most, usual }, onAdd, onC
           />
         </div>
       ))}
-      <button className="quiet" data-mark disabled={!able}>{es.combat.add}</button>
+      <button className="quiet" disabled={!able}>{es.combat.add}</button>
     </form>
   )
 }
@@ -185,7 +185,7 @@ export function NpcPicker({ title, hint, first = [], taken, autoFocus, onAdd }: 
       {hint && <p className="hint">{hint}</p>}
       <div className="pane-tools">
         <input
-          data-mark autoFocus={autoFocus} value={query} placeholder={es.combat.addFilter} aria-label={es.combat.addFilter} spellCheck={false}
+          autoFocus={autoFocus} value={query} placeholder={es.combat.addFilter} aria-label={es.combat.addFilter} spellCheck={false}
           onChange={(e) => {
             setQuery(e.target.value)
             setAt(0)
@@ -209,7 +209,7 @@ export function NpcPicker({ title, hint, first = [], taken, autoFocus, onAdd }: 
           const boosting = asking === key ? boostingOf(state, npc.id, called?.by) : undefined
           return (
             <li key={key} data-asking={!!boosting}>
-              <button data-mark aria-expanded={boosting && true} data-at={text !== '' && i === at} title={es.edit.add(npc.name)} onClick={() => choose(i)}>
+              <button aria-expanded={boosting && true} data-at={text !== '' && i === at} title={es.edit.add(npc.name)} onClick={() => choose(i)}>
                 <span className="face">{npc.portrait && <img src={thumbUrl(npc.portrait)} alt="" loading="lazy" />}</span>
                 <span>
                   <b>{npc.name}</b>
@@ -231,7 +231,7 @@ export function NpcPicker({ title, hint, first = [], taken, autoFocus, onAdd }: 
         })}
         {isNew && (
           <li>
-            <button data-mark data-at={at === shown.length} onClick={() => choose(shown.length)}>
+            <button data-at={at === shown.length} onClick={() => choose(shown.length)}>
               <span className="face"><Icon name="plus" /></span>
               <span><b>{es.edit.createNamed(text)}</b></span>
             </button>
@@ -297,7 +297,7 @@ export function NpcEditor({ npc }: { npc: Npc }) {
         <PortraitPicker value={npc.portrait} name={npc.name} onChange={(portrait) => change({ portrait })} />
         <div className="heading-line">
           <TextField heading required label={es.plan.name} value={npc.name} onChange={(name) => change({ name }, true)} />
-          <button className="primary" data-mark onClick={() => edit(null)}>{es.edit.done}</button>
+          <button className="primary" onClick={() => edit(null)}>{es.edit.done}</button>
         </div>
         <div className="fields">
           <Field label={es.plan.kind} wide>
@@ -307,7 +307,7 @@ export function NpcEditor({ npc }: { npc: Npc }) {
             <>
               <label className="field">
                 <small>{es.plan.clan}</small>
-                <select data-mark value={npc.clan ?? ''} onChange={(e) => change({ clan: e.target.value || undefined })}>
+                <select value={npc.clan ?? ''} onChange={(e) => change({ clan: e.target.value || undefined })}>
                   <option value="">{es.plan.noClan}</option>
                   {clans.map((name) => <option key={name}>{name}</option>)}
                 </select>
@@ -324,7 +324,7 @@ export function NpcEditor({ npc }: { npc: Npc }) {
             <>
               <label className="field">
                 <small>{es.npc.field.breed}</small>
-                <select data-mark value={npc.breed ?? garouBreeds()[0]} onChange={(e) => change({ breed: e.target.value === garouBreeds()[0] ? undefined : e.target.value })}>
+                <select value={npc.breed ?? garouBreeds()[0]} onChange={(e) => change({ breed: e.target.value === garouBreeds()[0] ? undefined : e.target.value })}>
                   {[...new Set([...garouBreeds(), ...(npc.breed ? [npc.breed] : [])])].map((breed) => <option key={breed}>{breed}</option>)}
                 </select>
               </label>
@@ -350,13 +350,13 @@ export function NpcEditor({ npc }: { npc: Npc }) {
 
       <NpcForms forms={npc.forms ?? []} npc={npc} onChange={(forms, typing) => change({ forms: forms.length ? forms : undefined }, typing)} {...eyes} />
       {stats ? <NpcStats npc={npc} stats={stats} change={change} {...eyes} /> : (
-        <button className="quiet add-stats" data-mark onClick={() => change({ stats: freshNpcStats(kind === 'cainita') })}>
+        <button className="quiet add-stats" onClick={() => change({ stats: freshNpcStats(kind === 'cainita') })}>
           <Icon name="plus" />
           {es.edit.addStats}
         </button>
       )}
       <footer className="sheet-foot">
-        <button className="quiet remove" data-mark onClick={() => remove('npc', npc.id, npc.name)}>
+        <button className="quiet remove" onClick={() => remove('npc', npc.id, npc.name)}>
           <Icon name="trash" />
           {es.edit.remove(npc.name)}
         </button>
@@ -465,7 +465,7 @@ function NpcForms({ forms, npc, onChange, ...eyes }: { forms: CampaignForm[]; np
           />
         )}
         <button
-          className="quiet" data-mark
+          className="quiet"
           onClick={() => {
             const fresh = es.plan.formNameAt(forms.length + 1)
             onChange([...forms, { name: fresh, bonus: {} }])
@@ -512,7 +512,7 @@ function NpcForms({ forms, npc, onChange, ...eyes }: { forms: CampaignForm[]; np
               onChange={(powers, typing) => update({ powers: powers.length ? powers : undefined }, typing)} {...eyes}
             />
             {at >= 0 && (
-              <button className="quiet remove" data-mark onClick={() => onChange(forms.filter((_, i) => i !== at))}>
+              <button className="quiet remove" onClick={() => onChange(forms.filter((_, i) => i !== at))}>
                 <Icon name="trash" />
                 {rule ? es.edit.backToRules(form.name) : es.edit.remove(form.name)}
               </button>

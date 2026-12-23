@@ -28,7 +28,7 @@ export function Ledger() {
           <th colSpan={2} />
           {players.map((p) => (
               <th key={p.id} scope="col" data-player={p.id}>
-                <button data-mark onClick={() => openSheet(p.id)}>
+                <button onClick={() => openSheet(p.id)}>
                   {p.name}
                 </button>
               </th>

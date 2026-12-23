@@ -1,7 +1,7 @@
 import { cainitePlayerStats, characterState, creatureStats, freshStats, summonStats, type CharacterState, type FormChoice } from '../../wod_system/src/creatures'
 import type { CreatureKind, Stats, Summon } from '../../wod_system/src/model'
 import { rules } from '../../wod_system/src/rules'
-import type { AppState, Called, Campaign, CampaignForm, Combatant, Id, Npc, Player, Settings } from './model'
+import type { AppState, Called, Campaign, CampaignForm, Combat, Combatant, Id, Npc, Player, Settings } from './model'
 
 export const playerStats = (player: Player, settings: Pick<Settings, 'startingResolucion'>): Stats =>
   cainitePlayerStats(player.stats, player.generation, settings.startingResolucion)
@@ -20,6 +20,10 @@ export function fightStats({ players, npcs }: Pick<Campaign, 'players' | 'npcs'>
 
 /** Leave blood unwritten in a new NPC sheet so it follows the generation. */
 export const freshNpcStats = (cainite: boolean): Stats => ({ ...freshStats(cainite), blood: undefined })
+
+/** Whose turn it is. */
+export const actingIn = ({ order, current, combatants }: Combat): Combatant | undefined =>
+  combatants[order.find((t) => t.id === current)?.combatant ?? '']
 
 /** The conditions still in force, with the turns each has left. */
 export const activeConditions = ({ conditions, turnsBegun }: Combatant): { id: Id; text: string; left: number }[] =>

@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState, type ComponentType } from 'react'
+import { useEffect, useState, type ComponentType } from 'react'
 import { createRoot } from 'react-dom/client'
 import type { Wound } from '../../../wod_system/src/health'
+import { actingIn } from '../../core/creatures'
 import type { Visibility } from '../../core/model'
 import { setAppRules } from '../../core/rules'
 import '../../preload/api'
@@ -13,9 +14,9 @@ import { CombatScreen } from './Combat'
 import { Desk } from './Desk'
 import './dm.css'
 import { FilesReview } from './Files'
+import { openFind } from './Find'
 import { Icon } from './Icon'
 import { InputBox } from './InputBox'
-import { Marks } from './Marks'
 import { MediaScreen } from './Media'
 import { FightScreen } from './Fights'
 import { focusNotes } from './Notes'
@@ -24,13 +25,14 @@ import { PlayerList } from './Players'
 import { QuickBar } from './Quick'
 import { Rail } from './Rail'
 import { Reader } from './Reader'
+import { StatisticsScreen } from './Statistics'
 import { WebPlayer } from './WebPlayer'
 import { Welcome } from './Welcome'
 
 /** The left side of each screen. Whatever is looked up opens on the right, in the desk. */
 const MAIN: Record<Screen, ComponentType> = {
   scene: Reader, texts: Reader, players: PlayerList, combat: CombatScreen, npcs: NpcScreen, media: MediaScreen,
-  calendar: CalendarScreen, fights: FightScreen,
+  calendar: CalendarScreen, fights: FightScreen, statistics: StatisticsScreen,
 }
 
 function Root() {
@@ -52,13 +54,11 @@ function Dm({ snapshot }: { snapshot: Extract<DmSnapshot, { open: true }> }) {
 function Table() {
   const app = useApp()
   const { screen, visit, backTo, canGoForward, back, forward, toast } = app
-  const [marks, setMarks] = useState<'mark' | 'edit' | null>(null)
   const [help, setHelp] = useState(false)
   const [wantsReview, setReview] = useState(false)
   const { problems, conflicts } = app.snapshot.files
   const review = wantsReview && problems.length + conflicts.length > 0
-  const closeMarks = useCallback(() => setMarks(null), [])
-  useKeyboard({ showMarks: setMarks, toggleHelp: () => setHelp((h) => !h), help, closeReview: review ? () => setReview(false) : null })
+  useKeyboard({ toggleHelp: () => setHelp((h) => !h), help, closeReview: review ? () => setReview(false) : null })
   const Main = MAIN[screen]
   return (
     <div className="table">
@@ -85,14 +85,13 @@ function Table() {
         {review && <FilesReview onClose={() => setReview(false)} />}
       </main>
       <QuickBar />
-      {marks && <Marks kind={marks} onDone={closeMarks} />}
       {help && (
         <div className="help" onClick={() => setHelp(false)}>
           <div>
             <h1>{es.keys.title}</h1>
             <dl>
               {es.keys.list.map(([keys, what]) => (
-                <div key={keys}>
+                <div key={what}>
                   <dt>
                     <kbd>{keys}</kbd>
                   </dt>
@@ -105,26 +104,28 @@ function Table() {
       )}
       <div className="toast" role="status" data-on={toast !== null}>
         {toast?.text}
-        {toast?.undoable && <button data-mark onClick={app.undo}>{es.edit.undo}</button>}
+        {toast?.undoable && <button onClick={app.undo}>{es.edit.undo}</button>}
       </div>
       {app.miniNotices.length > 0 && <div className="mini-notices" aria-live="polite">
         {app.miniNotices.map(({ id, text }) => <div className="notice" key={id}>
-          <Icon name="star" /><span>{text}</span><button className="tool" data-mark aria-label={es.close} title={es.close} onClick={() => app.dismissMini(id)}><Icon name="close" /></button>
+          <Icon name="star" /><span>{text}</span><button className="tool" aria-label={es.close} title={es.close} onClick={() => app.dismissMini(id)}><Icon name="close" /></button>
         </div>)}
       </div>}
     </div>
   )
 }
 
+/** Where Tab goes through the fields, as in any form. Anywhere else it goes to the next screen. */
+const FORMS = 'form, dialog, .popover, .fields, .identity, .npc-editor, .fight-plan'
+
 interface Commands {
-  showMarks: (kind: 'mark' | 'edit' | null) => void
   toggleHelp: () => void
   help: boolean
   /** Only while the files are being reviewed. */
   closeReview: (() => void) | null
 }
 
-function useKeyboard({ showMarks, toggleHelp, help, closeReview }: Commands) {
+function useKeyboard({ toggleHelp, help, closeReview }: Commands) {
   const app = useApp()
 
   /** While playing, to the scene and into the notes, and out again. While planning, the notes of the session being read, or of the current one. */
@@ -151,16 +152,22 @@ function useKeyboard({ showMarks, toggleHelp, help, closeReview }: Commands) {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key
       const typing = e.target instanceof HTMLElement && e.target.matches('input:not([type=range], [type=checkbox]), textarea')
       const done = () => e.preventDefault()
+      const screens = SCREENS[app.mode]
 
       if (e.ctrlKey && !e.altKey) {
         if (key === 'z' && !typing) return done(), e.shiftKey ? app.redo() : app.undo()
         if (key === 'y' && !typing) return done(), app.redo()
-        const screen = SCREENS[app.mode][Number(key) - 1]
+        const screen = screens[Number(key) - 1]
         if (screen) return done(), app.go(screen)
         if (key === 'm') return done(), app.setMode(app.mode === 'session' ? 'plan' : 'session')
         if (key === '0') return done(), dispatch({ type: 'tv/blank' })
         if (key === 'p') return done(), dispatch({ type: 'music/toggle' })
         if (key === 'n') return done(), toggleNotes()
+        if (key === 'f') {
+          const home = SCREENS[app.mode][0]!
+          if (app.screen !== home) app.go(home)
+          return done(), openFind()
+        }
         return
       }
       if (e.altKey) {
@@ -169,15 +176,20 @@ function useKeyboard({ showMarks, toggleHelp, help, closeReview }: Commands) {
         return
       }
       if (typing) return
-      if (key === 'Escape') return help ? toggleHelp() : closeReview ? closeReview() : app.unlook()
-      if (key === 'e') {
-        // While planning there is a single thing to edit: the whole text, or the NPC.
-        return done(), app.mode === 'session' ? showMarks('edit') : document.querySelector<HTMLElement>('[data-edit]')?.click()
+      if (key === 'Tab') {
+        if (e.defaultPrevented || (e.target instanceof HTMLElement && e.target.closest(FORMS))) return
+        return done(), app.go(screens.at((screens.indexOf(app.screen) + (e.shiftKey ? -1 : 1)) % screens.length)!)
       }
+      const screen = e.shiftKey || e.defaultPrevented ? undefined : screens[Number(key) - 1]
+      if (screen) return done(), app.go(screen)
+      if (key === 'Escape') return help ? toggleHelp() : closeReview ? closeReview() : app.unlook()
+      // While planning there is a single thing to edit: the whole text, or the NPC.
+      if (key === 'e' && app.mode === 'plan') return done(), document.querySelector<HTMLElement>('[data-edit]')?.click()
       if (key === '?') return done(), toggleHelp()
       if (key === 't') {
         // Whatever is open decides, so that a second form sends its own portrait.
-        return done(), document.querySelector<HTMLElement>('.desk-body .to-tv[data-text=true][data-live=false]')?.click()
+        const send = (inside: string) => document.querySelector<HTMLElement>(`${inside} .to-tv[data-text=true][data-live=false]`)
+        return done(), (send('.desk-body') ?? send('.statistics'))?.click()
       }
       if (!combat || app.screen !== 'combat') return
       if (key === ' ') return done(), dispatch({ type: e.shiftKey ? 'combat/previous' : 'combat/next' })
@@ -191,45 +203,23 @@ function useKeyboard({ showMarks, toggleHelp, help, closeReview }: Commands) {
         // Whoever was chosen comes after whoever is acting.
         return done(), [...document.querySelectorAll<HTMLElement>('.add-condition input:first-child')].at(-1)?.focus()
       }
+      const acting = actingIn(combat)
+      if (acting && key === 's') return done(), dispatch({ type: 'blood', target: acting.id, delta: e.shiftKey ? 1 : -1 })
+      if (acting && key === 'r') return done(), dispatch({ type: 'resolucion', target: acting.id, delta: e.shiftKey ? 1 : -1 })
       const chosen = app.selected ? combat.combatants[app.selected] : undefined
       if (!chosen) return
       if (key === 'c' || key === 'l' || key === 'a') {
         return done(), dispatch({ type: e.shiftKey ? 'heal' : 'wound', target: chosen.id, wound: key as Wound })
       }
       if (chosen.player) return
-      if (/^[1-4]$/.test(key)) return done(), dispatch({ type: 'combat/visibility', combatant: chosen.id, visibility: Number(key) as Visibility })
-      if (key === 's') return done(), dispatch({ type: 'combat/showHealth', combatant: chosen.id })
+      // With Shift the key gives a sign, which depends on the keyboard.
+      const digit = e.shiftKey && /^Digit([1-4])$/.exec(e.code)?.[1]
+      if (digit) return done(), dispatch({ type: 'combat/visibility', combatant: chosen.id, visibility: Number(digit) as Visibility })
+      if (key === 'v') return done(), dispatch({ type: 'combat/showHealth', combatant: chosen.id })
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   })
-
-  // Holding Alt puts a letter on everything that can be used. The pause spares Alt ← and Alt Tab the flicker.
-  useEffect(() => {
-    let timer: number | undefined
-    const hide = () => {
-      window.clearTimeout(timer)
-      showMarks(null)
-    }
-    const onDown = (e: KeyboardEvent) => {
-      if (e.key !== 'Alt') return window.clearTimeout(timer)
-      e.preventDefault()
-      if (!e.repeat && !e.ctrlKey) timer = window.setTimeout(() => showMarks('mark'), 120)
-    }
-    const onUp = (e: KeyboardEvent) => {
-      if (e.key !== 'Alt') return
-      e.preventDefault()
-      hide()
-    }
-    window.addEventListener('keydown', onDown, true)
-    window.addEventListener('keyup', onUp, true)
-    window.addEventListener('blur', hide)
-    return () => {
-      window.removeEventListener('keydown', onDown, true)
-      window.removeEventListener('keyup', onUp, true)
-      window.removeEventListener('blur', hide)
-    }
-  }, [showMarks])
 
   // Links are not buttons: Enter follows the focused one.
   useEffect(() => {

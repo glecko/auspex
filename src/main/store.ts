@@ -87,6 +87,8 @@ export class Store {
   #watcher: FSWatcher | null = null
   #saveTimer: NodeJS.Timeout | null = null
   #readTimer: NodeJS.Timeout | null = null
+  /** When the clock of the turns was at zero. */
+  #zero = Date.now()
 
   constructor(
     readonly folder: string,
@@ -104,7 +106,8 @@ export class Store {
     const read = this.#read(texts)
     this.#paths = read.paths
     this.#saved = writeCampaign(read.state, read.paths)
-    this.history = new History(read.state, d10)
+    this.history = new History(read.state, d10, () => Math.floor(this.clock() / 1000))
+    this.#resumeClock()
 
     const undo = readJson(join(privateFolder, 'undo.json')) as (SavedHistory & { hash: string }) | undefined
     if (undo?.hash === this.#hash()) this.history.restore(undo)
@@ -123,6 +126,20 @@ export class Store {
 
   get state(): AppState {
     return this.history.state
+  }
+
+  /** Milliseconds of the clock that times the turns. A turn left halfway by closing the app starts to count again. */
+  clock(): number {
+    if (Date.now() - this.#zero < this.#began) this.#resumeClock()
+    return Date.now() - this.#zero
+  }
+
+  get #began(): number {
+    return (this.state.live.combat?.began ?? 0) * 1000
+  }
+
+  #resumeClock(): void {
+    this.#zero = Date.now() - this.#began
   }
 
   /** The text of a file as it is on disk. */
@@ -379,6 +396,7 @@ export class Store {
     const live = { ...state.live, tv, music, combat: state.live.combat && { ...state.live.combat, image } }
     if (changed.has(STATE)) this.history.clear()
     this.history.state = reconcile({ campaign: state.campaign, live })
+    if (changed.has(STATE)) this.#resumeClock()
 
     this.#keepConflicts()
     this.#saveSoon()

@@ -1,3 +1,4 @@
+import type { Wound } from '../../wod_system/src/health'
 import type { CalendarState } from './calendar'
 import type { PrintSettings } from './print'
 import type { Boost, CreatureKind, Form, FormKey, Stats, Vitals } from '../../wod_system/src/model'
@@ -145,6 +146,34 @@ export interface Campaign {
   media: Record<Id, Media>
   fights: Record<Id, Fight>
   xp: XpAward[]
+  /** The fights that are over, in the order they ended. */
+  fought: Fought[]
+}
+
+/** What somebody has done in a fight. */
+export interface Tally {
+  /** Seconds that each of their turns took. */
+  times: number[]
+  /** Points spent. */
+  blood: number
+  /** Wounds given and received. */
+  dealt: number
+  /** Those given, by type. Fights from before this was kept only have the sum. */
+  dealtBy?: Partial<Record<Wound, number>>
+  taken: number
+  /** Enemies put in letargo, if cainites, or killed. */
+  kills?: number
+  /** Times they were left out of the fight. */
+  letargo: number
+}
+
+export interface Fought {
+  /** Number of the session it was in. */
+  session: number
+  /** Empty when it was improvised. */
+  title: string
+  /** By player or NPC id: several of the same creature count together. */
+  tallies: Record<Id, Tally>
 }
 
 // --- Live state -------------------------------------------------------------------------------
@@ -206,6 +235,9 @@ export interface Combat {
   combatants: Record<Id, Combatant>
   order: Turn[]
   current: Id
+  /** Second of the clock at which the current turn began. The clock only runs while the app is open. */
+  began: number
+  tallies: Fought['tallies']
   /** Image shown beside the turn order. */
   image: Id | null
   notices: Notice[]
@@ -224,9 +256,15 @@ export interface Settings {
   startingResolucion?: number
 }
 
+/** Which figures to show: of one fight, by its place in the campaign, or of all of them. */
+export interface StatisticsChoice {
+  fight: number | 'all'
+  perTurn: boolean
+}
+
 export interface Live {
   party: Record<Id, Vitals>
-  tv: { image: Id | null; blank: boolean; rule?: { key: string; page: number } }
+  tv: { image: Id | null; blank: boolean; rule?: { key: string; page: number }; statistics?: StatisticsChoice }
   music: { song: Id | null; playing: boolean }
   combat: Combat | null
   calendar: CalendarState

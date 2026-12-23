@@ -8,8 +8,8 @@ import { dateText, parseDateText, toDayNumber, type CalendarState } from '../cal
 import { fightStats, playerStats } from '../creatures'
 import {
   TV_PLAYER_ITEMS,
-  type AppState, type Called, type Campaign, type CampaignForm, type Combat, type Combatant, type Expense, type Fight, type Grant, type Id, type Live,
-  type Media, type Npc, type Page, type Player, type Settings, type Turn, type Visibility, type XpAward,
+  type AppState, type Called, type Campaign, type CampaignForm, type Combat, type Combatant, type Expense, type Fight, type Fought, type Grant, type Id, type Live,
+  type Media, type Npc, type Page, type Player, type Settings, type Tally, type Turn, type Visibility, type XpAward,
 } from '../model'
 import { PRINT_TYPES, type PrintSettings } from '../print'
 import { imageOf, summonPortrait } from '../summons'
@@ -50,7 +50,8 @@ export const STATE = 'state.json'
 export const CALENDAR = 'calendar.yaml'
 const XP = 'xp.yaml'
 const MEDIA = 'media/index.yaml'
-const SINGLE = [CAMPAIGN, STATE, CALENDAR, XP, MEDIA]
+const STATISTICS = 'statistics.yaml'
+const SINGLE = [CAMPAIGN, STATE, CALENDAR, XP, MEDIA, STATISTICS]
 
 const IMAGES = /\.(jpe?g|png|webp|gif|avif|bmp|svg|mp4)$/i
 const SONGS = /\.(mp3|ogg|oga|opus|m4a|aac|wav|flac)$/i
@@ -72,8 +73,8 @@ const kindOf = (path: string): FileKind | undefined => FOLDERS.find(([pattern]) 
 
 /** Whether a file belongs to the campaign's texts. */
 export const isCampaignFile = (path: string): boolean => SINGLE.includes(path) || kindOf(path) !== undefined
-/** Whether it holds one thing of which there are many, so that deleting that thing deletes the file. */
-export const isOwnFile = (path: string): boolean => kindOf(path) !== undefined
+/** Whether it is only there while it has something to say, so that deleting that deletes the file. */
+export const isOwnFile = (path: string): boolean => kindOf(path) !== undefined || path === STATISTICS
 export const isMediaFile = (path: string): boolean => /^media\//.test(path) && (IMAGES.test(path) || SONGS.test(path))
 
 export const hasConflictMarkers = (text: string): boolean => /^<{7}( |$)/m.test(text) && /^>{7}( |$)/m.test(text)
@@ -355,6 +356,42 @@ const writeXp = (xp: XpAward[]): Doc => ({
   })),
 })
 
+const writeTally = ({ times, blood, dealt, dealtBy, taken, kills, letargo }: Tally) =>
+  compact({
+    times: times.length > 0 ? times : undefined, blood: blood || undefined, dealt: dealt || undefined, dealtBy, taken: taken || undefined,
+    kills: kills || undefined, letargo: letargo || undefined,
+  })
+
+const readTallies = (r: Reader): Record<Id, Tally> =>
+  Object.fromEntries(Object.keys(r.data).map((who) => {
+    const t = r.inside(who)
+    const by = t.inside('dealtBy')
+    const dealtBy = compact({ c: by.number('c'), l: by.number('l'), a: by.number('a') })
+    return [who, {
+      times: t.list('times').map(Number).filter(Number.isFinite), blood: t.number('blood') ?? 0, dealt: t.number('dealt') ?? 0, taken: t.number('taken') ?? 0,
+      letargo: t.number('letargo') ?? 0, ...compact({ dealtBy: Object.keys(dealtBy).length > 0 ? dealtBy : undefined, kills: t.number('kills') }),
+    }]
+  }))
+
+const readFought = (data: Fields): Fought[] =>
+  Object.keys(data)
+    .flatMap((key) => {
+      const session = Number(key)
+      if (!Number.isInteger(session)) throw new FieldError(key)
+      return new Reader(data).items(key).map((f): Fought => ({ session, title: f.text('title') ?? '', tallies: readTallies(f.inside('who')) }))
+    })
+    .sort((a, b) => a.session - b.session)
+
+/** The fights of each session, by its number. */
+const writeFought = (fought: Fought[]): Doc => ({
+  data: Object.fromEntries([...new Set(fought.map((f) => f.session))].sort((a, b) => a - b).map((session) => [
+    String(session),
+    fought.filter((f) => f.session === session).map(({ title, tallies }) => compact({
+      title: title || undefined, who: Object.fromEntries(Object.entries(tallies).map(([who, t]) => [who, writeTally(t)])),
+    })),
+  ])) as Fields,
+})
+
 function readMedia(data: Fields, files: readonly string[]): Record<Id, Media> {
   const media: Record<Id, Media> = {}
   for (const id of Object.keys(data)) {
@@ -440,7 +477,7 @@ function readCombat(r: Reader, campaign: Campaign): Combat {
     fight: r.text('fight') ?? null, title: r.text('title') ?? '', phase: r.oneOf('phase', ['initiative', 'running']) ?? 'initiative',
     round: r.number('round') ?? 1, combatants,
     order: r.items('order').map((t): Turn => ({ id: t.text('id') ?? '', combatant: t.text('combatant') ?? '', initiative: t.number('initiative') ?? 0 })),
-    current: r.text('current') ?? '', image: r.text('image') ?? null,
+    current: r.text('current') ?? '', began: r.number('began') ?? 0, tallies: readTallies(r.inside('tallies')), image: r.text('image') ?? null,
     notices: r.list('notices') as unknown as Combat['notices'], nextId: r.number('nextId') ?? 1,
   }
 }
@@ -544,6 +581,7 @@ export function readCampaign(texts: ReadonlyMap<string, string>, mediaFiles: rea
     players: players.sort((a, b) => seat(a) - seat(b) || a.name.localeCompare(b.name, 'es')),
     media, fights,
     xp: open(XP, (d) => readXp(d.data)) ?? [],
+    fought: open(STATISTICS, (d) => readFought(d.data)) ?? [],
   }
   const calendar = open(CALENDAR, (d) => readCalendar(d.data)) ?? readCalendar({})
   const saved = open(STATE, ({ data }) => {
@@ -617,6 +655,7 @@ export function writeCampaign(state: AppState, paths: Paths): Map<string, Doc> {
   docs.set(STATE, writeState(state))
   docs.set(CALENDAR, writeCalendar(live.calendar))
   docs.set(XP, once(campaign.xp, writeXp))
+  if (campaign.fought.length > 0) docs.set(STATISTICS, once(campaign.fought, writeFought))
   docs.set(MEDIA, once(campaign.media, writeMedia))
   for (const page of Object.values(campaign.pages)) add(`page:${page.id}`, once(page, writePage))
   // A file only once something is written in it.
@@ -659,7 +698,7 @@ export const emptyCampaign = (name: string, firstSession: string): AppState => (
   campaign: {
     name, currentSession: 'sesion-1',
     pages: { 'sesion-1': { id: 'sesion-1', kind: 'session', number: 1, title: firstSession, body: '' } },
-    npcs: {}, players: [], media: {}, fights: {}, xp: [],
+    npcs: {}, players: [], media: {}, fights: {}, xp: [], fought: [],
   },
   live: {
     party: {}, tv: { image: null, blank: false }, music: { song: null, playing: false }, combat: null,

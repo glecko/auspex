@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { activeConditions, getActor, type Actor } from '../../core/creatures'
+import { actingIn, activeConditions, getActor, type Actor } from '../../core/creatures'
 import type { Combat, Combatant, Fight, Id, Turn, Visibility } from '../../core/model'
 import {
   powerEffect, NATURAL, absorption, canPay, hasCost, initiative, isInitiativeDie, poolMaximum, powersOf, shieldOf, startingForm, trackOf, type FormChoice,
@@ -10,6 +10,7 @@ import { rules } from '../../../wod_system/src/rules'
 import { linksFrom } from '../../core/markdown'
 import { sameCall } from '../../core/summons'
 import { es } from '../../ui/strings'
+import { TurnTimer } from '../shared/TurnTimer'
 import { useApp } from './app'
 import { Icon, type IconName } from './Icon'
 import { NpcPicker, summonOffers, type Offer } from './People'
@@ -21,7 +22,6 @@ const LEVELS: Visibility[] = [1, 2, 3, 4]
 const LEVEL_ICONS: Record<Visibility, IconName> = { 1: 'absent', 2: 'unknown', 3: 'present', 4: 'portrait' }
 
 const titleOf = (combat: Combat) => combat.title || es.combat.improvised
-const actingIn = (combat: Combat) => combat.combatants[combat.order.find((t) => t.id === combat.current)?.combatant ?? '']
 
 export function CombatScreen() {
   const { combat } = useApp().state.live
@@ -68,7 +68,7 @@ function Prepared() {
       <ul>
         {fights.map((fight) => (
           <li key={fight.id}>
-            <button data-mark onClick={() => dispatch({ type: 'combat/prepare', fight: fight.id })}>
+            <button onClick={() => dispatch({ type: 'combat/prepare', fight: fight.id })}>
               <span className="prepared-faces">
                 {enemies(fight).map(({ npc }) => (
                   <span key={npc.id} className="face">
@@ -122,7 +122,7 @@ export function StartingForm({ forms, value, name, onChange }: { forms: FormChoi
   if (forms.length === 0) return null
   const label = es.combat.startingForm(name)
   return (
-    <select className="starting-form" data-mark title={label} aria-label={label} value={value ?? NATURAL} onChange={(e) => onChange(e.target.value)}>
+    <select className="starting-form" title={label} aria-label={label} value={value ?? NATURAL} onChange={(e) => onChange(e.target.value)}>
       <option value={NATURAL}>{es.npc.ownForm}</option>
       {forms.map((f) => <option key={f.name} value={f.name}>{f.name}</option>)}
     </select>
@@ -228,10 +228,10 @@ function Initiative({ combat }: { combat: Combat }) {
         </div>
       </div>
       <div className="initiative-go">
-        <button type="button" className="primary" data-mark disabled={all.length === 0} onClick={begin}>
+        <button type="button" className="primary" disabled={all.length === 0} onClick={begin}>
           {es.combat.begin}
         </button>
-        <button type="button" className="quiet" data-mark onClick={() => dispatch({ type: 'combat/end' })}>
+        <button type="button" className="quiet" onClick={() => dispatch({ type: 'combat/end' })}>
           {es.combat.cancel}
         </button>
       </div>
@@ -242,7 +242,7 @@ function Initiative({ combat }: { combat: Combat }) {
 // --- The fight --------------------------------------------------------------------------------
 
 function Running({ combat }: { combat: Combat }) {
-  const { state, dispatch, selected } = useApp()
+  const { state, snapshot, dispatch, selected } = useApp()
   const list = useRef<HTMLOListElement>(null)
   const [dragged, setDragged] = useState<Id | null>(null)
   const [adding, setAdding] = useState(false)
@@ -259,10 +259,11 @@ function Running({ combat }: { combat: Combat }) {
       <header className="fight-head">
         <h1>{titleOf(combat)}</h1>
         <b className="round">{es.combat.round(combat.round)}</b>
-        <button className="quiet" data-mark onClick={() => dispatch({ type: 'combat/end' })}>
+        {snapshot.turnTime !== undefined && <TurnTimer key={`${combat.round}-${combat.current}`} className="turn-time" time={snapshot.turnTime} />}
+        <button className="quiet" onClick={() => dispatch({ type: 'combat/end' })}>
           {es.combat.end}
         </button>
-        <button className="primary" data-mark onClick={() => dispatch({ type: 'combat/next' })}>
+        <button className="primary" onClick={() => dispatch({ type: 'combat/next' })}>
           {es.combat.next} <kbd>{es.combat.space}</kbd>
         </button>
       </header>
@@ -283,7 +284,7 @@ function Running({ combat }: { combat: Combat }) {
       </ol>
       {/* Whoever joins goes to the end of the table, so that is where they are added. */}
       <div className="recruit">
-        <button className="quiet recruit-toggle" data-mark aria-expanded={adding} onClick={() => setAdding(!adding)}>
+        <button className="quiet recruit-toggle" aria-expanded={adding} onClick={() => setAdding(!adding)}>
           <Icon name={adding ? 'close' : 'plus'} />
           {adding ? es.close : es.combat.add}
         </button>
@@ -410,7 +411,7 @@ function AddCondition({ who }: { who: Combatant }) {
         if (document.activeElement instanceof HTMLElement) document.activeElement.blur()
       }}
     >
-      <input data-mark value={text} placeholder={es.combat.condition} aria-label={es.combat.condition} spellCheck={false} onChange={(e) => setText(e.target.value)} />
+      <input value={text} placeholder={es.combat.condition} aria-label={es.combat.condition} spellCheck={false} onChange={(e) => setText(e.target.value)} />
       <input ref={count} value={turns} inputMode="numeric" maxLength={2} placeholder={es.combat.turns} aria-label={es.combat.turns} onChange={(e) => setTurns(e.target.value.replace(/\D/g, ''))} />
       <button className="quiet" hidden={!text.trim() || !Number(turns)} title={es.combat.condition} aria-label={es.combat.condition}>
         <Icon name="plus" />
@@ -436,7 +437,7 @@ function Fighter({ who, combat, label }: { who: Combatant; combat: Combat; label
         <div>
           <small>{[label, who.boost && es.combat.boosted(who.boost)].filter(Boolean).join(' · ')}</small>
           <h2>
-            <a data-mark role="link" tabIndex={0} onClick={() => (who.player ? openSheet(who.ref) : look({ type: 'npc', id: who.ref }))}>
+            <a role="link" tabIndex={0} onClick={() => (who.player ? openSheet(who.ref) : look({ type: 'npc', id: who.ref }))}>
               {who.name}
             </a>
           </h2>
@@ -492,7 +493,7 @@ function CombatForms({ actor }: { actor: Actor }) {
       {!actor.condition.out && (
         <div className="segmented" role="group" aria-label={es.plan.forms}>
           {form && !garou && (
-            <button data-mark disabled={!canPay(vitals, form.returnCost)}
+            <button disabled={!canPay(vitals, form.returnCost)}
               onClick={() => dispatch({ type: 'combat/form', combatant: actor.id, form: undefined })}>
               {es.combat.returnForm}{returningCosts && ` · ${costLabel(form.returnCost)}`}
             </button>
@@ -500,7 +501,7 @@ function CombatForms({ actor }: { actor: Actor }) {
             {garou && <GarouShapes actor={actor} />}
           {choices.map(({ key, name, activation }) => (
             <div className="fighter-form-choice" key={key}>
-              <button data-mark disabled={returningCosts || !canPay(vitals, activation?.cost)}
+              <button disabled={returningCosts || !canPay(vitals, activation?.cost)}
                 title={returningCosts ? es.combat.returnBeforeShifting : undefined}
                 onClick={() => dispatch({ type: 'combat/form', combatant: actor.id, form: key })}>
                 {activation?.name ?? name}{hasCost(activation?.cost) && ` · ${costLabel(activation?.cost)}`}
@@ -531,14 +532,14 @@ function GarouShapes({ actor }: { actor: Actor }) {
     const power = choice?.activation ?? rules.garouForms.powers[0]
     return (
       <div className="fighter-form-choice garou-shape" key={name}>
-        <button data-mark disabled={blocked}
+        <button disabled={blocked}
           title={blocked ? es.combat.lostTheWolf : shift.free ? es.combat.shiftFreeHint(name) : es.combat.shiftHint(name, pool, shift.successes, shift.difficulty)}
           onClick={() => dispatch({ type: 'combat/form', combatant: actor.id, form: key })}>
           {name} <small>{shift.free ? es.combat.shiftFree : es.combat.shiftRoll(shift.successes, shift.difficulty)}</small>
           {!shift.free && power && <> <PowerActionLabel power={power} /></>}
         </button>
         {!shift.free && (
-          <button className="shift-rage" data-icon="rage" data-mark disabled={!canPay(vitals, SHIFT_AT_ONCE)} title={rage} aria-label={rage}
+          <button className="shift-rage" data-icon="rage" disabled={!canPay(vitals, SHIFT_AT_ONCE)} title={rage} aria-label={rage}
             onClick={() => dispatch({ type: 'combat/form', combatant: actor.id, form: key, rage: true })}>
             <Icon name="rage" />
           </button>
@@ -573,7 +574,7 @@ function GarouFall({ actor }: { actor: Actor }) {
         <span className="garou-fall-roll">
           <input inputMode="numeric" maxLength={2} value={successes} placeholder={es.combat.successes} aria-label={es.combat.successes}
             onChange={(e) => setSuccesses(e.target.value.replace(/\D/g, ''))} />
-          <button className="primary" data-mark disabled={successes === ''}>{es.combat.apply}</button>
+          <button className="primary" disabled={successes === ''}>{es.combat.apply}</button>
         </span>
       </form>
     )
@@ -583,7 +584,7 @@ function GarouFall({ actor }: { actor: Actor }) {
   const hint = es.combat.wakeHint(rules.garouHealth.wake.traits.join(' + '), difficulty)
   return (
     <div className="garou-fall">
-      <button className="quiet" data-mark title={hint} onClick={() => dispatch({ type: 'garou/wake', target: actor.id })}>
+      <button className="quiet" title={hint} onClick={() => dispatch({ type: 'garou/wake', target: actor.id })}>
         {es.combat.wake}
       </button>
       <span>{hint}</span>

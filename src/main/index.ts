@@ -12,7 +12,7 @@ import { printItem } from '../core/print'
 import type { Action } from '../core/reducer'
 import { appRules, setAppRules } from '../core/rules'
 import { imageOf, summonImages } from '../core/summons'
-import { buildTvView, type TvView } from '../core/tvView'
+import { buildTvView, turnTime, type TvView } from '../core/tvView'
 import type { DmSnapshot } from '../preload/api'
 import { es } from '../ui/strings'
 import { RulesError } from '../../wod_system/src/readRules'
@@ -54,7 +54,7 @@ function token(id: string): string {
   return t
 }
 
-const tvView = (): TvView => (store ? buildTvView(store.state, token) : { mode: 'black' })
+const tvView = (): TvView => (store ? buildTvView(store.state, token, store.clock()) : { mode: 'black' })
 
 function snapshot(): DmSnapshot {
   if (!store) return { open: false, rules: appRules, campaigns: listCampaigns(CAMPAIGNS) }
@@ -66,6 +66,7 @@ function snapshot(): DmSnapshot {
     folder,
     state,
     media: Object.fromEntries([...Object.values(state.campaign.media).filter((m) => m.file), ...summonImages()].map(({ id }) => [id, token(id)])),
+    turnTime: turnTime(state, store.clock()),
     tvView: tvView(),
     tvConnected: tv !== null,
     tvShape: tvShape(),

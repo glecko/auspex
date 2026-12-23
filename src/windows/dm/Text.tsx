@@ -35,13 +35,13 @@ export function Rich({ source, handlers }: { source: string; handlers: TextHandl
           return <em key={i}>{render(node.children)}</em>
         case 'check':
           return (
-            <button key={i} className="check" data-mark onClick={(e) => handlers.onCheck(node.check, e.currentTarget)}>
+            <button key={i} className="check" onClick={(e) => handlers.onCheck(node.check, e.currentTarget)}>
               <CheckLabel label={node.label} />
             </button>
           )
         case 'web':
           return (
-            <a key={i} className="to-web" data-mark role="link" tabIndex={0} title={node.url} onClick={() => void window.auspex.openLink(node.url)}>
+            <a key={i} className="to-web" role="link" tabIndex={0} title={node.url} onClick={() => void window.auspex.openLink(node.url)}>
               {node.label}
             </a>
           )
@@ -58,7 +58,7 @@ function Link({ node, source, handlers }: { node: Inline & { type: 'link' }; sou
   switch (kind) {
     case 'page':
       return (
-        <a className="to-page" data-mark role="link" tabIndex={0} onClick={(e) => handlers.onPage(id, e.currentTarget)}>
+        <a className="to-page" role="link" tabIndex={0} onClick={(e) => handlers.onPage(id, e.currentTarget)}>
           {label}
         </a>
       )
@@ -67,20 +67,20 @@ function Link({ node, source, handlers }: { node: Inline & { type: 'link' }; sou
         const { onChange } = handlers
         const settle = onChange && ((npc: Id) => onChange((body) => settleName(body, source, unsure, label, npc)))
         return (
-          <a className="to-npc unsure" data-mark role="link" tabIndex={0} onClick={() => look({ type: 'who', label, among: unsure.among, settle }, handlers.stacked)}>
+          <a className="to-npc unsure" role="link" tabIndex={0} onClick={() => look({ type: 'who', label, among: unsure.among, settle }, handlers.stacked)}>
             {label}
           </a>
         )
       }
       return (
-        <a className="to-npc" data-mark role="link" tabIndex={0} onClick={() => look({ type: 'npc', id }, handlers.stacked)}>
+        <a className="to-npc" role="link" tabIndex={0} onClick={() => look({ type: 'npc', id }, handlers.stacked)}>
           {label}
         </a>
       )
     case 'image':
       return (
         <span className="media-chip">
-          <a data-mark role="link" tabIndex={0} onClick={() => look({ type: 'image', id }, handlers.stacked)}>
+          <a role="link" tabIndex={0} onClick={() => look({ type: 'image', id }, handlers.stacked)}>
             <img src={thumbUrl(id)} alt="" />
             {label}
           </a>
@@ -92,7 +92,7 @@ function Link({ node, source, handlers }: { node: Inline & { type: 'link' }; sou
     case 'fight': {
       const running = state.live.combat?.fight === id
       return (
-        <button className="chip" data-mark onClick={() => (mode === 'plan' && !running ? openFight(id) : !state.live.combat ? dispatch({ type: 'combat/prepare', fight: id }) : mode === 'session' ? go('combat') : setMode('session'))}>
+        <button className="chip" onClick={() => (mode === 'plan' && !running ? openFight(id) : !state.live.combat ? dispatch({ type: 'combat/prepare', fight: id }) : mode === 'session' ? go('combat') : setMode('session'))}>
           <Icon name="swords" />
           {label}
           {running && <small>{es.reading.ongoing}</small>}
@@ -104,7 +104,7 @@ function Link({ node, source, handlers }: { node: Inline & { type: 'link' }; sou
     case 'power': {
       const entry = sluggedPowerReference(id)
       return entry ? (
-        <a className="to-power" data-mark role="link" tabIndex={0} onClick={() => look({ type: 'power', key: entry.key }, true)}>{label}</a>
+        <a className="to-power" role="link" tabIndex={0} onClick={() => look({ type: 'power', key: entry.key }, true)}>{label}</a>
       ) : <>{label}</>
     }
   }
@@ -116,27 +116,28 @@ export function SongButton({ id, label }: { id: Id; label: string }) {
   const { song, playing } = state.live.music
   const on = song === id && playing
   return (
-    <button className="chip song-chip" data-mark data-live={on} onClick={() => (song === id ? dispatch({ type: 'music/toggle' }) : play(id))}>
+    <button className="chip song-chip" data-live={on} onClick={() => (song === id ? dispatch({ type: 'music/toggle' }) : play(id))}>
       <Icon name={on ? 'pause' : 'play'} />
       {label}
     </button>
   )
 }
 
-/** The only control that ever sends an image to the TV. It looks the same everywhere. */
+/** The only control that ever sends something to the TV. It looks the same everywhere. */
+export function TvButton({ on, withText = false, onClick }: { on: boolean; withText?: boolean; onClick: () => void }) {
+  const label = on ? es.tv.onTv : es.tv.toTv
+  return (
+    <button className="to-tv" data-live={on} data-text={withText} title={label} aria-label={label} onClick={onClick}>
+      <Icon name="tv" />
+      {withText && label}
+    </button>
+  )
+}
+
 export function ToTv({ image, withText = false }: { image: Id; withText?: boolean }) {
   const { state, dispatch } = useApp()
   const on = imageOnTv(state) === image
-  return (
-    <button
-      className="to-tv" data-mark data-live={on} data-text={withText}
-      title={on ? es.tv.onTv : es.tv.toTv} aria-label={on ? es.tv.onTv : es.tv.toTv}
-      onClick={() => dispatch(on ? { type: 'tv/clear' } : { type: 'tv/show', image })}
-    >
-      <Icon name="tv" />
-      {withText && (on ? es.tv.onTv : es.tv.toTv)}
-    </button>
-  )
+  return <TvButton on={on} withText={withText} onClick={() => dispatch(on ? { type: 'tv/clear' } : { type: 'tv/show', image })} />
 }
 
 /** An image on a line of its own. */
@@ -144,7 +145,7 @@ function Picture({ id, label, handlers }: { id: Id; label: string; handlers: Tex
   const { look, thumbUrl } = useApp()
   return (
     <figure className="picture">
-      <a data-mark role="link" tabIndex={0} title={label} onClick={() => look({ type: 'image', id }, handlers.stacked)}>
+      <a role="link" tabIndex={0} title={label} onClick={() => look({ type: 'image', id }, handlers.stacked)}>
         <img src={thumbUrl(id)} alt={label} />
       </a>
       <figcaption>
@@ -164,10 +165,10 @@ export function SceneCard({ id, label, handlers }: { id: string; label: string; 
   const title = state.campaign.media[song]?.title ?? ''
   return (
     <span className="scene-card" data-live={on}>
-      <a className="scene-image" data-mark role="link" tabIndex={0} onClick={() => look({ type: 'image', id: image }, handlers.stacked)}>
+      <a className="scene-image" role="link" tabIndex={0} onClick={() => look({ type: 'image', id: image }, handlers.stacked)}>
         <img src={thumbUrl(image)} alt={label} />
       </a>
-      <button className="scene-go" data-mark onClick={() => play(song, image)}>
+      <button className="scene-go" onClick={() => play(song, image)}>
         <Icon name="tv" />
         <span>
           <b>{label}</b>

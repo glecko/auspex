@@ -24,6 +24,16 @@ export function foldWithMap(input: string): Folded {
   return { text, map }
 }
 
+/** Every place where a text says something, whatever its accents, capitals and line breaks. */
+export function findText(text: string, query: string): [from: number, to: number][] {
+  const wanted = fold(query).replace(/\s+/g, ' ')
+  if (wanted.trim() === '') return []
+  const { text: folded, map } = foldWithMap(text.replace(/\s/g, ' '))
+  const found: [number, number][] = []
+  for (let at = folded.indexOf(wanted); at >= 0; at = folded.indexOf(wanted, at + wanted.length)) found.push([map[at]!, map[at + wanted.length]!])
+  return found
+}
+
 export const isWordChar = (c: string | undefined): boolean => c !== undefined && /[\p{L}\p{N}]/u.test(c)
 
 /**

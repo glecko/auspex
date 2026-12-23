@@ -6,7 +6,7 @@ import { es } from '../../ui/strings'
 import { BookText } from '../shared/BookText'
 import { useApp } from './app'
 import { Icon } from './Icon'
-import { Blocks, type TextHandlers } from './Text'
+import { Blocks, TvButton, type TextHandlers } from './Text'
 
 export function referenceLabel({ kind, group, power }: PowerReference) {
   const label = kind === 'ritual' ? `${es.powerReference.ritual} · ${group}`
@@ -21,7 +21,7 @@ export function PowerName({ power, icon = false }: { power: Power; icon?: boolea
   const label = es.powerReference.read(power.name)
   return (
     <button
-      type="button" className={icon ? 'tool power-reference-tool' : 'power-name power-reference-link'} data-mark
+      type="button" className={icon ? 'tool power-reference-tool' : 'power-name power-reference-link'}
       title={label} aria-label={icon ? label : undefined} onClick={() => look({ type: 'power', key }, true)}
     >
       {icon ? <Icon name="book" /> : power.name}
@@ -51,12 +51,7 @@ export function PowerReferenceCard({ reference }: { reference: string }) {
       <div className="heading-line">
         <h1 ref={heading} tabIndex={-1}>{name}</h1>
         {(bookText || customRules) && (
-          <button
-            className="to-tv" data-mark data-live={on} data-text
-            onClick={() => dispatch(on ? { type: 'tv/clear' } : { type: 'tv/rule', key: reference })}
-          >
-            <Icon name="tv" />{on ? es.tv.onTv : es.tv.toTv}
-          </button>
+          <TvButton on={on} withText onClick={() => dispatch(on ? { type: 'tv/clear' } : { type: 'tv/rule', key: reference })} />
         )}
       </div>
       <p className="hint">{es.powerAction.hints[actionOf(entry.power)]}</p>

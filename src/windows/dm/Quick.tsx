@@ -33,7 +33,7 @@ export function QuickBar() {
           </li>
         ))}
       </ul>
-      <button className="quiet quick-fill" data-mark disabled={full} title={es.quick.fillBloodHint} onClick={() => dispatch({ type: 'party/fillBlood' })}>
+      <button className="quiet quick-fill" disabled={full} title={es.quick.fillBloodHint} onClick={() => dispatch({ type: 'party/fillBlood' })}>
         <Icon name="drop" />
         {full ? es.quick.filled : es.quick.fillBlood}
       </button>

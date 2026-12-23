@@ -4,6 +4,7 @@ import { replaceBlock, splitBlocks } from '../../core/markdown'
 import type { Id, Page } from '../../core/model'
 import { es } from '../../ui/strings'
 import { notesKey, useApp } from './app'
+import { FindBar, useFind } from './Find'
 import { Icon } from './Icon'
 import { Odds } from './Odds'
 import { BlockView, type TextHandlers } from './Text'
@@ -14,14 +15,16 @@ export function Reader() {
   const page = state.campaign.pages[visit.page]
   /** Coming back from writing, the text stays where it was. */
   const written = useRef(false)
+  const { finding, close } = useFind()
   if (!page) return <p className="leaf hint nothing">{es.reading.empty}</p>
   const notes = mode === 'plan' && wantsNotes && page.kind === 'session'
   const writing = mode === 'plan' && editing === (notes ? notesKey(page.id) : page.id)
   const key = `${notes ? 'notes' : 'page'}-${page.id}`
   return (
     <div className="leaf" ref={leaf}>
+      {finding && <FindBar leaf={leaf} onClose={close} />}
       {writing
-        ? <Writer key={key} page={page} notes={notes} onOpen={() => (written.current = true)} />
+        ? <Writer key={key} page={page} notes={notes} finding={finding} onOpen={() => (written.current = true)} />
         : <PageView key={key} page={page} notes={notes} written={written} />}
     </div>
   )
@@ -91,13 +94,13 @@ function PageView({ page, notes, written }: { page: Page; notes: boolean; writte
           <div className="heading-line">
             <h1>{page.title}</h1>
             {mode === 'plan' && page.kind === 'printable' && (
-              <button className="quiet" data-mark onClick={() => look({ type: 'print', id: page.id })}>
+              <button className="quiet" onClick={() => look({ type: 'print', id: page.id })}>
                 <Icon name="print" />
                 {es.print.open}
               </button>
             )}
             {mode === 'plan' && (
-              <button className="quiet" data-mark data-edit title="E" onClick={editAll}>
+              <button className="quiet" data-edit title="E" onClick={editAll}>
                 <Icon name="pen" />
                 {es.reading.edit}
               </button>
@@ -105,12 +108,12 @@ function PageView({ page, notes, written }: { page: Page; notes: boolean; writte
           </div>
           {mode === 'plan' && page.kind === 'session' && (
             <div className="segmented notes-switch" role="group" title="Ctrl N">
-              <button data-mark aria-pressed={!notes} onClick={() => readNotes(false)}>{es.notes.script}</button>
-              <button data-mark aria-pressed={notes} onClick={() => readNotes(true)}>{es.notes.title}</button>
+              <button aria-pressed={!notes} onClick={() => readNotes(false)}>{es.notes.script}</button>
+              <button aria-pressed={notes} onClick={() => readNotes(true)}>{es.notes.title}</button>
             </div>
           )}
           {!notes && page.kind === 'session' && page.id !== state.campaign.currentSession && (
-            <button className="quiet play-session" data-mark onClick={play}>
+            <button className="quiet play-session" onClick={play}>
               <Icon name="play" />
               {es.reading.play}
             </button>
@@ -122,7 +125,7 @@ function PageView({ page, notes, written }: { page: Page; notes: boolean; writte
             <BlockEditor key={`edit-${i}`} source={block.source} onDone={(source) => save(i, source)} />
           ) : (
             <section key={i} className="block">
-              {mode === 'session' && <button className="edit" data-edit title={es.reading.edit} aria-label={es.reading.edit} tabIndex={-1} onClick={() => setEditing({ index: i, body })}>
+              {mode === 'session' && <button className="edit" title={es.reading.edit} aria-label={es.reading.edit} tabIndex={-1} onClick={() => setEditing({ index: i, body })}>
                 <Icon name="pen" />
               </button>}
               <BlockView block={block} handlers={handlers} />
@@ -134,7 +137,7 @@ function PageView({ page, notes, written }: { page: Page; notes: boolean; writte
           (editing ? (
             <BlockEditor source="" onDone={(source) => save(0, source)} />
           ) : (
-            <button className="quiet" data-mark data-edit onClick={() => (mode === 'plan' ? editAll() : setEditing({ index: 0, body }))}>
+            <button className="quiet" data-edit onClick={() => (mode === 'plan' ? editAll() : setEditing({ index: 0, body }))}>
               <Icon name="pen" />
               {es.reading.write}
             </button>

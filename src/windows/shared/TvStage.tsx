@@ -2,7 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { TvPlayer, TvRow, TvView } from '../../core/tvView'
 import { es, signed } from '../../ui/strings'
 import { BookText } from './BookText'
+import { StatisticsTable } from './StatisticsTable'
 import { Track } from './Track'
+import { TurnTimer } from './TurnTimer'
 import './tv.css'
 
 const url = (token: string) => `auspex://media/${token}`
@@ -33,11 +35,22 @@ export function TvStage({ view, shape, sound = false, onRulePages }: { view: TvV
       <div className="tv-stage" style={{ width, height, transform: `translate(-50%, -50%) scale(${scale})` }}>
         <Picture token={view.mode === 'image' ? view.image : null} sound={sound} />
         <div className="tv-layer" data-on={view.mode === 'combat'}>
-          {view.mode === 'combat' && <Combat rows={view.rows} round={view.round} image={view.image} height={height} sound={sound} />}
+          {view.mode === 'combat' && <Combat rows={view.rows} round={view.round} image={view.image} height={height} sound={sound} turnTime={view.turnTime} />}
         </div>
         {view.mode === 'image' && view.party.length > 0 && <Party party={view.party} />}
+        {view.mode === 'statistics' && <Statistics view={view} height={height} />}
         {view.mode === 'rule' && <RuleStage view={view} onPages={onRulePages} />}
       </div>
+    </div>
+  )
+}
+
+/** The players' figures, in letters as large as fit. */
+function Statistics({ view: { perTurn, all, rows }, height }: { view: Extract<TvView, { mode: 'statistics' }>; height: number }) {
+  return (
+    <div className="tv-statistics" style={{ ['--letters' as string]: `${Math.min(48, (height - 260) / (rows.length * 2.1))}px` }}>
+      <div className="tv-rule-title">{es.screens.statistics} <small>{es.statistics.onTv(perTurn, all)}</small></div>
+      <StatisticsTable perTurn={perTurn} rows={rows.map((row) => ({ ...row, key: row.name, face: <Face token={row.portrait} /> }))} />
     </div>
   )
 }
@@ -134,7 +147,7 @@ function Picture({ token, sound }: { token: string | null; sound: boolean }) {
   ))
 }
 
-function Combat({ rows, round, image, height, sound }: { rows: TvRow[]; round: number; image: string | null; height: number; sound: boolean }) {
+function Combat({ rows, round, image, height, sound, turnTime }: { rows: TvRow[]; round: number; image: string | null; height: number; sound: boolean; turnTime?: number }) {
   const current = rows.find((r) => r.current)
   const portrait = current && current.kind !== 'unknown' ? current.portrait : null
   const players = rows.filter((r) => r.kind === 'player')
@@ -180,6 +193,7 @@ function Combat({ rows, round, image, height, sound }: { rows: TvRow[]; round: n
             {rowName(current)}
           </div>
         )}
+        {current && turnTime !== undefined && <TurnTimer key={`${current.key}-${round}`} className="tv-turn-time" time={turnTime} />}
       </div>
     </div>
   )

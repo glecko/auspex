@@ -2,15 +2,22 @@ import { trackOf } from '../../wod_system/src/creatures'
 import type { Wound } from '../../wod_system/src/health'
 import type { CreatureKind } from '../../wod_system/src/model'
 import { powerReference } from '../../wod_system/src/rules'
-import { activeConditions, getActor, type Actor } from './creatures'
+import { activeConditions, actingIn, getActor, type Actor } from './creatures'
 import type { AppState, Id } from './model'
+import { statisticsOf, type Figures } from './statistics'
 
 /** Everything the TV window ever receives. Anything missing here cannot leak. */
 export type TvView =
   | { mode: 'black' }
   | { mode: 'rule'; title: string; text: string; page: number; custom?: string }
   | { mode: 'image'; image: string | null; party: TvPlayer[] }
-  | { mode: 'combat'; image: string | null; round: number; rows: TvRow[] }
+  | { mode: 'combat'; image: string | null; round: number; rows: TvRow[]; turnTime?: number }
+  | { mode: 'statistics'; perTurn: boolean; all: boolean; rows: TvStatistic[] }
+
+export interface TvStatistic extends Figures {
+  name: string
+  portrait: string | null
+}
 
 export interface TvPlayer {
   name: string
@@ -43,7 +50,7 @@ export type Opaque = (id: Id) => string
 /** The image the TV is showing right now: during a fight, only one sent during that fight. */
 export function imageOnTv(state: AppState): Id | null {
   const { live } = state
-  if (live.tv.blank || ruleOnTv(state)) return null
+  if (live.tv.blank || live.tv.statistics || ruleOnTv(state)) return null
   return live.combat?.phase === 'running' ? live.combat.image : live.tv.image
 }
 
@@ -58,12 +65,23 @@ function ruleOnTv({ live }: AppState): Extract<TvView, { mode: 'rule' }> | undef
   }
 }
 
-export function buildTvView(state: AppState, opaque: Opaque): TvView {
+/** Milliseconds since the current turn began. */
+export const turnTime = ({ live }: AppState, clock: number): number | undefined =>
+  live.combat?.phase === 'running' ? Math.max(0, clock - live.combat.began * 1000) : undefined
+
+export function buildTvView(state: AppState, opaque: Opaque, clock: number): TvView {
   const { live } = state
   if (live.tv.blank) return { mode: 'black' }
   const rule = ruleOnTv(state)
   if (rule) return rule
   const image = (id: Id | null | undefined) => (id ? opaque(id) : null)
+  if (live.tv.statistics) {
+    const { fight, perTurn } = live.tv.statistics
+    // Those of the enemies, and even who they were, are only for the DM.
+    const rows = statisticsOf(state, live.tv.statistics).filter((s) => s.player)
+      .map(({ name, portrait, time, blood, dealt, taken, kills, letargo }) => ({ name, portrait: image(portrait), time, blood, dealt, taken, kills, letargo }))
+    return { mode: 'statistics', perTurn, all: fight === 'all', rows }
+  }
 
   if (live.combat?.phase === 'running') {
     const { order, combatants, current } = live.combat
@@ -86,7 +104,8 @@ export function buildTvView(state: AppState, opaque: Opaque): TvView {
       const name = c.visibility !== 4 ? { name: alone ? state.campaign.npcs[c.ref]!.name : c.name } : race === 'otro' ? {} : { race }
       return [{ ...base, kind: 'enemy', ...name, portrait: image(actor.portrait), ...word, ...conditions }]
     })
-    return { mode: 'combat', image: image(live.combat.image), round: live.combat.round, rows }
+    const timed = actingIn(live.combat)?.player ? { turnTime: turnTime(state, clock) } : {}
+    return { mode: 'combat', image: image(live.combat.image), round: live.combat.round, rows, ...timed }
   }
 
   const party = live.settings.tvAlways

@@ -1,6 +1,6 @@
 import { same } from './files/yaml'
 import type { AppState } from './model'
-import { isUndoable, reduce, type Action, type RollD10 } from './reducer'
+import { isUndoable, reduce, type Action, type Clock, type RollD10 } from './reducer'
 
 const LIMIT = 100
 
@@ -94,10 +94,11 @@ export class History {
   constructor(
     public state: AppState,
     private readonly d10: RollD10,
+    private readonly clock: Clock,
   ) {}
 
   dispatch(action: Action): void {
-    const next = reduce(this.state, action, this.d10)
+    const next = reduce(this.state, action, this.d10, this.clock)
     if (next === this.state) return
     if (isUndoable(action)) this.#record(next, typingKey(action))
     this.state = next

@@ -35,8 +35,17 @@ function columnsWarning({ kind, columns, expected, capped, cap, base }: Extract<
     + ` y ${list(short.map((c) => `${c.title} necesitaría ${c.budget}`))}.`
 }
 
+/** 4:05, or 1:04:05. */
+const duration = (seconds: number) => {
+  const total = Math.floor(seconds)
+  const [h, m, s] = [Math.floor(total / 3600), Math.floor(total / 60) % 60, String(total % 60).padStart(2, '0')]
+  return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`
+}
+const AMOUNT = new Intl.NumberFormat('es', { maximumFractionDigits: 1 })
+
 export const es = {
   app: 'Auspex',
+  duration,
 
   back: 'Atrás',
   forward: 'Adelante',
@@ -298,7 +307,29 @@ export const es = {
   modes: { session: 'Sesión', plan: 'Planificar' },
   screens: {
     scene: 'Escena', players: 'Jugadores', combat: 'Combate', texts: 'Textos', npcs: 'NPCs', media: 'Imagen y música',
-    calendar: 'Calendario', fights: 'Combates',
+    calendar: 'Calendario', fights: 'Combates', statistics: 'Estadísticas',
+  },
+
+  statistics: {
+    none: 'Todavía no ha habido ningún combate.',
+    which: 'De qué combate',
+    fight: (n: number, title: string) => `${n}. ${title}`,
+    all: 'Toda la campaña',
+    total: 'Totales', perTurn: 'Por turno',
+    amount: (n: number) => AMOUNT.format(n),
+    columns: { time: 'Tiempo de turno', blood: 'Sangre gastada', dealt: 'Daño hecho', taken: 'Daño recibido', kills: 'Kills', letargo: 'Veces en\u00a0letargo' },
+    unknown: 'Sin registrar',
+    onTv: (perTurn: boolean, all: boolean) => [perTurn ? 'Por turno' : 'Totales', all && 'toda la campaña'].filter(Boolean).join(', '),
+    reset: 'Resetear estadísticas',
+    resetHint: 'Borrar las estadísticas de toda la campaña',
+    wasReset: 'Estadísticas reseteadas',
+  },
+
+  find: {
+    placeholder: 'Buscar en el texto',
+    count: (at: number, of: number) => (of === 0 ? 'Nada' : `${at} de ${of}`),
+    previous: 'Anterior',
+    next: 'Siguiente',
   },
 
   tv: {
@@ -518,6 +549,7 @@ export const es = {
     wake: 'Despierta',
     wakeHint: (pool: string, difficulty: number) => `Si supera ${pool} a D${difficulty}`,
     round: (n: number) => `Ronda ${n}`,
+    turnTime: 'Tiempo de este turno',
     initiative: 'Iniciativa',
     diceHint: 'Escribe el dado de quien quieras. Si lo dejas vacío, lo tira la app.',
     startingForm: (name: string) => `Forma en la que empieza ${name}`,
@@ -623,23 +655,27 @@ export const es = {
     title: 'Teclado',
     list: [
       ['Ctrl K', 'Buscar, tirar o herir'],
-      ['Alt', 'Mantener: letras para tocar cualquier enlace o botón'],
-      ['E', 'Editar: un párrafo durante la sesión, todo el texto o el NPC al planificar'],
+      ['Ctrl F', 'Buscar en el texto de la sesión o el módulo abierto'],
+      ['E', 'Al planificar, editar el texto o el NPC'],
       ['Esc', 'Cerrar lo último abierto'],
       ['Alt ← →', 'Atrás y adelante'],
-      ['Ctrl 1 … 6', 'Pantallas del menú, en orden'],
+      ['1 … 6', 'Pantallas del menú, en orden (con Ctrl, también mientras se escribe)'],
+      ['Tab', 'Siguiente pantalla del menú (con Mayús, la anterior)'],
+      ['↑ ↓', 'En el índice de textos, abrir el anterior o el siguiente'],
       ['Ctrl M', 'Sesión o planificar'],
       ['Ctrl N', 'Notas de la sesión: escribir en ellas desde la escena, o leerlas al planificar'],
       ['Ctrl D', 'Calendario'],
-      ['T', 'A la tele, la imagen o retrato abierto'],
+      ['T', 'A la tele, la imagen, el retrato o las estadísticas abiertas'],
       ['Ctrl 0', 'Tele a negro'],
       ['Ctrl P', 'Pausar la música'],
       ['Ctrl Z', 'Deshacer'],
       ['Espacio', 'Siguiente turno'],
-      ['↑ ↓', 'Elegir combatiente'],
+      ['S', 'Quien actúa gasta 1 de sangre (con Mayús, la recupera)'],
+      ['R', 'Quien actúa gasta 1 de resolución (con Mayús, la recupera)'],
+      ['↑ ↓', 'En combate, elegir combatiente'],
       ['C L A', 'Herir al elegido (con Mayús, curar)'],
-      ['1 2 3 4', 'Ausente, desconocido, presente o sin nombre'],
-      ['S', 'Mostrar u ocultar su salud en la tele'],
+      ['Mayús 1 … 4', 'Ausente, desconocido, presente o sin nombre'],
+      ['V', 'Mostrar u ocultar su salud en la tele'],
       ['N', 'Nuevo estado para el elegido, o para quien actúa'],
       ['← →', 'En una ficha, bajar o subir el rasgo'],
     ],

@@ -38,7 +38,7 @@ export function CalendarCorner() {
   const toDay = (day: number) => dispatch({ type: 'calendar/goTo', day })
   return (
     <div className="calendar" ref={box}>
-      <button className="today" data-mark aria-expanded={open !== 'no'} onClick={() => setOpen(open === 'no' ? 'day' : 'no')} title={festivity}>
+      <button className="today" aria-expanded={open !== 'no'} onClick={() => setOpen(open === 'no' ? 'day' : 'no')} title={festivity}>
         <Moon phase={moonOn(calendar, today)} />
         {es.calendar.short(fromDayNumber(today))}
         {festivity && <i className="feast" />}
@@ -112,11 +112,11 @@ export function DayPlan() {
           } else setStart(date)
         }}>
           <label><small>{es.calendar.startDay}</small>
-            <input ref={field} key={startDay} data-mark defaultValue={dateText(startDay)} placeholder={es.calendar.dateFormat} onInput={(e) => e.currentTarget.setCustomValidity('')} />
+            <input ref={field} key={startDay} defaultValue={dateText(startDay)} placeholder={es.calendar.dateFormat} onInput={(e) => e.currentTarget.setCustomValidity('')} />
           </label>
-          <button className="quiet" data-mark type="submit" aria-label={es.calendar.saveStartDay}>{es.reading.save}</button>
+          <button className="quiet" type="submit" aria-label={es.calendar.saveStartDay}>{es.reading.save}</button>
         </form>
-        {day !== startDay && <button className="quiet" data-mark onClick={() => setStart(day)}>
+        {day !== startDay && <button className="quiet" onClick={() => setStart(day)}>
           <Icon name="calendar" />{es.calendar.setStartDay}
         </button>}
       </div>
@@ -159,7 +159,7 @@ function Festivity({ day }: { day: number }) {
       <label>
         <small>{es.calendar.festivity}</small>
         <input
-          data-mark {...draft.field}
+          {...draft.field}
           onChange={(e) => {
             draft.set(e.target.value)
             dispatch({ type: 'calendar/festivity', day, text: e.target.value, yearly })
@@ -187,7 +187,7 @@ function Sentence({ day, autoFocus = false }: { day: number; autoFocus?: boolean
     <label>
       <small>{es.calendar.sentence}</small>
       <textarea
-        data-mark autoFocus={autoFocus} rows={2} {...draft.field}
+        autoFocus={autoFocus} rows={2} {...draft.field}
         onChange={(e) => {
           const text = e.target.value.replaceAll('\n', ' ')
           draft.set(text)

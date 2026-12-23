@@ -1,0 +1,120 @@
+/* In em, because the same table is shown on the TV and to the DM. */
+
+.statistics-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.statistics-table :is(th, td) {
+  padding: 0.22em 0 0.22em 0.7em;
+  font-weight: 400;
+}
+
+.statistics-table thead th {
+  padding-bottom: 0.5em;
+  color: var(--dim);
+  font-size: 0.72em;
+  line-height: 1.1;
+  text-align: right;
+  text-wrap: balance;
+  vertical-align: bottom;
+}
+
+.statistics-table thead th[scope] {
+  min-width: 4em;
+}
+
+.statistics-table tbody tr {
+  border-top: 1px solid #ffffff12;
+}
+
+.statistics-table tbody th {
+  width: 40%;
+  color: var(--bright);
+  font-family: var(--title);
+  font-size: 1.15em;
+  font-weight: 500;
+  line-height: 1.05;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.statistics-table td {
+  color: var(--ink);
+  font-size: 1.15em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.statistics-table .statistics-face {
+  width: 1px;
+  padding-left: 0;
+}
+
+.statistics-table [data-none='true'] {
+  color: var(--dim);
+  opacity: 0.55;
+}
+
+.statistics-table [data-most='true'] {
+  color: var(--star);
+  font-weight: 700;
+}
+
+.statistics-table [data-enemies='true'] {
+  font-size: 0.88em;
+}
+
+.statistics-table [data-enemies='true'] th {
+  color: var(--ink);
+}
+
+/* Room between the players and the rest. */
+.statistics-table [data-enemies='true']::before {
+  display: block;
+  height: 3em;
+  content: '';
+}
+
+.statistics-table td:has(.statistics-types) {
+  position: relative;
+  cursor: help;
+}
+
+/* Beside the number, so that it fits on the first row and on the last. */
+.statistics-types {
+  position: absolute;
+  z-index: 10;
+  top: 50%;
+  right: calc(100% - 1em);
+  display: none;
+  gap: 0.1em;
+  transform: translateY(-50%);
+  margin: 0;
+  padding: 0.5em 0.8em 0.6em;
+  border-radius: 6px;
+  background: var(--raised-2);
+  box-shadow: 0 0.5em 2em #000b;
+  color: var(--bright);
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+td:hover > .statistics-types {
+  display: grid;
+}
+
+.statistics-types > div {
+  display: flex;
+  gap: 1.6em;
+  justify-content: space-between;
+}
+
+.statistics-types dt {
+  color: var(--ink);
+}
+
+.statistics-types dd {
+  margin: 0;
+}
