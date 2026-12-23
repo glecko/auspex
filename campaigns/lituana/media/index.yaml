@@ -70,6 +70,22 @@ img-lhiannan:
   file: images/lhiannan.png
   title: Lhiannan
   tags: [Arboleda Lhiannan]
+img-matriarca-lhiannan:
+  file: images/matriarca-lhiannan.png
+  title: Matriarca Lhiannan
+  tags: [retrato, Arboleda Lhiannan]
+img-lhiannan-del-hacha:
+  file: images/lhiannan-del-hacha.png
+  title: Lhiannan del hacha
+  tags: [retrato, Arboleda Lhiannan]
+img-lhiannan-morena:
+  file: images/lhiannan-morena.png
+  title: Lhiannan morena
+  tags: [retrato, Arboleda Lhiannan]
+img-lhiannan-rubia:
+  file: images/lhiannan-rubia.png
+  title: Lhiannan rubia
+  tags: [retrato, Arboleda Lhiannan]
 img-linaje-lobo-de-hierro:
   file: images/linaje-lobo-de-hierro.png
   title: Linaje del Lobo de Hierro
@@ -304,3 +320,43 @@ img-vela:
   file: images/vela.jpg
   title: velatorio alrgirdas
   tags: [Velatorio de Algirdas]
+img-vilnius-funeral-algirdas:
+  file: images/vilnius-funeral-algirdas.jpg
+  title: vilnius_funeral_algirdas
+  tags: [sesión 2]
+song-bsbypfmnxli:
+  url: https://www.youtube.com/watch?v=bSbYpFMNxLI
+  title: Ambience - Evening Town
+  tags: [sesión 2]
+song-ht7fxdrqr0i:
+  url: https://www.youtube.com/watch?v=hT7fxdRQr0I
+  title: Šimtų Kartų  - Lithuanian War Song
+  tags: [Batalla de Grünwald]
+img-gargola-acechando-en-la-cripta:
+  file: images/gargola-acechando-en-la-cripta.png
+  title: Tzimisce gargoyle
+  tags: []
+img-kernius-2:
+  file: images/kernius.png
+  title: Kernius
+  tags: [retrato]
+img-kernius-zulo:
+  file: images/kernius-zulo.png
+  title: Kernius, Zulo
+  tags: [retrato]
+img-lhiannan-rubia-2:
+  file: images/lhiannan-rubia.jpg
+  title: Lhiannan rubia
+  tags: [retrato]
+img-lhiannan-2:
+  file: images/lhiannan.jpg
+  title: Lhiannan
+  tags: [retrato]
+img-matriarca-lhiannan-2:
+  file: images/matriarca-lhiannan.jpg
+  title: Matriarca Lhiannan
+  tags: [retrato]
+img-lhiannan-2-2:
+  file: images/lhiannan-2.jpg
+  title: Lhiannan
+  tags: [retrato]

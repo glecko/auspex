@@ -2951,13 +2951,15 @@ Ogham:
       Cuando se ha diseminado la Sangre de todos los sacrificios, el jugador hace la tirada de activación (Destreza). Si supera la tirada, las plantas permanecen durmientes de forma indefinida hasta que las activa un mortal o Cainita que entre en la zona afectada (los animales y los Lhiannan no despiertan a las plantas). Cuando se activan, quienes están en la zona, a excepción de cualquier Lhiannan, sufren una penalización de –2 a todas las reservas de dados por la distracción y la interferencia física, y reducen a la mitad su velocidad de movimiento. Además, las víctimas deben hacer una tirada de Destreza + Atletismo cada turno para evitar tres dados de daño contundente según las plantas cobran vida haciéndolos tropezar, agarrándolos y asaltándolos en su despertar.
     level: 1
     traits: [Destreza, Ocultismo]
-    difficulty: 5
-    effect: Consagra el territorio con un sacrificio y un árbol vivo
+    difficulty: 3
+    effect: |-
+      Se prepara antes del combate, se activa al pisar las plantas. 6m de diametro.
+      Mientras esté en la zona: -2 dados a todas las tiradas y mitad de movimiento
+      Cada turno, supera Destreza + Atletismo D7 o recibe 3C de daño.
   - name: Glasto de Teutates
     traits: [Resistencia, Ocultismo]
-    difficulty: 6
-    cost: { blood: 1 }
-    action: ritual
+    difficulty: 4
+    action: main
     bookText: |-
       **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
       • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
@@ -2973,7 +2975,10 @@ Ogham:
       - La primera vez que el Lhiannan sufra daño en una escena, rebaja de categoría un número de niveles de daño igual a sus éxitos al activar Glasto de Teutates. Por ejemplo, con dos éxitos, si tras absorber el Lhiannan sufre tres niveles de daño letal, se convertirían en un nivel de daño letal y dos contundentes. Si sufriera siete niveles de daño agravado, se convertirían en cinco de daño agravado y dos de daño letal. En lugar de bajar de categoría, el daño contundente simplemente se ignora.
       - Resta los éxitos de la dificultad de las tiradas de Rötschreck.
     level: 2
-    effect: Prepara la protección de un guerrero mortal
+    effect: |-
+      Con el ritual ya preparado. Durante el resto del combate: Ignora penalización por heridas, 
+      1 éxito = +1 dado a todas las tiradas de daño y -1D de Rötschreck
+      1 éxito = permite bajar 1 herida categoría: A → L / L → C / C → Nada
   - name: Mhallacht de la Cyoeraeth
     cost: { blood: 1 }
     action: ritual
@@ -2992,11 +2997,18 @@ Ogham:
       Además de los efectos estándar, si la mhallacht se lleva a cabo en las fechas correspondientes a Yule (20 a 23 de diciembre), Imbolc (2 de febrero), Ostara (19 a 22 de marzo), Beltaine (1 de mayo), Pleno Verano (19 a 23 de junio), Lughnasadh (1 de agosto), Mabon (21 a 24 de septiembre) o Samhain (1 de noviembre), el Lhiannan puede conmemorar a Cernunnos clavando y atando la cornamenta de un venado a la cabeza del compañero. Cuando el Poder surte efecto, el objetivo debe superar una tirada de Coraje a dificultad 8. Si es un mortal y falla la tirada, se ve sobrecogido por el miedo y huye en dirección opuesta al compañero hasta que se derrumba de cansancio. Si el objetivo es un Cainita y falla la tirada, la dificultad de todas las tiradas para evitar el Frenesí aumenta en 2.
     level: 3
     traits: [Carisma, Ocultismo]
-    difficulty: 7
-    effect: Maldice a un enemigo mediante un vínculo personal y un dolmen
+    difficulty: 5
+    effect: |-
+      Maldicion. Dura 24 horas
+      No puede hablar. +1D de las tiradas físicas, y 1 dado más de penalización por heridas
+      Cada turno que quiera gastar Sangre o usar Disciplinas debe pagar 1 resolución.
+    customRules: |-
+      La dificultad de las tiradas físicas aumenta en 1, en lugar de en 2.
+
+      El objetivo puede gastar Sangre si paga además 1 resolución, igual que para usar Disciplinas.
   - name: Glasto de Taranis
-    cost: { blood: 5 }
-    action: ritual
+    cost: { blood: 1 }
+    action: main
     bookText: |-
       **Reglas generales Ogham**: Para lanzar su magia, un Lhiannan debe ofrecer un sacrificio mortal y después tirar Atributo + Ocultismo contra una dificultad igual al nivel del Poder + 4. El Lhiannan obtiene ciertos beneficios dependiendo de las circunstancias que rodeen sus sacrificios:
       • Si el sacrificio se comete a 6 metros (20 pies) o menos de un roble, el Lhiannan puede acuchillar el diafragma de la víctima y leer el futuro en los patrones de la sangre según fluye de la herida, lo que le concede el Mérito Dotes de Oráculo (ver pág. 426) durante el resto de la noche. 
@@ -3008,8 +3020,8 @@ Ogham:
       **Sistema:** Lleva tres noches preparar este Poder y requiere una víctima mortal. Durante las tres noches de preparación, el Lhiannan debe construir un hombre de mimbre de 8 metros (25 pies) de alto. Una vez construido, el jugador gasta cinco puntos de Sangre a lo largo de cinco turnos mientras el Lhiannan corta su muñeca y salpica de Sangre la efigie. El Lhiannan encierra a su sacrificio mortal dentro de la efigie y entonces le prende fuego. El hombre de mimbre arde hasta convertirse en cenizas, lo que lleva unas tres horas. Si el Lhiannan tiene un recipiente de alguna clase, puede guardar las cenizas recogidas para usarlas más adelante. Después, mezcla algo de cenizas con glasto y gasta un turno pintando el símbolo de Taranis (una rueda de ocho radios) en su pecho desnudo. Una vez trazado el símbolo, el jugador hace la tirada de activación (Resistencia). Si la supera, el símbolo abrasa su piel con el ruido de un trueno, causándole un nivel no absorbible de daño agravado y dejándole una suave y carbonizada cicatriz grisácea. Mientras el Poder esté activo, el Lhiannan es inmune al Rötschreck y todo el daño debido al fuego y la luz solar se considera letal y puede absorberse de forma normal. Sólo puede invocarse Glasto de Taranis una vez a partir de las cenizas de un solo hombre de mimbre.
     level: 4
     traits: [Resistencia, Ocultismo]
-    difficulty: 8
-    effect: Requiere tres noches y una efigie de mimbre
+    difficulty: 6
+    effect: "Con las cenizas ya preparadas. Se auto-inflige 1A no absorbible. Durante la escena: inmune al Rötschreck, y el fuego y el sol hacen daño letal, absorbible con Resistencia"
   - name: Sed de Donn
     cost: { blood: 1 }
     action: ritual
@@ -3024,7 +3036,7 @@ Ogham:
       **Sistema:** Lleva una escena preparar este Poder y requiere un mínimo de un sacrificio mortal. El Lhiannan sujeta al sacrificio en un dolmen que haya erigido (o encontrado), y corta su muñeca y da un punto de Sangre a la víctima (o víctimas) antes de hundir un instrumento afilado en su diafragma. El jugador hace entonces la tirada de activación (Fuerza), la dificultad disminuye en 1 por cada víctima sacrificada por encima de la primera (hasta un mínimo de 4). Si supera la tirada, el Lhiannan sufre del Defecto Toque de Escarcha (ver pág. 426), pero gana la habilidad de consumir la energía espiritual de la misma tierra durante el resto de la noche. Cada “trago” lleva un turno y le permite recuperar un punto temporal de Fuerza de Voluntad y un punto de Sangre al tiempo que agota las energías de la zona, convirtiendo una extensión de tierra de 3 metros (10 pies) de radio en un erial incapaz de sostener vida alguna durante todo un año. Si Sed de Donn se realiza en un área de especial poder y significado (como la Danza del Gigante [N.d.T.: Stonehenge]), el Lhiannan gana de forma permanente un Espíritu Mentor (ver pág. 426), si no lo tiene ya.
     level: 5
     traits: [Fuerza, Ocultismo]
-    difficulty: 9
+    difficulty: 7
     effect: Prepara un sacrificio en un dolmen para alimentar al oficiante
 
 Potencia:

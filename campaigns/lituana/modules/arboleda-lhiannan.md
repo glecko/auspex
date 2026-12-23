@@ -31,8 +31,8 @@ Los PJs llegan a un claro y se encuentran al NPC atado a un dolmen, con la piel 
 El poder se activa cuando el PJ lee su nombre en la piel del NPC. El corazón del NPC estalla de miedo, y el PJ recibe los siguientes efectos:
 
 1. Se vuelve incapaz de pronunciar ninguna palabra. Puede gruñir o gemir.
-2. Enferma y se vuelve débil. +1D a todas las tiradas físicas.
-3. No puede gastar sangre (ni para Disciplinas).
+2. Enferma y se vuelve débil. +1D a todas las tiradas físicas y 1 dado más de penalización por heridas
+3. Cada turno que quiera gastar Sangre o usar Disciplinas debe pagar 1 resolución.
 
 Dura 24h.
 
@@ -138,26 +138,16 @@ La tribu entera les espera en el centro de la arboleda. Cada uno se ha preparado
 1. Matriarca (7ª generación) / Glasto de Teutates
    1. Focus Presencia: Usa “Majestad” y “Amor” sobre un PJ.
    2. Focus distancia: Dispara a los PJs con un arco.
-   3. +3 a tiradas de damage.
-   4. 3 dados de absorción gratis a gastar durante el combate.
-   5. Ignora penalización por heridas y Rotschreck.
-2. 1x Lhiannan de 8ª generación / Glasto de Teutates
+   3. Activa Glasto con su acción principal.
+2. 1x [Lhiannan](npc:lhiannan-del-hacha) de 8ª generación / Glasto de Teutates
    1. Focus melee: Lucha con un hacha de 2 manos.
-   2. +2 a tiradas de damage.
-   3. 2 dados de absorción gratis a gastar durante el combate.
-   4. Ignora penalización por heridas y Rotschreck.
-3. 2x Lhiannan de 9ª generación / Consagración de Esus
+   2. Activa Glasto con su acción principal
+3. 2x [Lhiannan](npc:lhiannan-rubia) de 9ª generación / Consagración de Esus
    1. Focus Animalismo: Invocan osos para luchar a su lado.
 
 #### Consagración de Esus
 
-Han repartido varias trampas de plantas enredaderas durmientes que se activan cuando se pisan. Si un PJ las pisa:
-
-1. Debe hacer una tirada de Destreza + Atletismo D9 para evitar que le atrapen.
-2. Si le atrapan, puede hacer una tirada de Destreza + Prestidigitación D8 cada turno para liberarse (gasta una acción principal).
-3. Alternativamente, otro PJ puede destruir las plantas matándolas (tienen 3 de vida, no tienen Resistencia).
-4. Al inicio de cada turno que está atrapado, recibe 4C porque las plantas lo estrujan.
-5. No le pueden dar con ataques cuerpo a cuerpo sin destruir las plantas antes.
+Han repartido varias trampas de plantas enredaderas durmientes que se activan cuando se pisan. Si un PJ las pisa, ver efecto de Consagración de Esus.
 
 ## (Reward) Arco & amuleto
 

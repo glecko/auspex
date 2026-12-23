@@ -14,6 +14,10 @@ Los PJs llegan a Vilnius. Hanul los recibe, y conocen a la mayoría de cainitas 
 
 > Arribeu a Vilnius sota un cel amb una lleugera claror verdosa cap al nord. Al dalt de un turó que esta just a la intersección de dos rius hi ha un castell de maó. Al seu voltant, s’escampa un mar de taulades de fusta. Al peu del turó, una columna de fum puja cap al cel, dona la sensació que porta dies encesa.
 
+[vilnius_funeral_algirdas](image:img-vilnius-funeral-algirdas)
+
+[Ambience - Evening Town](song:song-bsbypfmnxli)
+
 Encounter Ahrimanes Puerta Ciudad ([link](page:vilnius))
 
 Percepción + Trato con Animales (solo el jugador que más TcA tenga) D8 para darse cuenta de que 2 ratas les están observando fijamente. Al mirarlas, se escurren.

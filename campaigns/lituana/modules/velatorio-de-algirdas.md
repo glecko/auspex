@@ -37,7 +37,7 @@ Hanul les recibe en persona, en la puerta de su castillo.
 
 Sembla un ritual de vigilia paga. Una única cadira buida, representant al mort que ja no hi es, está de cara a una llar de foc encesa. Als seus peus hi ha ofrenes, i una copa de vi.
 
-[Velatorio](image:img-vela)
+[Velatorio de algirdas](image:img-velatorio-de-algirdas)
 
 Asistentes (y primera impresión):
 

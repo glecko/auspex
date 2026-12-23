@@ -6,7 +6,7 @@ kind: cainita
 clan: Gárgola
 generation: 10
 sire: Bocek
-portrait: img-tzimisce-fake-gargoyle
+portrait: img-gargola-acechando-en-la-cripta
 traits:
   Fuerza: 2
   Destreza: 2

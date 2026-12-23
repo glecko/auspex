@@ -1,0 +1,7 @@
+id: arboleda-lhiannan-2
+title: Arboleda Lhiannan
+enemies:
+  - npc: matriarca-lhiannan
+  - npc: lhiannan-del-hacha
+  - npc: lhiannan-morena
+  - npc: lhiannan-rubia
